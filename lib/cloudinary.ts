@@ -7,11 +7,14 @@
 // (e.g. https://res.cloudinary.com/<cloud>/video/upload/v123/dp-new-web.mp4  →  "dp-new-web").
 import { getCldVideoUrl } from "next-cloudinary";
 
-const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "xy9mbaf8";
 
 /** Optimised video URL: best format and quality for each browser, resized to `width`. */
 export function cldVideo(publicId: string, width = 1600) {
-  return getCldVideoUrl({ src: publicId, width, format: "auto", quality: "auto" });
+  return getCldVideoUrl(
+    { src: publicId, width, format: "auto", quality: "auto" },
+    { cloud: { cloudName: CLOUD } }
+  );
 }
 
 /**
