@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Brikon design tokens: every colour below becomes a Tailwind utility,
+   e.g. bg-brand, text-navy, border-line, bg-cream. */
+@theme {
+  --color-brand: #1f4f86;   /* deep blue: buttons, links, highlights */
+  --color-navy: #142f52;    /* darkest blue */
+  --color-sky: #d6e8f7;     /* light blue */
+  --color-sky-2: #eaf3fb;   /* palest blue */
+  --color-gold: #b08d57;    /* fine accents */
+  --color-cream: #f7f1e6;
+  --color-cream-2: #fbf8f2;
+  --color-ink: #1a2836;
+  --color-mute: #5e6b78;
+  --color-line: #e8e1d4;
+}
+
+@theme inline {
+  --font-sans: var(--font-fredoka), "Nunito", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; color-scheme: light; }
+  body { @apply bg-white text-ink font-sans text-[16.5px] leading-[1.6] overflow-x-clip; }
+  h1, h2, h3 { @apply leading-[1.08]; }
+  :focus-visible { outline: 3px solid #7fb3e0; outline-offset: 2px; }
+  input:focus, select:focus { outline: none; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
