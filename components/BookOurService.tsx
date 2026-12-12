@@ -73,10 +73,10 @@ function TowerArt() {
 }
 
 const cards = [
-  { label: "Interior spaces", hint: "Living rooms, bedrooms, kitchens", img: "/hero/1.webp", pick: { service: "Interior painting", home: "2 BHK" } },
-  { label: "Villas / Bungalows", hint: "Inside and out, end to end", img: "/hero/2.webp", pick: { service: "Exterior painting", home: "Villa / Bungalow" } },
-  { label: "High-rise apartments", hint: "Society and tower exteriors", img: "/hero/3.webp", pick: { service: "Exterior painting", home: "High-rise apartment" } },
-  { label: "Commercial spaces", hint: "Offices, shops and showrooms", img: "/hero/4.webp", pick: { service: "Interior painting", home: "Office / Commercial" } },
+  { label: "Interior painting", hint: "Living rooms, bedrooms, kitchens", img: "/services/exteriorPainting.webp", pick: { service: "Interior painting", home: "2 BHK" } },
+  { label: "Exterior painting", hint: "Inside and out, end to end", img: "/services/interiorPainting.webp", pick: { service: "Exterior painting", home: "Villa / Bungalow" } },
+  { label: "waterproofing services", hint: "Society and tower exteriors", img: "/services/waterProofingServices.webp", pick: { service: "Exterior painting", home: "High-rise apartment" } },
+  { label: "wood solutions", hint: "Offices, shops and showrooms", img: "/services/woodSolutions.webp", pick: { service: "Interior painting", home: "Office / Commercial" } },
 ];
 
 export default function BookOurService() {
@@ -114,19 +114,19 @@ export default function BookOurService() {
       {/* Subtle bottom gradient */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
 
-      {/* Floating white label */}
-      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 rounded-[14px] bg-white px-4 py-3 shadow-lg transition-transform duration-300 group-hover:-translate-y-1">
+    {/* Floating white label */}
+      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 rounded-[14px] bg-white px-4 py-3.5 shadow-lg transition-transform duration-300 group-hover:-translate-y-1">
 
         {/* Card title */}
-        <h3 className="min-w-0 text-[clamp(18px,1.7vw,25px)] leading-tight font-normal text-[#222]">
+        <h3 className="min-w-0 truncate whitespace-nowrap text-[clamp(16px,1.35vw,21px)] leading-tight font-normal text-[#222]">
           {c.label}
         </h3>
 
         {/* Arrow icon */}
         <span className="shrink-0 text-[#222] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
           <svg
-            width="26"
-            height="26"
+            width="24"
+            height="24"
             viewBox="0 0 24 24"
             fill="none"
             aria-hidden="true"

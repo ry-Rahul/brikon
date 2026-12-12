@@ -8,6 +8,7 @@ import Products from "@/components/Products";
 import CostCalculator from "@/components/CostCalculator";
 import StoreLocator from "@/components/StoreLocator";
 import LeadPopup from "@/components/LeadPopup";
+import WhyChooseUs from "@/components/WhyChooseUs";
 import { PHONE, services, steps, faqs } from "@/lib/data";
 import { band, btn, h2, lead, wrap } from "@/lib/ui";
 
@@ -19,13 +20,6 @@ const icons: Record<string, React.ReactNode> = {
   brush: <path d="M14 4l6 6-8 8-6-6zM6 12l-2 8 8-2" />,
   key: <path d="M8 14a4 4 0 1 1 3-3l9 0v3h-3v3h-3v-3h-3a4 4 0 0 1-3 0z" />,
 };
-
-const promises = [
-  ["Free site survey", "Measurement, damp check and written quote at no cost."],
-  ["Trained painters", "Verified, uniformed teams who follow our process."],
-  ["Furniture protected", "Everything covered and masked; home cleaned after."],
-  ["On-time finish", "A fixed schedule agreed before work begins."],
-];
 
 const footLink = "no-underline hover:text-white";
 
@@ -53,6 +47,7 @@ export default function Home() {
         </section>
 
         <BookOurService />
+           <WhyChooseUs />
         <ColourOfTheYear />
 
         {/* Services */}
@@ -80,6 +75,8 @@ export default function Home() {
           </div>
         </section>
 
+     
+
         <ColourExplorer />
 
         {/* How it works */}
@@ -103,21 +100,6 @@ export default function Home() {
 
         <Products />
         <CostCalculator />
-
-        {/* Why Brikon */}
-        <section className={band} id="why">
-          <div className={wrap}>
-            <h2 className={h2}>Why choose Brikon</h2>
-            <div className="grid mt-8 border-t border-gold grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))]">
-              {promises.map(([t, d]) => (
-                <div key={t} className="py-[22px] pr-5 border-b border-line">
-                  <b className="block text-[22px] font-semibold text-brand mb-1">{t}</b>
-                  <span className="text-mute">{d}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* FAQ */}
         <section className={`${band} bg-cream`} id="faq">

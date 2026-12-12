@@ -1,7 +1,7 @@
 // Shared Tailwind class strings, so repeated pieces stay consistent.
 
 // No side padding on wide screens; a 16px edge only below 1280px so text never touches the screen edge.
-export const wrap = "mx-auto w-full max-w-[1240px] px-4 xl:px-0";
+export const wrap = "mx-auto w-full max-w-[1360px] px-4 xl:px-0";
 export const band = "py-[clamp(48px,7vw,96px)]";
 export const h2 = "text-[clamp(30px,3.6vw,44px)] font-semibold mb-3";
 export const lead = "text-lg text-mute max-w-[62ch]";
