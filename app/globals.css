@@ -15,14 +15,24 @@
   --color-line: #e8e1d4;
 }
 
+/* Modal animations: use as animate-fade-in / animate-modal-in */
+@theme {
+  --animate-fade-in: fade-in .2s ease-out both;
+  --animate-modal-in: modal-in .25s cubic-bezier(.2,.8,.2,1) both;
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+}
+
+/* font-sans = Manrope (body text), font-display = Fredoka (headings) */
 @theme inline {
-  --font-sans: var(--font-fredoka), "Nunito", system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-fredoka), "Nunito", system-ui, sans-serif;
 }
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 80px; color-scheme: light; }
   body { @apply bg-white text-ink font-sans text-[16.5px] leading-[1.6] overflow-x-clip; }
-  h1, h2, h3 { @apply leading-[1.08]; }
+  h1, h2, h3 { @apply font-display leading-[1.08]; }
   :focus-visible { outline: 3px solid #7fb3e0; outline-offset: 2px; }
   input:focus, select:focus { outline: none; }
   summary::-webkit-details-marker { display: none; }

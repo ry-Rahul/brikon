@@ -3,7 +3,6 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 // Background slideshow for the hero. Add photos to public/hero and list them here.
-// The banner is sized to 2000×833 (about 2.4:1); use images of that shape so nothing is cropped.
 const slides = [
   { src: "/hero/4.webp", alt: "Warm minimal living room with cream walls" },
   { src: "/hero/3.webp", alt: "Lounge with a charcoal feature wall" },
@@ -24,19 +23,21 @@ export default function HeroCarousel() {
 
   return (
     <>
-      <div className="absolute inset-0" aria-hidden>
-        {slides.map((s, n) => (
-          <Image
-            key={s.src}
-            src={s.src}
-            alt={s.alt}
-            fill
-            sizes="100vw"
-            priority={n === 0}
-            className={`object-cover transition-opacity duration-[1200ms] ease-in-out ${n === i ? "opacity-100" : "opacity-0"}`}
-          />
-        ))}
-      </div>
+
+<div className="absolute inset-0 border border-red" aria-hidden>
+  {slides.map((s, n) => (
+    <Image
+      key={s.src}
+      src={s.src}
+      alt={s.alt}
+      fill
+      priority={n === 0}
+      className={`object-contain [transition:opacity_1.2s_ease-in-out,transform_6.5s_ease-out] ${
+        n === i ? "opacity-100 scale-100" : "opacity-0 scale-100"
+      }`}
+    />
+  ))}
+</div>
 
       <div
         role="group"
@@ -49,7 +50,7 @@ export default function HeroCarousel() {
             aria-label={`Show photo ${n + 1}`}
             aria-current={n === i}
             onClick={() => setI(n)}
-            className={`group h-8 grid place-items-center cursor-pointer transition-[width] ${ease} ${n === i ? "w-10" : "w-5"}`}
+            className={`group h-6 grid place-items-center cursor-pointer transition-[width] ${ease} ${n === i ? "w-10" : "w-5"}`}
           >
             <span
               className={`block h-2.5 rounded-full transition-all ${ease} ${

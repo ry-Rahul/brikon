@@ -5,7 +5,7 @@ import { btn, wrap } from "@/lib/ui";
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <a href="#top" className={`flex items-center gap-2.5 no-underline text-[25px] font-semibold ${dark ? "text-white" : "text-ink"}`} aria-label="Brikon Paints home">
+    <a href="#top" className={`flex items-center gap-2.5 no-underline font-display text-[25px] font-semibold ${dark ? "text-white" : "text-ink"}`} aria-label="Brikon Paints home">
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden>
         <path d="M17 2 C17 2 5 15 5 22 a12 12 0 0 0 24 0 C29 15 17 2 17 2Z" fill={dark ? "#9cc6ec" : "#1f4f86"} />
         <path d="M11 22 a6 6 0 0 0 6 6" stroke={dark ? "#142f52" : "#d6e8f7"} strokeWidth="3" fill="none" strokeLinecap="round" />
@@ -43,7 +43,7 @@ export default function Header() {
           <Logo />
           <nav
             aria-label="Main"
-            className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col bg-white border-b border-line px-[max(4vw,16px)] py-2
+            className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col bg-white border-b border-line px-4 py-2
               lg:static lg:flex lg:flex-row lg:gap-[22px] lg:ml-auto lg:p-0 lg:border-0`}
           >
             {links.map(([t, h]) => (

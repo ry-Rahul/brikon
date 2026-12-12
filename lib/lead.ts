@@ -1,0 +1,26 @@
+// Shared fields and checks for the site-inspection lead forms (hero form and popup).
+
+export const START_OPTIONS = ["Immediate", "Within a month", "After 1 month"] as const;
+export const LOCAL_PAINTER_OPTIONS = ["Yes", "No"] as const;
+
+export type LeadFields = {
+  name: string;
+  email: string;
+  phone: string;
+  pin: string;
+  start: string;
+  localPainter: string;
+};
+
+export type LeadErrors = Partial<Record<keyof LeadFields, string>>;
+
+export function validateLead(f: LeadFields): LeadErrors {
+  const er: LeadErrors = {};
+  if (f.name.trim().length < 2) er.name = "Please enter your full name";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) er.email = "Enter a valid email id";
+  if (!/^[6-9]\d{9}$/.test(f.phone)) er.phone = "Enter a valid 10-digit mobile no";
+  if (!/^\d{6}$/.test(f.pin)) er.pin = "Enter a 6-digit pin code";
+  if (!f.start) er.start = "Please choose when you plan to start";
+  if (!f.localPainter) er.localPainter = "Please choose Yes or No";
+  return er;
+}

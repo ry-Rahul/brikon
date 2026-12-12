@@ -73,10 +73,10 @@ function TowerArt() {
 }
 
 const cards = [
-  { label: "Interior spaces", hint: "Living rooms, bedrooms, kitchens", img: "/hero/4.webp", pick: { service: "Interior painting", home: "2 BHK" } },
-  { label: "Villas / Bungalows", hint: "Inside and out, end to end", art: <VillaArt />, pick: { service: "Exterior painting", home: "Villa / Bungalow" } },
-  { label: "High-rise apartments", hint: "Society and tower exteriors", art: <TowerArt />, pick: { service: "Exterior painting", home: "High-rise apartment" } },
-  { label: "Commercial spaces", hint: "Offices, shops and showrooms", img: "/hero/1.webp", pick: { service: "Interior painting", home: "Office / Commercial" } },
+  { label: "Interior spaces", hint: "Living rooms, bedrooms, kitchens", img: "/hero/1.webp", pick: { service: "Interior painting", home: "2 BHK" } },
+  { label: "Villas / Bungalows", hint: "Inside and out, end to end", img: "/hero/2.webp", pick: { service: "Exterior painting", home: "Villa / Bungalow" } },
+  { label: "High-rise apartments", hint: "Society and tower exteriors", img: "/hero/3.webp", pick: { service: "Exterior painting", home: "High-rise apartment" } },
+  { label: "Commercial spaces", hint: "Offices, shops and showrooms", img: "/hero/4.webp", pick: { service: "Interior painting", home: "Office / Commercial" } },
 ];
 
 export default function BookOurService() {
@@ -85,32 +85,67 @@ export default function BookOurService() {
     document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "center" });
   }
   return (
-    <section className={`${band} pb-0`} id="book-service">
+    <section className={`${band} pb-0 pt-0 mt-4`} id="book-service">
       <div className={wrap}>
-        <h2 className="text-center font-normal text-[clamp(34px,4.6vw,56px)] mb-[clamp(28px,4vw,56px)]">
-          Book <b className="font-bold text-navy">Our Service</b>
+        <h2 className="text-left font-semibold text-[clamp(34px,4.6vw,56px)] ">
+          Our Service
         </h2>
-        <div className="grid gap-[clamp(16px,2.4vw,36px)] sm:grid-cols-2">
-          {cards.map((c) => (
-            <button
-              key={c.label}
-              onClick={() => book(c.pick)}
-              aria-label={`Book ${c.label}`}
-              className="group relative block aspect-[16/10] rounded-[28px] overflow-hidden bg-sky cursor-pointer shadow-[0_16px_40px_rgb(20_47_82/.12)]"
-            >
-              <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-105 [&>svg]:w-full [&>svg]:h-full">
-                {c.img ? <Image src={c.img} alt="" fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" /> : c.art}
-              </div>
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgb(10_22_38/.78))]" />
-              <span className="absolute z-[1] inset-x-0 bottom-[clamp(18px,3vw,40px)] text-center text-white font-semibold uppercase tracking-[.02em] text-[clamp(20px,2.4vw,30px)]">
-                {c.label}
-                <small className="block text-[15px] font-normal normal-case tracking-normal opacity-0 translate-y-1.5 transition duration-300 group-hover:opacity-90 group-hover:translate-y-0 group-focus-visible:opacity-90 group-focus-visible:translate-y-0">
-                  {c.hint} · Book a visit
-                </small>
-              </span>
-            </button>
-          ))}
-        </div>
+        <p className="font-semibold mb-4">Professional painting with personalised colour guidance & supervision.</p>
+       
+{/* Responsive horizontal service cards */}
+<div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+  {cards.map((c) => (
+    <button
+      key={c.label}
+      onClick={() => book(c.pick)}
+      aria-label={`Book ${c.label}: ${c.pick.service}, ${c.pick.home}`}
+      className="group relative aspect-[7/10] overflow-hidden rounded-[22px] bg-sky cursor-pointer text-left"
+    >
+      {/* Full-card background image */}
+      <Image
+        src={c.img}
+        alt={c.label}
+        fill
+        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+      />
+
+      {/* Subtle bottom gradient */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+
+      {/* Floating white label */}
+      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 rounded-[14px] bg-white px-4 py-3 shadow-lg transition-transform duration-300 group-hover:-translate-y-1">
+
+        {/* Card title */}
+        <h3 className="min-w-0 text-[clamp(18px,1.7vw,25px)] leading-tight font-normal text-[#222]">
+          {c.label}
+        </h3>
+
+        {/* Arrow icon */}
+        <span className="shrink-0 text-[#222] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M7 17L17 7M7 7h10v10"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      </div>
+    </button>
+  ))}
+
+</div>
+
       </div>
     </section>
   );

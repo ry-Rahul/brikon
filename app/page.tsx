@@ -7,6 +7,7 @@ import ColourExplorer from "@/components/ColourExplorer";
 import Products from "@/components/Products";
 import CostCalculator from "@/components/CostCalculator";
 import StoreLocator from "@/components/StoreLocator";
+import LeadPopup from "@/components/LeadPopup";
 import { PHONE, services, steps, faqs } from "@/lib/data";
 import { band, btn, h2, lead, wrap } from "@/lib/ui";
 
@@ -32,6 +33,7 @@ export default function Home() {
   return (
     <>
       <Header />
+      <LeadPopup />
       <main>
         {/* Hero */}
         {/* Hero: photo banner (fixed height) with the form card overlapping its bottom edge on desktop */}
@@ -40,9 +42,9 @@ export default function Home() {
             <HeroCarousel />
           </div>
 
-          <div className={`${wrap} relative z-[2] grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:gap-12`}>
+          <div className={`${wrap} relative z-[2] grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:gap-12`}>
             {/* Empty column: keeps the photo visible beside the form */}
-            <div aria-hidden className="aspect-[2000/833] -mx-[max(4vw,16px)] lg:mx-0 lg:aspect-auto lg:h-[41.65vw]" />
+            <div aria-hidden className="aspect-[2000/833] -mx-4 lg:mx-0 lg:aspect-auto lg:h-[41.65vw]" />
 
             <div className="lg:pt-14 pb-4">
               <BookingForm />
@@ -58,7 +60,7 @@ export default function Home() {
           <div className={wrap}>
             <h2 className={h2}>Painting services for every home</h2>
             <p className={lead}>One team for everything from a single room refresh to full exterior waterproofing.</p>
-            <div className="grid gap-5 mt-8 grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))]">
+            <div className="grid gap-5 mt-2 grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))]">
               {services.map((s) => (
                 <a
                   key={s.id}

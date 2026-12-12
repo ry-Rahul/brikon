@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka } from "next/font/google";
+import { Fredoka, Manrope } from "next/font/google";
 import "./globals.css";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
-// Fredoka is a variable font (weights 300–700), used for headings and body text.
+// Both are variable fonts: Fredoka (300–700) for headings, Manrope (200–800) for body text.
 const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Brikon Paints | Paints, colours & painting services",
@@ -15,8 +17,11 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={fredoka.variable}>
-      <body>{children}</body>
+    <html lang="en" className={`${fredoka.variable} ${manrope.variable}`}>
+      <body>
+        {children}
+        <WhatsAppButton />
+      </body>
     </html>
   );
 }

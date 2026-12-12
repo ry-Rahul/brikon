@@ -56,7 +56,7 @@ export default function ColourOfTheYear() {
   return (
     <section className={`${band} bg-cream-2`} id="colour-of-the-year">
       {/* Left edge lines up with the page content; the card row bleeds off the right edge */}
-      <div className="grid items-center gap-[clamp(24px,4vw,56px)] pl-[max(4vw,16px)] ml-auto max-w-[calc(1240px+(100vw-1240px)/2)] max-[1240px]:max-w-none md:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
+      <div className="grid items-center gap-[clamp(24px,4vw,56px)] pl-4 xl:pl-0 ml-auto max-w-[calc(1240px+(100vw-1240px)/2)] max-[1240px]:max-w-none md:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
         <div>
           <Logo />
           <h2 className="text-[clamp(40px,5vw,64px)] font-semibold mt-[18px] mb-3.5">Colour of the years</h2>
@@ -96,7 +96,7 @@ export default function ColourOfTheYear() {
                       COLOUR OF THE YEAR <b className="text-xl tracking-normal">{y.year}</b>
                     </span>
                     <span
-                      className="text-[clamp(30px,3vw,40px)] leading-none mb-3"
+                      className="font-display text-[clamp(30px,3vw,40px)] leading-none mb-3"
                       style={{ fontWeight: Number(y.font), color: light ? "rgb(26 40 54 / .55)" : "rgb(255 255 255 / .92)" }}
                     >
                       {y.name}
@@ -111,7 +111,7 @@ export default function ColourOfTheYear() {
               );
             })}
           </div>
-          <div className="flex justify-end gap-[18px] mt-[22px] pr-[max(4vw,16px)]">
+          <div className="flex justify-end gap-[18px] mt-[22px] pr-4 xl:pr-[calc((100vw-1240px)/2)]">
             <button className={circ} aria-label="Previous colours" disabled={edge.start} onClick={() => move(-1)}>
               <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path d="M20 12H5M11 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
