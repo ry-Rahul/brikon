@@ -5,6 +5,7 @@ import { PHONE } from "@/lib/data";
 import { btn, wrap } from "@/lib/ui";
 import { CATALOGUE } from "@/lib/colours";
 import ColourMegaMenu from "@/components/colour/ColourMegaMenu";
+import { SHADE_CARDS, shadeCardHref } from "@/lib/shadeCards";
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
@@ -22,17 +23,25 @@ export function Logo({ dark = false }: { dark?: boolean }) {
   );
 }
 
-// Small dropdowns under a header link (shown on hover on large screens)
-const SUBMENUS: Record<string, { name: string; href: string; text: string }[]> = {
+// Small dropdowns under a header link (shown on hover on large screens).
+// `soon` items are shown greyed out, without a link, until their page exists.
+const SUBMENUS: Record<string, { name: string; href: string; text: string; soon?: boolean }[]> = {
   Services: [
     { name: "Painting", href: "/", text: "Interior and exterior painting for your home" },
     { name: "Waterproofing Solutions", href: "/services/waterproofing-solutions", text: "Leak-free terraces, walls and bathrooms" },
   ],
+  "Shade Cards": SHADE_CARDS.map((b) => ({
+    name: `${b.name} Shade Card`,
+    href: shadeCardHref(b),
+    text: b.shades ? `${b.shades.toLocaleString("en-IN")} shades with colour codes` : "Coming soon",
+    soon: !b.shades,
+  })),
 };
 
 const links = [
   ["Services", "/#services"],
   ["Colours", CATALOGUE],
+  ["Shade Cards", "/colour-catalogue/shadeCard-asianPaints"],
   ["Cost calculator", "/resources/tools/paint-quotation"],
   ["FAQs", "/#faq"],
   ["Find a store", "/#stores"],
@@ -108,10 +117,17 @@ export default function Header() {
                   <ul className="pl-4 pb-2 lg:p-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:top-full lg:hidden lg:group-hover/sub:block lg:group-focus-within/sub:block lg:min-w-[300px] lg:rounded-b-2xl lg:bg-white lg:p-3 lg:shadow-[0_24px_48px_rgb(15_20_28/.16)]">
                     {SUBMENUS[t].map((m) => (
                       <li key={m.href}>
-                        <Link href={m.href} onClick={() => setOpen(false)} className="block rounded-xl py-2 lg:px-4 lg:py-3 no-underline hover:bg-cream">
-                          <span className="block text-[15px] font-semibold text-ink">{m.name}</span>
-                          <span className="block text-[13px] text-mute">{m.text}</span>
-                        </Link>
+                        {m.soon ? (
+                          <div className="block py-2 lg:px-4 lg:py-3 opacity-60" aria-disabled="true">
+                            <span className="block text-[15px] font-semibold text-ink">{m.name}</span>
+                            <span className="block text-[13px] text-mute">{m.text}</span>
+                          </div>
+                        ) : (
+                          <Link href={m.href} onClick={() => setOpen(false)} className="block rounded-xl py-2 lg:px-4 lg:py-3 no-underline hover:bg-cream">
+                            <span className="block text-[15px] font-semibold text-ink">{m.name}</span>
+                            <span className="block text-[13px] text-mute">{m.text}</span>
+                          </Link>
+                        )}
                       </li>
                     ))}
                   </ul>
