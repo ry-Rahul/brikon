@@ -93,21 +93,21 @@ export default function BookOurService() {
         <p className="font-semibold mb-4">Professional painting with personalised colour guidance & supervision.</p>
        
 {/* Responsive horizontal service cards */}
-<div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+<div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 xl:grid-cols-4 sm:gap-5 sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0">
 
   {cards.map((c) => (
     <button
       key={c.label}
       onClick={() => book(c.pick)}
       aria-label={`Book ${c.label}: ${c.pick.service}, ${c.pick.home}`}
-      className="group relative aspect-[7/10] overflow-hidden rounded-[22px] bg-sky cursor-pointer text-left"
+      className="group relative flex-none basis-[78%] snap-start sm:basis-auto aspect-[7/10] overflow-hidden rounded-[22px] bg-sky cursor-pointer text-left"
     >
       {/* Full-card background image */}
       <Image
         src={c.img}
         alt={c.label}
         fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+        sizes="(max-width: 640px) 80vw, (max-width: 1280px) 50vw, 25vw"
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
       />
 

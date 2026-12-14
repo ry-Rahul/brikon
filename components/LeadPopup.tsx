@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Modal, ModalClose } from "@/components/modal";
 import { PHONE } from "@/lib/data";
-import { LOCAL_PAINTER_OPTIONS, START_OPTIONS, validateLead, type LeadErrors, type LeadFields } from "@/lib/lead";
+import { LOCAL_PAINTER_OPTIONS, OPEN_LEAD_EVENT, START_OPTIONS, sendLead, validateLead, type LeadErrors, type LeadFields } from "@/lib/lead";
 
 const DELAY_MS = 5000; // opens 5 seconds after every page load
 
@@ -30,11 +30,23 @@ export default function LeadPopup() {
   const [f, setF] = useState(empty);
   const [errors, setErrors] = useState<LeadErrors>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   // Open 5 seconds after every page load / refresh
   useEffect(() => {
     const t = setTimeout(() => setOpen(true), DELAY_MS);
-    return () => clearTimeout(t);
+    // Buttons such as "Book free consultation" open it straight away (see openLeadForm in lib/lead.ts)
+    const openNow = () => {
+      clearTimeout(t);
+      setSent(false);
+      setOpen(true);
+    };
+    window.addEventListener(OPEN_LEAD_EVENT, openNow);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener(OPEN_LEAD_EVENT, openNow);
+    };
   }, []);
 
   function close() {
@@ -52,13 +64,19 @@ export default function LeadPopup() {
   };
   const complete = Object.keys(validateLead(f)).length === 0;
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (sending) return;
     const er = validateLead(f);
     setErrors(er);
     if (Object.keys(er).length) return;
-    // TODO: send `f` to your backend, CRM or email service here.
-    setSent(true);
+    // Save the lead to the Google Sheet (same API as the site inspection form)
+    setSending(true);
+    setFailed(false);
+    const ok = await sendLead({ name: f.name, email: f.email, phone: f.phone, pin: f.pin, start: f.start, localPainter: f.localPainter });
+    setSending(false);
+    if (ok) setSent(true);
+    else setFailed(true);
   }
 
   const radio = (name: string, value: string, checked: boolean, on: () => void) => (
@@ -168,16 +186,24 @@ export default function LeadPopup() {
               <a href="#" className="text-[#1a0dab] underline">Privacy Policy</a>.
             </p>
 
+            {failed && (
+              <p role="alert" className="text-[12px] text-[#d0312d]">
+                Sorry, we couldn&apos;t send your request. Please try again or call us on {PHONE}.
+              </p>
+            )}
+
             {/* Grey until every required field is valid, then Brikon blue */}
             <button
               type="submit"
-              className={`w-full h-[44px] rounded-full text-[15px] font-semibold tracking-wide cursor-pointer transition ${
+              disabled={sending}
+              aria-busy={sending}
+              className={`w-full disabled:opacity-70 disabled:cursor-wait h-[44px] rounded-full text-[15px] font-semibold tracking-wide cursor-pointer transition ${
                 complete
                   ? "bg-[linear-gradient(90deg,#1f4f86,#2f6db0)] text-white shadow-[0_10px_24px_rgb(31_79_134/.3)] hover:-translate-y-px"
                   : "bg-[#e3e3e3] text-[#2a2a2a]"
               }`}
             >
-              Book free site visit
+              {sending ? "Sending…" : "Book free site visit"}
             </button>
           </form>
         )}

@@ -40,7 +40,9 @@ const points: { icon: keyof typeof icons; big: string; text: string }[] = [
 const videos = [
   { id: "video_1", title: "Colour Consultancy", text: "Expert help choosing the right shades for every room." },
   { id: "video4", title: "Expert Painting", text: "Trained painters, a smooth even finish and a clean site." },
-  { id: "dp-new-web", title: "Weather Protection", text: "Coatings that shield your home from rain, heat and damp." },
+  // { id: "dp-new-web", title: "Weather Protection", text: "Coatings that shield your home from rain, heat and damp." },
+  { id: "video3", title: "Clean Handover", text: "We cover, paint and clean up, so your home is ready to live in." },
+  { id: "Video_2", title: "Flawless, Hassle-Free Painting", text: "We cover, paint and clean up, so your home is ready to live in." },
 ];
 
 const media = videos.map((v) => ({
@@ -67,12 +69,12 @@ export default function WhyChooseUs() {
             </p>
           </div>
 
-          <ul className="grid gap-8 grid-cols-1 sm:grid-cols-3">
+          <ul className="grid gap-5 sm:gap-8 grid-cols-1 sm:grid-cols-3">
             {points.map((p) => (
-              <li key={p.big}>
+              <li key={p.big} className="flex items-center gap-4 sm:block">
                 <svg
                   viewBox="0 0 64 64"
-                  className="size-[clamp(48px,4.6vw,72px)] text-[#c4b7ab]"
+                  className="flex-none size-[clamp(48px,4.6vw,72px)] text-[#c4b7ab]"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2.4"
@@ -82,8 +84,10 @@ export default function WhyChooseUs() {
                 >
                   {icons[p.icon]}
                 </svg>
-                <b className="block font-display mt-3 text-[clamp(26px,2.5vw,38px)] font-semibold leading-none text-[#4e4540]">{p.big}</b>
-                <span className="block mt-2 text-[clamp(14px,1.15vw,17px)] leading-snug text-[#5e5650] max-w-[16ch]">{p.text}</span>
+                <div>
+                  <b className="block font-display sm:mt-3 text-[clamp(26px,2.5vw,38px)] font-semibold leading-none text-[#4e4540]">{p.big}</b>
+                  <span className="no-wrap block mt-2 text-[clamp(14px,1.15vw,17px)] leading-snug text-[#5e5650] sm:max-w-[16ch]">{p.text}</span>
+                </div>
               </li>
             ))}
           </ul>

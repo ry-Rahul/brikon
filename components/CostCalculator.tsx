@@ -2,12 +2,7 @@
 import { useState } from "react";
 import { band, btn, h2, input, label, lead, note, wrap } from "@/lib/ui";
 
-// Sample labour + material rates in ₹ per sq ft of paintable area. Set your own.
-const RATES = { Economy: 14, Premium: 20, Luxury: 28 } as const;
-const JOB = { Repaint: 1, "Fresh paint": 1.35 } as const;
-const SPACE = { Interior: 3.5, Exterior: 2.2 } as const; // paintable area ≈ carpet area × factor
-
-type Tier = keyof typeof RATES;
+import { JOB, RATES, SPACE, type Tier } from "@/lib/pricing";
 
 function Seg<T extends string>({ opts, v, on, label }: { opts: readonly T[]; v: T; on: (x: T) => void; label: string }) {
   return (
@@ -64,7 +59,7 @@ export default function CostCalculator() {
           <Seg label="Paint range" opts={Object.keys(RATES) as Tier[]} v={tier} on={setTier} />
           <div className="bg-cream-2 rounded-xl p-[18px]">
             <span className={note}>Estimated cost</span>
-            <b className="block text-[clamp(28px,4vw,38px)] font-bold text-brand">{fmt(cost * 0.9)} – {fmt(cost * 1.1)}</b>
+            <b className="block text-[24px] sm:text-[clamp(28px,4vw,38px)] font-bold text-brand">{fmt(cost * 0.9)} – {fmt(cost * 1.1)}</b>
             <span className={note}>About {Math.round(paintable).toLocaleString("en-IN")} sq ft of paintable area</span>
             <div className="h-2.5 bg-line rounded-full overflow-hidden mt-2.5" aria-hidden>
               <i className="block h-full bg-brand rounded-full transition-[width] duration-300" style={{ width: `${Math.min(100, (cost / max) * 100)}%` }} />

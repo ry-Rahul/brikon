@@ -33,7 +33,8 @@ export default function MediaShowcase({ items }: { items: ShowcaseItem[] }) {
   useEffect(() => {
     const v = video.current;
     if (!v) return;
-    if (playing) v.play().catch(() => setPlaying(false));
+    // AbortError just means the slide changed mid-load; only a real block (e.g. autoplay refused) should pause.
+    if (playing) v.play().catch((e) => e?.name !== "AbortError" && setPlaying(false));
     else v.pause();
   }, [i, playing]);
 
@@ -49,7 +50,7 @@ export default function MediaShowcase({ items }: { items: ShowcaseItem[] }) {
       role="region"
       aria-roledescription="carousel"
       aria-label="Our services in action"
-      className="relative mt-[clamp(32px,5vw,56px)] rounded-[clamp(18px,2.4vw,32px)] overflow-hidden bg-[#0d1522] aspect-[4/5] sm:aspect-[16/9] lg:aspect-[2/1] shadow-[0_24px_60px_rgb(20_47_82/.14)]"
+      className="relative mt-[clamp(32px,5vw,56px)] rounded-lg overflow-hidden bg-[#0d1522] aspect-[4/5] sm:aspect-[16/9] lg:aspect-[2/1] shadow-[0_24px_60px_rgb(20_47_82/.14)]"
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(i + 1);
         if (e.key === "ArrowLeft") go(i - 1);
@@ -106,11 +107,10 @@ export default function MediaShowcase({ items }: { items: ShowcaseItem[] }) {
                   onClick={() => go(n)}
                   aria-label={`Show ${it.title}`}
                   aria-current={on}
-                  className={`relative flex-none overflow-hidden rounded-[14px] sm:rounded-[18px] cursor-pointer transition-all duration-300 ${
-                    on
+                  className={`relative flex-none overflow-hidden rounded-[14px] sm:rounded-[18px] cursor-pointer transition-all duration-300 ${on
                       ? "size-16 sm:size-24 lg:size-[120px] ring-2 ring-white"
                       : "size-12 sm:size-[72px] lg:size-[96px] opacity-75 hover:opacity-100"
-                  }`}
+                    }`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- Cloudinary already sizes these */}
                   <img src={it.thumb} alt="" className="size-full object-cover" loading="lazy" />

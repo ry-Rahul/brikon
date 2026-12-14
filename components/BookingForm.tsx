@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { btn } from "@/lib/ui";
-import { validateLead } from "@/lib/lead";
+import { sendLead, validateLead } from "@/lib/lead";
 
 type Form = {
   name: string;
@@ -36,6 +36,8 @@ export default function BookingForm() {
   const [f, setF] = useState<Form>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const onShade = (e: Event) => setF((p) => ({ ...p, shade: (e as CustomEvent<string>).detail }));
@@ -58,13 +60,19 @@ export default function BookingForm() {
     });
   };
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (sending) return;
     const er = validateLead(f);
     setErrors(er);
     if (Object.keys(er).length) return;
-    // TODO: send `f` to your backend, CRM or email service here (e.g. a Next.js route handler).
-    setSent(true);
+    // Save the lead to the Google Sheet
+    setSending(true);
+    setFailed(false);
+    const ok = await sendLead({ ...f, whatsapp: f.whatsapp ? "Yes" : "No", source: "Site inspection form" });
+    setSending(false);
+    if (ok) setSent(true);
+    else setFailed(true);
   }
 
   const box = "bg-white text-ink rounded-xl px-[clamp(18px,2.4vw,32px)] py-[clamp(20px,2.4vw,30px)] shadow-[0_24px_60px_rgb(20_47_82/.18)]";
@@ -90,7 +98,7 @@ export default function BookingForm() {
 
   return (
     <div className={box} id="book">
-      <h2 className="whitespace-nowrap text-[clamp(20px,5.6vw,28px)] sm:text-[28px] lg:text-[clamp(22px,1.9vw,28px)] font-normal leading-tight tracking-tight text-[#232838] mb-3.5">Get a free site inspection</h2>
+      <h2 className="sm:whitespace-nowrap text-[clamp(20px,5.6vw,28px)] sm:text-[28px] lg:text-[clamp(22px,1.9vw,28px)] font-normal leading-tight tracking-tight text-[#232838] mb-3.5">Get a free site inspection</h2>
 
       {chips.length > 0 && (
         <div className="flex flex-wrap gap-2 -mt-2 mb-4">
@@ -109,7 +117,7 @@ export default function BookingForm() {
           <input id="b-email" aria-label="Email" type="email" className={field} value={f.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" placeholder="Enter email id" />
           {errors.email && <span className={err}>{errors.email}</span>}
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
           <div>
             <div className="relative">
               <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[14px] text-ink/80 pointer-events-none">+91</span>
@@ -122,11 +130,11 @@ export default function BookingForm() {
             {errors.pin && <span className={err}>{errors.pin}</span>}
           </div>
         </div>
-
+{/* 
          <label className="inline-flex items-center gap-2.5 cursor-pointer text-[14px]">
           <input id="b-wa" type="checkbox" checked={f.whatsapp} onChange={(e) => set("whatsapp", e.target.checked)} className="size-[18px] accent-[#9a9ea4] cursor-pointer" />
           Get updates on WhatsApp
-        </label>
+        </label> */}
 
         <fieldset>
           <legend className={q}>When do you plan to start with the painting? <span className="text-[#c0392b]">*</span></legend>
@@ -153,11 +161,19 @@ export default function BookingForm() {
           to the <a href="#" className="text-[#1a0dab] underline">Terms &amp; Conditions</a> and <a href="#" className="text-[#1a0dab] underline">Privacy Policy</a>.
         </p>
 
+        {failed && (
+          <p role="alert" className="text-[13px] text-[#c0392b]">
+            Sorry, we couldn&apos;t send your request. Please try again or call us.
+          </p>
+        )}
+
         <button
           type="submit"
-          className="group w-full h-[48px] rounded-full bg-[linear-gradient(90deg,#1f4f86,#2f6db0)] text-white text-[15px] font-semibold tracking-wide inline-flex items-center justify-center gap-3 cursor-pointer shadow-[0_10px_24px_rgb(31_79_134/.3)] transition hover:shadow-[0_14px_30px_rgb(31_79_134/.4)] hover:-translate-y-px"
+          disabled={sending}
+          aria-busy={sending}
+          className="group w-full disabled:opacity-70 disabled:cursor-wait h-[48px] rounded-full bg-[linear-gradient(90deg,#1f4f86,#2f6db0)] text-white text-[15px] font-semibold tracking-wide inline-flex items-center justify-center gap-3 cursor-pointer shadow-[0_10px_24px_rgb(31_79_134/.3)] transition hover:shadow-[0_14px_30px_rgb(31_79_134/.4)] hover:-translate-y-px"
         >
-          Book an appointment
+          {sending ? "Sending…" : "Book an appointment"}
           <svg className="transition-transform group-hover:translate-x-1" width="18" height="18" viewBox="0 0 24 24" aria-hidden><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
       </form>

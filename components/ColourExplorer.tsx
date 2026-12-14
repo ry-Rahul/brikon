@@ -25,7 +25,7 @@ export default function ColourExplorer() {
       <div className={wrap}>
         <h2 className={h2}>Try a colour on your walls</h2>
         <p className={lead}>Pick a shade and see it in a room before you paint. Like it? Book a painter with that shade in one tap.</p>
-        <div className="grid gap-8 mt-7 items-start md:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]">
+        <div className="grid grid-cols-1 gap-8 mt-7 items-start md:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]">
           <div className="rounded-[18px] overflow-hidden shadow-[0_20px_40px_rgb(0_0_0/.12)]">
             <RoomArt wall={pick.hex} label={`Room preview in ${pick.name}`} />
           </div>
@@ -45,7 +45,7 @@ export default function ColourExplorer() {
                     key={s.code}
                     aria-pressed={on}
                     onClick={() => setPick(s)}
-                    className={`rounded-xl overflow-hidden bg-white text-left cursor-pointer transition ${on ? "ring-[3px] ring-brand" : "ring-1 ring-line hover:ring-mute"}`}
+                    className={`min-w-0 break-words rounded-xl overflow-hidden bg-white text-left cursor-pointer transition ${on ? "ring-[3px] ring-brand" : "ring-1 ring-line hover:ring-mute"}`}
                   >
                     <i className="block h-[70px]" style={{ background: s.hex }} />
                     <span className="block px-2.5 py-2 text-sm font-semibold leading-tight">

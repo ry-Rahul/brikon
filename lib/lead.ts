@@ -24,3 +24,24 @@ export function validateLead(f: LeadFields): LeadErrors {
   if (!f.localPainter) er.localPainter = "Please choose Yes or No";
   return er;
 }
+
+/** Sends a lead to the Google Sheet (via /api/lead). Returns true when it was saved. */
+export async function sendLead(data: Record<string, string | boolean>): Promise<boolean> {
+  try {
+    const res = await fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...data, page: typeof location !== "undefined" ? location.pathname : "" }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Event that opens the "Let our experts help you!" lead popup from anywhere on the page. */
+export const OPEN_LEAD_EVENT = "brikon:open-lead";
+/** Opens the lead popup (the page must include <LeadPopup />). */
+export function openLeadForm() {
+  window.dispatchEvent(new Event(OPEN_LEAD_EVENT));
+}
