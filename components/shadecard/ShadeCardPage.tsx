@@ -18,6 +18,7 @@ export function shadeCardMetadata(brand: ShadeCardPageBrand): Metadata {
   return {
     title: `${brand.name} Shade Card: ${total}+ Colours with Codes | Brikon Paints`,
     description: `Browse the ${brand.name} shade card online: ${total}+ colours with names and codes across ${brand.families.length} colour families. Search by name or code and book a free colour consultation.`,
+    alternates: { canonical: `/colour-catalogue/${brand.slug}` },
   };
 }
 

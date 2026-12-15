@@ -19,8 +19,10 @@
 @theme {
   --animate-fade-in: fade-in .2s ease-out both;
   --animate-modal-in: modal-in .25s cubic-bezier(.2,.8,.2,1) both;
+  --animate-fade-up: fade-up .5s ease both;
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 }
 
 /* font-sans = Instrument Sans (body text), font-display = Manrope (headings), font-fredoka = Fredoka */

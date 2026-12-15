@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import PaintingServicePage from "@/components/painting/PaintingServicePage";
 import { EXTERIOR_CONTENT, EXTERIOR_FAQS } from "@/components/painting/exterior";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Exterior Wall Painting Services | Paints & Textures | Brikon Paints",
-  description:
-    "Protect your home with Brikon Paints' exterior painting service: weatherproof paints, textures and protective coatings, free site inspection, trained painters and cleanup included.",
-};
+export const metadata: Metadata = pageMeta(
+  "Exterior House Painting Services in Noida & NCR | Brikon Paints",
+  "Weatherproof exterior wall painting and textures for homes in Noida & NCR. Crack filling, damp-proof primers and long-life exterior paints, with a free site inspection and cleanup.",
+  "/services/brikon-paints-painting-service/exterior-paints-and-textures"
+);
 
 export default function ExteriorPaintingPage() {
   return (

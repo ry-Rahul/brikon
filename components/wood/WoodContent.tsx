@@ -8,7 +8,7 @@ const dot = <span aria-hidden className="mt-[9px] size-1.5 flex-none rounded-ful
 export default function WoodContent() {
   return (
     <section aria-label="About wood finishes" className="bg-white py-[clamp(48px,6vw,88px)]">
-      <div className={`${wrap} grid max-w-[1100px] gap-14`}>
+      <div className={`${wrap} grid max-w-[1100px] grid-cols-[minmax(0,1fr)] gap-14`}>
         {WOOD_CONTENT.map((b) => (
           <article key={b.heading}>
             <h2 className="text-[clamp(24px,2.6vw,34px)] font-bold leading-tight tracking-tight text-ink">{b.heading}</h2>

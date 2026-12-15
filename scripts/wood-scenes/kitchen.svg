@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 880" width="520" height="880">
+  <defs>
+    <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#c9c7cc"/><stop offset=".5" stop-color="#dedce0"/><stop offset="1" stop-color="#bdbbc1"/></linearGradient>
+    <linearGradient id="ceil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9e8ec"/><stop offset="1" stop-color="#d6d4d9"/></linearGradient>
+    <linearGradient id="yel" x1="0" x2="1"><stop offset="0" stop-color="#e2c24a"/><stop offset=".55" stop-color="#efd56a"/><stop offset="1" stop-color="#c9a935"/></linearGradient>
+    <linearGradient id="yelSide" x1="0" x2="1"><stop offset="0" stop-color="#b8962a"/><stop offset="1" stop-color="#d6b744"/></linearGradient>
+    <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#8a6a2c"/><stop offset=".5" stop-color="#e3c27a"/><stop offset="1" stop-color="#8a6a2c"/></linearGradient>
+    <radialGradient id="globe" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f1eee8"/><stop offset="1" stop-color="#cfcac0"/></radialGradient>
+    <radialGradient id="glow" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".7"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="counter" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a2e28"/><stop offset="1" stop-color="#1f1814"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="520" height="880" fill="url(#wall)"/>
+  <!-- ceiling with moulding, slight perspective -->
+  <path d="M0 0h520v70L380 120H140L0 70z" fill="url(#ceil)"/>
+  <path d="M0 70L140 120H380L520 70" fill="none" stroke="#f4f3f5" stroke-width="10"/>
+  <path d="M140 120V560M380 120V560" stroke="#b8b6bc" stroke-width="2"/>
+  <!-- back wall frames -->
+  <rect x="190" y="300" width="40" height="70" fill="#ebe7e0" stroke="#8a6a2c" stroke-width="3"/>
+  <rect x="244" y="300" width="40" height="70" fill="#e3ddd2" stroke="#8a6a2c" stroke-width="3"/>
+  <!-- pendant lights -->
+  <g stroke="url(#gold)" stroke-width="3" fill="none">
+    <path d="M70 70V190"/><path d="M200 0V230"/><path d="M380 0V210"/><path d="M300 110V320"/>
+  </g>
+  <g fill="none" stroke="url(#gold)" stroke-width="6">
+    <path d="M52 230a18 40 0 0 1 36 0"/><path d="M180 280a20 50 0 0 1 40 0"/><path d="M358 260a22 52 0 0 1 44 0"/><path d="M286 360a14 32 0 0 1 28 0"/>
+  </g>
+  <circle cx="70" cy="252" r="70" fill="url(#glow)"/><circle cx="200" cy="304" r="80" fill="url(#glow)"/><circle cx="380" cy="286" r="86" fill="url(#glow)"/>
+  <circle cx="70" cy="252" r="24" fill="url(#globe)"/><circle cx="200" cy="304" r="30" fill="url(#globe)"/>
+  <circle cx="380" cy="286" r="34" fill="url(#globe)"/><circle cx="300" cy="376" r="18" fill="url(#globe)"/>
+  <!-- calla lilies vase (left) -->
+  <rect x="20" y="430" width="34" height="140" rx="10" fill="#e8ecef" opacity=".85"/>
+  <path d="M30 430V340M44 430V360M38 430V330" stroke="#5f8a45" stroke-width="4"/>
+  <path d="M30 340c-14-10-10-30 6-30 4 14 2 24-6 30zM44 360c-14-10-10-30 6-30 4 14 2 24-6 30zM38 330c-14-10-10-30 6-30 4 14 2 24-6 30z" fill="#fbfbf6"/>
+  <!-- plant right -->
+  <g fill="#4e8a3a"><ellipse cx="490" cy="500" rx="40" ry="16" transform="rotate(-30 490 500)"/><ellipse cx="500" cy="540" rx="36" ry="14" transform="rotate(20 500 540)"/><ellipse cx="470" cy="470" rx="30" ry="12" transform="rotate(-60 470 470)"/></g>
+  <!-- floor -->
+  <rect y="800" width="520" height="80" fill="#d8d4cf"/>
+  <ellipse cx="280" cy="806" rx="260" ry="20" fill="#000" opacity=".25" filter="url(#soft)"/>
+  <!-- island: front face + side -->
+  <path d="M430 560l90-30v260l-90 20z" fill="url(#yelSide)"/>
+  <rect x="40" y="560" width="390" height="250" fill="url(#yel)"/>
+  <g fill="none" stroke="#b89630" stroke-width="4">
+    <rect x="58" y="580" width="170" height="100"/><rect x="242" y="580" width="170" height="100"/>
+    <rect x="58" y="694" width="170" height="100"/><rect x="242" y="694" width="170" height="100"/>
+  </g>
+  <g fill="none" stroke="#f7e391" stroke-width="2">
+    <rect x="72" y="594" width="142" height="72"/><rect x="256" y="594" width="142" height="72"/>
+    <rect x="72" y="708" width="142" height="72"/><rect x="256" y="708" width="142" height="72"/>
+  </g>
+  <rect x="40" y="806" width="390" height="10" fill="#a8892a"/>
+  <!-- counter top -->
+  <path d="M26 540h414l80-30v22l-80 30H26z" fill="url(#counter)"/>
+  <path d="M26 540h414l80-30" fill="none" stroke="#5a4a40" stroke-width="2"/>
+  <!-- sink tap + bowls + vases -->
+  <path d="M150 540v-46c0-12 18-12 18 0" stroke="url(#gold)" stroke-width="5" fill="none"/>
+  <path d="M270 540c0-26 12-34 22-34s22 8 22 34z" fill="#efebe4"/>
+  <ellipse cx="350" cy="532" rx="34" ry="10" fill="#e6e1d8"/><path d="M316 532c4 10 64 10 68 0" fill="#d6d0c4"/>
+  <path d="M226 540c-4-40 4-70 14-80h8c10 10 18 40 14 80z" fill="#f2efe9"/><path d="M226 500h36v40h-36z" fill="#8a8580" opacity=".6"/>
+</svg>

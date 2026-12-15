@@ -9,6 +9,7 @@ import FAQ from "@/components/FAQ";
 import { LeadFormCard } from "@/components/LeadForm";
 import BlogToc from "@/components/blog/BlogToc";
 import { rich } from "@/components/blog/rich";
+import { pageMeta } from "@/lib/site";
 import { BLOGS, blogDate, getBlog, sectionId, type BlogSection } from "@/lib/blogs";
 import { wrap } from "@/lib/ui";
 
@@ -23,11 +24,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const b = getBlog((await params).slug);
   if (!b) return {};
-  return {
-    title: `${b.title} | Brikon Paints Blog`,
-    description: b.excerpt,
-    openGraph: { title: b.title, description: b.excerpt, images: [b.cover.src], type: "article" },
-  };
+  const m = pageMeta(`${b.title} | Brikon Paints Blog`, b.excerpt, `/blogs/${b.slug}`);
+  return { ...m, openGraph: { ...m.openGraph, title: b.title, images: [b.cover.src], type: "article", publishedTime: b.date } };
 }
 
 const para = "text-[16px] leading-[1.75] text-[#3d4148] sm:text-[17px]";

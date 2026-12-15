@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { wrap } from "@/lib/ui";
 
 // Questions and answers. Wrap words in **double stars** to show them in bold.
@@ -25,10 +26,22 @@ const faqs: FaqItem[] = [
   { q: "How long does it take to paint a typical 2BHK apartment?", a: "Usually 5–10 days, depending on how much wall preparation is needed and whether there is any design work." },
 ];
 
-const plain = (s: string) => s.replace(/\*\*/g, "");
+// Answers may use **bold** and [link text](/path). For Google's structured data both become plain text.
+const plain = (s: string) => s.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 
-// "a **b** c" -> ["a ", <strong>b</strong>, " c"]
-const rich = (s: string) => s.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i} className="font-semibold text-ink">{part}</strong> : part));
+// "a **b** [c](/d)" -> ["a ", <strong>b</strong>, " ", <Link>c</Link>]
+const rich = (s: string) =>
+  s.split(/(\*\*.+?\*\*|\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link)
+      return (
+        <Link key={i} href={link[2]} className="font-medium text-brand underline underline-offset-2 hover:text-navy">
+          {link[1]}
+        </Link>
+      );
+    const bold = part.match(/^\*\*(.+?)\*\*$/);
+    return bold ? <strong key={i} className="font-semibold text-ink">{bold[1]}</strong> : part;
+  });
 
 // FAQ structured data for Google rich results
 /**

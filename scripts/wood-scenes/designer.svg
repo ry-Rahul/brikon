@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 880" width="520" height="880">
+  <defs>
+    <filter id="damask" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 .78  0 0 0 0 .62  0 0 0 0 .30  0 0 0 1.4 -.45"/>
+    </filter>
+    <radialGradient id="lamp" cx=".2" cy=".18" r=".9"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".45" stop-color="#b8903f"/><stop offset="1" stop-color="#4e3816"/></radialGradient>
+    <linearGradient id="flute" x1="0" x2="1"><stop offset="0" stop-color="#6f5420"/><stop offset=".5" stop-color="#e2c27a"/><stop offset="1" stop-color="#6f5420"/></linearGradient>
+    <pattern id="chev" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="26" height="26" fill="#8f6d2c"/><rect width="13" height="26" fill="url(#flute)"/>
+    </pattern>
+    <pattern id="chev2" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="26" height="26" fill="#8f6d2c"/><rect width="13" height="26" fill="url(#flute)"/>
+    </pattern>
+    <linearGradient id="topg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9a65a"/><stop offset="1" stop-color="#7a5c24"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf" stop-opacity=".25"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="520" height="880" fill="url(#lamp)"/>
+  <rect width="520" height="880" filter="url(#damask)" opacity=".55"/>
+  <!-- wall moulding -->
+  <g fill="none" stroke="#d9b866" stroke-width="5" opacity=".75"><rect x="60" y="40" width="400" height="420"/></g>
+  <g fill="none" stroke="#5c4418" stroke-width="2" opacity=".6"><rect x="70" y="50" width="380" height="400"/></g>
+  <!-- floor -->
+  <rect y="800" width="520" height="80" fill="#5a3f1e"/>
+  <ellipse cx="260" cy="806" rx="250" ry="18" fill="#000" opacity=".5" filter="url(#soft)"/>
+  <!-- sideboard -->
+  <rect x="30" y="520" width="460" height="22" fill="url(#topg)"/>
+  <rect x="40" y="542" width="440" height="230" fill="#7a5c24"/>
+  <rect x="48" y="550" width="208" height="214" fill="url(#chev)"/>
+  <rect x="264" y="550" width="208" height="214" fill="url(#chev2)"/>
+  <path d="M256 550v214" stroke="#4a3612" stroke-width="4"/>
+  <rect x="40" y="772" width="440" height="10" fill="#4a3612"/>
+  <path d="M66 782l-8 26h10l10-26zM454 782l8 26h-10l-10-26z" fill="#c9a65a"/>
+  <!-- vases and bowls -->
+  <path d="M90 520c-8-40 2-70 28-80 4-14 20-14 24 0 26 10 36 40 28 80z" fill="#efe9dc"/>
+  <ellipse cx="130" cy="440" rx="14" ry="5" fill="#d8d0bf"/>
+  <path d="M200 520c-2-22 10-34 30-36 20 2 32 14 30 36z" fill="#e8e0d0"/>
+  <path d="M300 498c8 20 92 20 100 0z" fill="#f1ece2"/><ellipse cx="350" cy="498" rx="50" ry="8" fill="#ddd5c6"/>
+  <path d="M310 520c2-12 78-12 80 0z" fill="#cfc6b4"/>
+  <rect width="520" height="880" fill="url(#shade)"/>
+</svg>

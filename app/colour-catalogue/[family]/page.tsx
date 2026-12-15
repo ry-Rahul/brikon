@@ -4,7 +4,8 @@ import Header from "@/components/Header";
 import LeadPopup from "@/components/LeadPopup";
 import Footer from "@/components/Footer";
 import { ColourCatalogue } from "@/components/colour";
-import { FAMILIES, getFamily } from "@/lib/colours";
+import { CATALOGUE, FAMILIES, getFamily } from "@/lib/colours";
+import { pageMeta } from "@/lib/site";
 import { shadesOf } from "@/lib/colour-shades";
 
 type Props = { params: Promise<{ family: string }> };
@@ -18,10 +19,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = getFamily((await params).family);
   if (!f) return {};
-  return {
-    title: `${f.name} Wall Paint Colours | Brikon Paints`,
-    description: `${f.blurb} Explore ${shadesOf(f.slug).length} ${f.name.toLowerCase()} shades by room, tone and temperature.`,
-  };
+  return pageMeta(
+    `${f.name} Wall Paint Colours | Brikon Paints`,
+    `${f.blurb} Explore ${shadesOf(f.slug).length} ${f.name.toLowerCase()} shades by room, tone and temperature.`,
+    `${CATALOGUE}/${f.slug}`
+  );
 }
 
 export default async function FamilyPage({ params }: Props) {

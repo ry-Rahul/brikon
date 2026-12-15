@@ -8,12 +8,13 @@ import WaterproofLeadForm from "@/components/waterproofing/WaterproofLeadForm";
 import WaterproofContent from "@/components/waterproofing/WaterproofContent";
 import FAQ from "@/components/FAQ";
 import { WATERPROOF_FAQS } from "@/components/waterproofing/content";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Waterproofing Solutions | Brikon Paints",
-  description:
-    "Damp proof solutions for leak-free homes: terrace, roof, wall, bathroom and balcony waterproofing in Noida & NCR. Book a free consultation with Brikon Paints.",
-};
+export const metadata: Metadata = pageMeta(
+  "Waterproofing Services in Noida & NCR | Terrace, Roof & Wall | Brikon Paints",
+  "Damp proof solutions for leak-free homes: terrace, roof, wall, bathroom and balcony waterproofing in Noida & NCR. Book a free consultation with Brikon Paints.",
+  "/services/waterproofing-solutions"
+);
 
 export default function WaterproofingPage() {
   return (

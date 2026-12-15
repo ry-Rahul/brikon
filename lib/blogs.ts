@@ -3,7 +3,7 @@
 // and **text** for bold.
 import type { FaqItem } from "@/components/FAQ";
 
-export const BLOG_CATEGORIES = ["DIY", "Decor", "Colour Ideas", "Painting Problems", "Waterproofing", "Wood Finishes"] as const;
+export const BLOG_CATEGORIES = ["Paint Guides", "DIY", "Decor", "Colour Ideas", "Painting Problems", "Waterproofing", "Wood Finishes"] as const;
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
 
 export type BlogImage = { src: string; alt: string };
@@ -35,6 +35,213 @@ export type Blog = {
 };
 
 export const BLOGS: Blog[] = [
+  {
+    slug: "wall-paint-price-per-sq-ft",
+    title: "Wall Painting Cost per Sq Ft in 2026: Rates, Examples & How to Save",
+    excerpt: "What wall painting really costs per sq ft in Noida & NCR, how to work out your paintable area, and worked examples for 1, 2 and 3 BHK homes.",
+    category: "Paint Guides",
+    tags: ["Wall paint price", "Painting cost", "Per sq ft rate"],
+    author: "Brikon Team",
+    date: "2026-12-15",
+    cover: { src: "/misc/ppp3.jpeg", alt: "Brikon expert explaining an itemised painting quotation to a homeowner" },
+    intro:
+      "\"How much will it cost to paint my house?\" is the first question almost every homeowner asks. The honest answer depends on how much wall you have, the paint you choose and the condition of the walls. This guide explains how painting is priced per square foot, gives you the rates we use, and walks through real examples so you can estimate your own budget before you call anyone.",
+    sections: [
+      {
+        heading: "How painting is priced: per sq ft of paintable area",
+        paras: [
+          "Painters quote per square foot of **paintable area**, not the carpet area of your home. Paintable area is the total surface of the walls and ceilings that get painted, so it is always much larger than the floor area.",
+          "A quick rule of thumb: for interiors, paintable area is roughly **3 to 3.5 times the carpet area** (walls plus ceilings, minus doors and windows). For exteriors it is about **2 to 2.5 times** the plot or built-up area, depending on how many floors the building has.",
+        ],
+        list: [
+          "1 BHK (about 550 sq ft carpet): roughly 1,900 sq ft of paintable area",
+          "2 BHK (about 1,000 sq ft carpet): roughly 3,500 sq ft of paintable area",
+          "3 BHK (about 1,400 sq ft carpet): roughly 4,900 sq ft of paintable area",
+        ],
+      },
+      {
+        heading: "Wall painting rates per sq ft",
+        paras: [
+          "These are the labour plus material rates Brikon uses for a **repaint** (walls in reasonable condition). They include surface cleaning, minor crack filling, one coat of primer where needed and two coats of paint.",
+          "For **fresh painting** on new plaster, add about 35%, because new walls need putty, sanding and an extra primer coat.",
+        ],
+        items: [
+          { title: "Economy: about ₹14 per sq ft", paras: ["Good-quality emulsion with a smooth matt finish. Ideal for rental homes, quick refreshes and ceilings."] },
+          { title: "Premium: about ₹20 per sq ft", paras: ["Washable, low-odour emulsion with a soft sheen. The best value for most bedrooms and living rooms."] },
+          { title: "Luxury: about ₹28 per sq ft", paras: ["Top-end, stain-resistant paint with a rich finish that lasts longer. Ideal for living rooms, kids' rooms and high-traffic walls."] },
+        ],
+      },
+      {
+        heading: "Worked examples",
+        paras: [
+          "Here is what a full interior repaint usually costs at each level, using the paintable areas above:",
+        ],
+        list: [
+          "1 BHK: about ₹27,000 (Economy), ₹38,000 (Premium) or ₹53,000 (Luxury)",
+          "2 BHK: about ₹49,000 (Economy), ₹70,000 (Premium) or ₹98,000 (Luxury)",
+          "3 BHK: about ₹69,000 (Economy), ₹98,000 (Premium) or ₹1,37,000 (Luxury)",
+          "For your exact home, use our [painting cost calculator](/resources/tools/paint-quotation): it takes under a minute.",
+        ],
+      },
+      {
+        heading: "What changes the price",
+        paras: ["Two homes of the same size can have quite different quotes. These are the main reasons:"],
+        items: [
+          { title: "Wall condition", paras: ["Cracks, peeling paint and damp patches need repair before painting. Damp walls may need [waterproofing](/services/waterproofing-solutions) first, or the new paint will fail again."] },
+          { title: "Putty and primer", paras: ["Full-wall putty gives a glass-smooth finish but adds labour and material. Repaints on sound walls often need only touch-up putty."] },
+          { title: "Colour change", paras: ["Going from a dark colour to a light one usually needs an extra coat."] },
+          { title: "Textures, wood and metal", paras: ["Feature-wall textures, [wood polish](/services/wood-solutions) and grill or gate enamel are priced separately."] },
+          { title: "Furniture and access", paras: ["Fully furnished homes take longer to mask and protect. High ceilings and double-height walls need scaffolding."] },
+        ],
+      },
+      {
+        heading: "How to save money without cutting corners",
+        paras: ["A cheaper quote is not always cheaper over time. These tips keep the cost down and the finish good:"],
+        list: [
+          "Use Premium paint in living areas and Economy on ceilings and store rooms",
+          "Fix leaks and damp before painting so you do not pay to repaint in a year",
+          "Repaint every 5 to 7 years, before walls start peeling, to avoid full putty work",
+          "Ask for an itemised written quote so you can compare like with like",
+          "Paint in the dry months (October to March in NCR) when walls dry faster",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "What is the painting cost per sq ft in Noida?", a: "For a repaint with good-quality emulsion, expect roughly ₹14 to ₹28 per sq ft of paintable area, including labour and material. Fresh painting on new plaster costs about 35% more because of putty and primer." },
+      { q: "How do I calculate the paintable area of my home?", a: "Multiply your carpet area by about 3 to 3.5 for interiors (walls and ceilings). A 1,000 sq ft 2 BHK has around 3,500 sq ft of paintable area." },
+      { q: "How much does it cost to paint a 2 BHK flat?", a: "A full interior repaint of a typical 2 BHK costs about ₹49,000 to ₹98,000 depending on the paint you choose and the condition of the walls." },
+      { q: "Is the site visit and quote free?", a: "Yes. Brikon's expert visits, checks your walls for damp and cracks, and gives you a written, itemised quote at no cost." },
+    ],
+  },
+  {
+    slug: "best-paint-for-interior-walls",
+    title: "Best Paint for Interior Walls: Types, Finishes & Room-by-Room Picks",
+    excerpt: "Emulsion or distemper? Matt or satin? A clear guide to choosing the best paint for every room in your home.",
+    category: "Paint Guides",
+    tags: ["Interior paint", "Wall paint types", "Paint finishes"],
+    author: "Brikon Team",
+    date: "2026-12-14",
+    cover: { src: "/services/interiorPainting.webp", alt: "Living room with a freshly painted terracotta feature wall" },
+    intro:
+      "Walk into any paint shop and you will be shown dozens of options. The good news is that choosing the right interior paint comes down to three simple questions: what type of paint, what finish, and which room it is for. Here is how to answer each one.",
+    sections: [
+      {
+        heading: "Types of interior wall paint",
+        paras: ["Most interior walls in Indian homes are painted with one of these:"],
+        items: [
+          { title: "Acrylic emulsion", paras: ["Water-based, low-odour and washable. Emulsion is the best all-round choice for living rooms, bedrooms and kids' rooms. Better grades resist stains and can be wiped clean."] },
+          { title: "Distemper", paras: ["The most affordable option. It gives a flat, chalky finish but is not washable and fades sooner, so it suits store rooms, ceilings and rental flats on a tight budget."] },
+          { title: "Enamel", paras: ["Oil- or water-based paint that dries hard and glossy. It is used mainly on doors, windows, grills and wood, not on whole walls."] },
+          { title: "Texture and special-effect paints", paras: ["Used to create feature walls with patterns, metallic sheens or a stone-like look."] },
+        ],
+      },
+      {
+        heading: "Choosing the right finish (sheen)",
+        paras: ["The finish decides how the wall looks and how easy it is to clean:"],
+        list: [
+          "**Matt:** no shine, hides small wall flaws well. Great for living rooms and bedrooms.",
+          "**Satin / eggshell:** a soft glow and easier to wipe. Good for kids' rooms, passages and dining areas.",
+          "**Gloss / semi-gloss:** shiny and very easy to clean, but it shows every bump. Best for doors, trims and kitchen walls.",
+        ],
+      },
+      {
+        heading: "Best paint for each room",
+        paras: ["Use this as a quick guide:"],
+        items: [
+          { title: "Living room", paras: ["Premium washable emulsion in matt or soft sheen. It is the room guests see, so it is worth the better grade. A [texture feature wall](/services/brikon-paints-painting-service/interior-paints-and-textures) adds character."] },
+          { title: "Bedrooms", paras: ["Low-odour emulsion in matt. Calm, soft colours help the room feel restful."] },
+          { title: "Kids' rooms", paras: ["Stain-resistant, washable emulsion with a satin finish, so crayon and handprints wipe off."] },
+          { title: "Kitchen", paras: ["A washable paint that resists grease and moisture, in satin or semi-gloss."] },
+          { title: "Bathroom", paras: ["Anti-fungal paint over a damp-proof primer, because steam encourages mould."] },
+          { title: "Ceilings", paras: ["Flat white emulsion or ceiling paint: it reflects light and hides marks."] },
+        ],
+      },
+      {
+        heading: "Don't skip primer and putty",
+        paras: [
+          "Even the best paint fails on a badly prepared wall. Putty fills dents and gives a smooth base; primer helps the paint stick and makes the colour even. On new walls both are essential; on repaints, damaged patches need touch-up putty and primer.",
+          "If a wall has damp patches, treat the damp first. Paint cannot stop water coming through: read [how to fix damp walls](/blogs/how-to-fix-damp-walls) before you repaint.",
+        ],
+      },
+      {
+        heading: "Colour tips before you buy",
+        paras: [
+          "Colours look different on a big wall than on a small chip, and they change with daylight and lamps. Test a sample patch, look at it morning and evening, and browse our [wall colour catalogue](/colour-catalogue) to see shades on a wall first. Our guide on [choosing wall colours for every room](/blogs/how-to-choose-wall-colours-for-every-room) can help too.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Which paint is best for interior walls?", a: "For most rooms, a washable acrylic emulsion is the best choice: it is low-odour, durable and easy to clean. Choose a premium grade for living rooms and kids' rooms." },
+      { q: "Is emulsion better than distemper?", a: "Yes, for most homes. Emulsion is washable and lasts 5 to 7 years, while distemper is cheaper but marks easily and fades in 2 to 3 years." },
+      { q: "Matt or satin: which finish should I choose?", a: "Matt hides wall flaws and looks elegant in living rooms and bedrooms. Satin is easier to wipe and suits kids' rooms, passages and dining areas." },
+      { q: "How many coats of paint do interior walls need?", a: "Usually one coat of primer and two coats of paint. A big colour change, especially dark to light, may need a third coat." },
+    ],
+  },
+  {
+    slug: "how-to-fix-damp-walls",
+    title: "How to Fix Damp Walls: Causes, Signs and Lasting Solutions",
+    excerpt: "Peeling paint, white salt marks and a musty smell? Find out what is causing the damp in your walls and how to fix it properly.",
+    category: "Waterproofing",
+    tags: ["Damp walls", "Wall seepage", "Waterproofing"],
+    author: "Brikon Team",
+    date: "2026-12-12",
+    cover: { src: "/misc/wip4.jpeg", alt: "Painter applying primer to a wall after damp repair" },
+    intro:
+      "Damp walls are one of the most common problems in homes across Noida and NCR, especially after the monsoon. Painting over them only hides the problem for a few weeks. To fix damp for good, you need to find where the water is coming from and stop it at the source. Here is how.",
+    sections: [
+      {
+        heading: "Signs your wall is damp",
+        paras: ["Look out for these early warnings:"],
+        list: [
+          "Paint that bubbles, flakes or peels off in patches",
+          "White, powdery salt deposits (efflorescence) on the wall",
+          "Dark patches or a tide mark near the floor or ceiling",
+          "Black or green spots of mould and fungus",
+          "A musty smell in the room, or plaster that sounds hollow when tapped",
+        ],
+      },
+      {
+        heading: "What causes damp walls",
+        paras: ["The fix depends on the cause, so identify it first:"],
+        items: [
+          { title: "Seepage from the terrace or roof", paras: ["Damp on top-floor ceilings and upper walls usually comes from cracks in the terrace. See our guide to [terrace waterproofing before the monsoon](/blogs/terrace-waterproofing-before-monsoon)."] },
+          { title: "Rain through external walls", paras: ["Hairline cracks in exterior plaster let rain soak in, showing up as damp on the inside of outer walls after heavy rain."] },
+          { title: "Plumbing leaks", paras: ["Damp next to bathrooms and kitchens, often present all year, usually means a leaking concealed pipe or failed tile joints."] },
+          { title: "Rising damp", paras: ["Ground moisture rising through the wall, leaving a tide mark up to about a metre high on ground-floor walls."] },
+          { title: "Condensation", paras: ["Steam from cooking and bathing settles on cold walls in poorly ventilated rooms, causing mould without any leak."] },
+        ],
+      },
+      {
+        heading: "How to fix damp walls, step by step",
+        paras: ["A lasting repair follows this order:"],
+        items: [
+          { title: "Stop the source", paras: ["Repair the terrace, seal exterior cracks, fix the leaking pipe or improve ventilation. Nothing else will last until this is done."] },
+          { title: "Let the wall dry", paras: ["Give the wall time to dry out fully: a few days for minor damp, a few weeks after a serious leak."] },
+          { title: "Remove damaged layers", paras: ["Scrape off loose paint, salt and weak putty. Where plaster is crumbling, it should be cut out and re-plastered."] },
+          { title: "Apply a damp-proof treatment", paras: ["Use a waterproof coating or damp-proof primer on the affected area before any putty."] },
+          { title: "Re-putty, prime and paint", paras: ["Finish with putty, primer and an anti-fungal paint for a smooth, lasting finish."] },
+        ],
+      },
+      {
+        heading: "Quick fixes that don't work",
+        paras: [
+          "Painting straight over a damp patch, using more putty, or covering it with wallpaper or panelling only traps the moisture. The damp spreads behind the surface and the problem returns, usually worse. Always treat the cause first.",
+        ],
+      },
+      {
+        heading: "When to call a professional",
+        paras: [
+          "If the damp keeps coming back, covers a large area, or you cannot find the source, get the wall checked. Brikon's experts use moisture meters to trace the source and recommend the right [waterproofing solution](/services/waterproofing-solutions) before repainting, so you pay to fix it once.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can I paint over a damp wall?", a: "No. Paint will bubble and peel within weeks. Stop the source of water, let the wall dry, apply a damp-proof treatment and then repaint." },
+      { q: "How long does a wall take to dry after fixing a leak?", a: "Minor damp dries in a few days in good weather. After a serious or long-running leak, it can take two to four weeks." },
+      { q: "What are the white powdery marks on my wall?", a: "That is efflorescence: salts carried out of the plaster by moisture. It is a sure sign of damp and should be brushed off and treated before painting." },
+      { q: "Does Brikon fix damp walls in Noida?", a: "Yes. We inspect the wall, trace the source of the damp, waterproof the area and repaint it, across Noida, Greater Noida, Ghaziabad and Delhi." },
+    ],
+  },
   {
     slug: "how-to-choose-wall-colours-for-every-room",
     title: "How to Choose Wall Colours for Every Room: A Simple Guide",

@@ -5,12 +5,13 @@ import Footer from "@/components/Footer";
 import QuotationTool from "@/components/QuotationTool";
 import TransformProcess from "@/components/TransformProcess";
 import { band, wrap } from "@/lib/ui";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Painting Quotation Calculator | Brikon Paints",
-  description:
-    "Request a painting quotation for your home in two quick steps. Tell us about your project and our executive will call you to arrange a free site visit.",
-};
+export const metadata: Metadata = pageMeta(
+  "Wall Painting Cost Calculator: Price per Sq Ft | Brikon Paints",
+  "Estimate your home painting cost per sq ft in two quick steps. Get a free site visit and an itemised wall painting quotation from Brikon Paints in Noida & NCR.",
+  "/resources/tools/paint-quotation"
+);
 
 // Line icons, drawn in brand blue
 const icons = {

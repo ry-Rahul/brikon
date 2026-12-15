@@ -5,11 +5,13 @@ import Footer from "@/components/Footer";
 import BlogBrowser from "@/components/blog/BlogBrowser";
 import { BLOGS, BLOG_CATEGORIES, blogDate } from "@/lib/blogs";
 import { wrap } from "@/lib/ui";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Blogs: Painting Tips, Colour Ideas & Home Guides | Brikon Paints",
-  description: "Painting tips, colour ideas, waterproofing advice and wood finish guides from the Brikon Paints team.",
-};
+export const metadata: Metadata = pageMeta(
+  "Wall Painting Tips, Paint Guides & Colour Ideas | Brikon Paints Blog",
+  "Wall painting tips, paint price guides, colour ideas, waterproofing advice and wood finish guides from the Brikon Paints team.",
+  "/blogs"
+);
 
 export default function BlogsPage() {
   // Only what the cards need goes to the browser

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fredoka, Instrument_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { SITE_NAME, SITE_URL, businessJsonLd, pageMeta } from "@/lib/site";
 
 // Variable fonts: Manrope (200–800) for headings, Instrument Sans (400–700, with italics) for body text,
 // Fredoka (300–700) available as the `font-fredoka` utility.
@@ -10,9 +11,26 @@ const instrument = Instrument_Sans({ subsets: ["latin"], style: ["normal", "ital
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope-face", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Brikon Paints | Paints, colours & painting services",
-  description:
-    "Brikon Paints: interior and exterior paints, waterproofing, wood finishes and professional home painting services. Book a free site survey today.",
+  // Base for every relative link in the page head (canonical, link previews)
+  metadataBase: new URL(SITE_URL),
+  ...pageMeta(
+    "Wall Painting Services in Noida & NCR | Home Painters | Brikon Paints",
+    "Professional wall painting services in Noida, Greater Noida, Ghaziabad and Delhi NCR. Interior & exterior painting, waterproofing and wood polish with a free site visit and a clear per sq ft quote.",
+    "/"
+  ),
+  applicationName: SITE_NAME,
+  keywords: [
+    "wall painting services",
+    "home painting services Noida",
+    "house painters near me",
+    "wall paint",
+    "interior wall painting",
+    "exterior house painting",
+    "waterproofing services Noida",
+    "wood polish services",
+    "painting contractors NCR",
+  ],
+  formatDetection: { telephone: true },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
@@ -21,6 +39,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${fredoka.variable} ${manrope.variable} ${instrument.variable}`}>
       <body>
+        {/* Business details for Google: a home painting company in Noida & NCR */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd()).replace(/</g, "\\u003c") }} />
         {children}
         <WhatsAppButton />
       </body>

@@ -1,6 +1,7 @@
 import { Logo } from "@/components/Header";
 import { PHONE, services } from "@/lib/data";
 import { wrap } from "@/lib/ui";
+import { CITIES } from "@/lib/cities";
 import { WHATSAPP_ICON, WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from "@/components/WhatsAppButton";
 
 // Replace "#" with your real profile links. `bg` is each network's brand colour; icons are drawn in white.
@@ -158,7 +159,15 @@ export default function Footer() {
               </li>
               <li className="flex gap-3">
                 <Icon d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5" />
-                <span>Noida &amp; NCR</span>
+                <span>
+                  Noida &amp; NCR:{" "}
+                  {CITIES.map((c, i) => (
+                    <span key={c.slug}>
+                      {i > 0 && ", "}
+                      <a href={`/${c.slug}`} className={link}>{c.name}</a>
+                    </span>
+                  ))}
+                </span>
               </li>
               <li className="flex gap-3">
                 <Icon d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" />

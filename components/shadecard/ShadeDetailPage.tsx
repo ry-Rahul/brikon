@@ -44,6 +44,7 @@ export function shadeDetailMetadata(brand: ShadeCardPageBrand, slug: string): Me
   return {
     title: `${shade.name} (${shade.code}) | ${brand.name} Shade | Brikon Paints`,
     description: `See ${brand.name} ${shade.name} (colour code ${shade.code}, ${shade.hex}) on the walls of a living room, compare similar ${family.name.toLowerCase()} shades and book a free colour consultation.`,
+    alternates: { canonical: `/colour-catalogue/${brand.slug}/${slug}` },
   };
 }
 

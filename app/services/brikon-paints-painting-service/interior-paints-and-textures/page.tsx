@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import PaintingServicePage from "@/components/painting/PaintingServicePage";
 import { INTERIOR_CONTENT, INTERIOR_FAQS } from "@/components/painting/interior";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Interior Wall Painting Services | Paints & Textures | Brikon Paints",
-  description:
-    "Professional interior wall painting with Brikon Paints: free site inspection and colour consultation, trained painters, masking and cleanup included. Choose Classic, Gold or Platinum.",
-};
+export const metadata: Metadata = pageMeta(
+  "Interior Wall Painting Services in Noida & NCR | Brikon Paints",
+  "Interior wall painting in Noida, Greater Noida, Ghaziabad & Delhi: free site inspection and colour consultation, trained painters, masking and cleanup included. Classic, Gold and Platinum plans.",
+  "/services/brikon-paints-painting-service/interior-paints-and-textures"
+);
 
 export default function InteriorPaintingPage() {
   return (
