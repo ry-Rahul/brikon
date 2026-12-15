@@ -23,11 +23,12 @@
   @keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
 }
 
-/* font-sans = Instrument Sans (body text), font-display = Fredoka (headings), font-manrope = Manrope */
+/* font-sans = Instrument Sans (body text), font-display = Manrope (headings), font-fredoka = Fredoka */
 @theme inline {
   --font-sans: var(--font-instrument), system-ui, sans-serif;
   --font-manrope: var(--font-manrope-face), system-ui, sans-serif;
-  --font-display: var(--font-fredoka), "Nunito", system-ui, sans-serif;
+  --font-display: var(--font-manrope-face), system-ui, sans-serif;
+  --font-fredoka: var(--font-fredoka), "Nunito", system-ui, sans-serif;
 }
 
 @layer base {

@@ -88,7 +88,7 @@ export default function RoomArt({ wall = "#f2b632", label = "Living room painted
       <rect x="100" y="334" width="80" height="62" rx="6" fill="#e9e4dc" />
       <rect x="140" y="334" width="40" height="62" rx="0" fill="#000" opacity=".07" />
       <rect x="100" y="350" width="80" height="28" fill="#1f4f86" />
-      <text x="140" y="369" textAnchor="middle" fontSize="12" fontWeight="800" fill="#fff" fontFamily="Arial, sans-serif">BRIKON</text>
+      <text x="140" y="369" textAnchor="middle" fontSize="12" fontWeight="800" fill="#fff" style={{ fontFamily: "var(--font-instrument), sans-serif" }}>BRIKON</text>
       <ellipse cx="140" cy="334" rx="40" ry="8" fill={wall} stroke="#c9c2b8" strokeWidth="3" />
       <rect x="182" y="372" width="56" height="20" rx="10" fill={wall} stroke="#00000030" />
       <path d="M210 372 V352 H252 V318" fill="none" stroke="#555" strokeWidth="4" strokeLinejoin="round" />

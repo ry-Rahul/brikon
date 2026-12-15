@@ -10,8 +10,8 @@ function Tin({ color }: { color: string }) {
       <rect x="12" y="18" width="86" height="92" rx="6" fill="#e9e4dc" />
       <rect x="55" y="18" width="43" height="92" fill="#000" opacity=".06" />
       <rect x="12" y="40" width="86" height="48" fill={color} />
-      <text x="55" y="62" textAnchor="middle" fontSize="13" fontWeight="800" fill="#fff" fontFamily="Arial, sans-serif">BRIKON</text>
-      <text x="55" y="78" textAnchor="middle" fontSize="8" fill="#fff" opacity=".85" fontFamily="Arial, sans-serif">PAINTS</text>
+      <text x="55" y="62" textAnchor="middle" fontSize="13" fontWeight="800" fill="#fff" style={{ fontFamily: "var(--font-instrument), sans-serif" }}>BRIKON</text>
+      <text x="55" y="78" textAnchor="middle" fontSize="8" fill="#fff" opacity=".85" style={{ fontFamily: "var(--font-instrument), sans-serif" }}>PAINTS</text>
       <ellipse cx="55" cy="18" rx="43" ry="8" fill="#d6d0c6" stroke="#bdb6aa" strokeWidth="2" />
       <path d="M22 16 Q55 -6 88 16" fill="none" stroke="#888" strokeWidth="2.5" />
     </svg>

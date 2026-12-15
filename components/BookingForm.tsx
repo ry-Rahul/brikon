@@ -100,13 +100,13 @@ export default function BookingForm() {
     <div className={box} id="book">
       <h2 className="sm:whitespace-nowrap text-[clamp(20px,5.6vw,28px)] sm:text-[28px] lg:text-[clamp(22px,1.9vw,28px)] font-normal leading-tight tracking-tight text-[#232838] mb-3.5">Get a free site inspection</h2>
 
-      {chips.length > 0 && (
+      {/* {chips.length > 0 && (
         <div className="flex flex-wrap gap-2 -mt-2 mb-4">
           {chips.map((c) => (
             <span key={c} className="text-[12px] font-medium bg-sky-2 text-navy rounded-full px-3 py-1">{c}</span>
           ))}
         </div>
-      )}
+      )} */}
 
       <form onSubmit={submit} noValidate className="grid gap-3">
         <div>

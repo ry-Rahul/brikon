@@ -1,14 +1,14 @@
 "use client";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import RoomArt from "@/components/RoomArt";
-import { ALL_SHADES, ROOMS, TEMPS, TONES, isDark, shadeHref, shadeId, type Room, type Shade, type Temp, type Tone } from "@/lib/colours";
+import RoomPreview from "@/components/shadecard/RoomPreview";
+import { ROOMS, TEMPS, TONES, isDark, shadeHref, shadeId, type Room, type Shade, type Temp, type Tone } from "@/lib/colours";
 import { btn } from "@/lib/ui";
 
 const PAGE = 12; // shades shown per "Load more"
-const FAV_KEY = "brikon:fav-shades";
-const RECENT_KEY = "brikon:recent-shades";
+// v2: saved since the catalogue moved to the new colour codes
+const FAV_KEY = "brikon:fav-shades-v2"; // list of colour codes
+const RECENT_KEY = "brikon:recent-shades-v2"; // list of shades (kept whole, so shades from other families can be shown)
 const BANNER_AT = 8; // the colour-finder banner goes before this card
 
 /** How many cards fit in one grid row (matches grid-cols-2 / sm:grid-cols-3 / xl:grid-cols-4). */
@@ -29,7 +29,7 @@ function useColumns() {
   return cols;
 }
 
-const readList = (key: string): string[] => {
+const readList = <T = string,>(key: string): T[] => {
   try {
     return JSON.parse(localStorage.getItem(key) || "[]");
   } catch {
@@ -41,37 +41,32 @@ const readList = (key: string): string[] => {
  * Filter sidebar + shade grid. Clicking a shade opens a preview panel under its row,
  * showing a room with the wall in that colour. Give it any list of shades:
  * one family, all colours, or your own selection.
- *
- * `roomImages` maps a shade id (e.g. "bk-2109") to a room photo painted in that shade.
- * Shades without a photo show the illustrated room instead.
  */
 export default function ColourBrowser({
   shades,
   title = "Shades",
-  roomImages = {},
 }: {
   shades: Shade[];
   title?: string;
-  roomImages?: Record<string, string>;
 }) {
   const [temps, setTemps] = useState<Temp[]>([]);
   const [rooms, setRooms] = useState<Room[]>([]);
   const [tones, setTones] = useState<Tone[]>([]);
   const [shown, setShown] = useState(PAGE);
   const [favs, setFavs] = useState<string[]>([]);
-  const [recent, setRecent] = useState<string[]>([]);
+  const [recent, setRecent] = useState<Shade[]>([]);
   // The shade being previewed, and the card whose row the panel opens under
   const [open, setOpen] = useState<{ shade: Shade; at: string } | null>(null);
   const cols = useColumns();
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  // Saved favourites and recently viewed, plus a shade named in the URL (#bk-2104)
+  // Saved favourites and recently viewed, plus a shade named in the URL (#air-breeze-9436)
   useEffect(() => {
     setFavs(readList(FAV_KEY));
-    setRecent(readList(RECENT_KEY));
+    setRecent(readList<Shade>(RECENT_KEY).filter((x) => x && typeof x.hex === "string"));
     const fromHash = () => {
       const id = location.hash.slice(1);
-      const s = id && ALL_SHADES.find((x) => shadeId(x) === id);
+      const s = id && shades.find((x) => shadeId(x) === id);
       if (s) viewRef.current(s);
     };
     fromHash();
@@ -131,7 +126,7 @@ export default function ColourBrowser({
     setOpen({ shade: s, at });
     history.replaceState(null, "", `#${shadeId(s)}`);
     setRecent((xs) => {
-      const next = [s.code, ...xs.filter((c) => c !== s.code)].slice(0, 8);
+      const next = [s, ...xs.filter((x) => x.code !== s.code)].slice(0, 8);
       localStorage.setItem(RECENT_KEY, JSON.stringify(next));
       return next;
     });
@@ -169,7 +164,6 @@ export default function ColourBrowser({
     const end = at >= BANNER_AT ? visible.length : Math.min(BANNER_AT, visible.length);
     panelAfter = Math.min(start + Math.ceil((at - start + 1) / cols) * cols, end) - 1;
   }
-  const recentShades = recent.map((c) => ALL_SHADES.find((s) => s.code === c)).filter((s): s is Shade => !!s);
 
   return (
     <div className="grid gap-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
@@ -262,7 +256,6 @@ export default function ColourBrowser({
                     shade={open.shade}
                     anchor={shades.find((x) => x.code === open.at) ?? open.shade}
                     shades={shades}
-                    photo={roomImages[shadeId(open.shade)]}
                     fav={favs.includes(open.shade.code)}
                     onFav={() => toggleFav(open.shade)}
                     onPick={(x) => view(x, open.at)}
@@ -284,13 +277,13 @@ export default function ColourBrowser({
 
         <HelpCard className="mt-10 lg:hidden" />
 
-        {recentShades.length > 0 && (
+        {recent.length > 0 && (
           <section className="mt-14" aria-labelledby="recent-shades">
             <h2 id="recent-shades" className="text-[18px] sm:text-[20px] font-semibold mb-4">
               Recently viewed
             </h2>
             <ul className="flex gap-4 overflow-x-auto pb-2 [scrollbar-width:thin]">
-              {recentShades.map((s) => (
+              {recent.map((s) => (
                 <li key={s.code} className="flex-none w-[112px]">
                   <button type="button" onClick={() => view(s)} className="block w-full text-left cursor-pointer group">
                     <span className="block aspect-square rounded-md rounded-tr-[28px] ring-1 ring-black/10 transition group-hover:-translate-y-0.5" style={{ background: s.hex }} />
@@ -414,7 +407,6 @@ function ShadePanel({
   shade,
   anchor,
   shades,
-  photo,
   fav,
   onFav,
   onPick,
@@ -423,7 +415,6 @@ function ShadePanel({
   shade: Shade;
   anchor: Shade;
   shades: Shade[];
-  photo?: string;
   fav: boolean;
   onFav: () => void;
   onPick: (s: Shade) => void;
@@ -494,13 +485,10 @@ function ShadePanel({
 
           {/* Room in the chosen colour */}
           <div className="relative order-1 lg:order-2 aspect-[4/3] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-cream">
-            {photo ? (
-              <Image key={photo} src={photo} alt={`Room with walls painted in ${shade.name}`} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover animate-fade-in" />
-            ) : (
-              <div className="absolute inset-0 [&_svg_rect]:transition-[fill] [&_svg_rect]:duration-500">
-                <RoomArt wall={shade.hex} cover label={`Room with walls painted in ${shade.name}`} />
-              </div>
-            )}
+            {/* Real room photo with its walls repainted in the chosen colour */}
+            <div className="absolute inset-0">
+              <RoomPreview hex={shade.hex} label={`Living room with walls painted in ${shade.name} (${shade.code})`} />
+            </div>
             <div className="absolute right-3 top-3 flex gap-2">
               <button type="button" onClick={onFav} aria-pressed={fav} aria-label={fav ? `Remove ${shade.name} from favourites` : `Save ${shade.name} to favourites`} className={roundBtn}>
                 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden>

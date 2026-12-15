@@ -1,17 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CATALOGUE, FAMILIES, type Family } from "@/lib/colours";
+import { shadesOf } from "@/lib/colour-shades";
 import { wrap } from "@/lib/ui";
 
 // For the all-colours hero: one mid shade from each family
-const FAMILIES_PREVIEW = FAMILIES.map((f) => f.shades[Math.floor(f.shades.length / 2)]);
+const FAMILIES_PREVIEW = FAMILIES.map((f) => shadesOf(f.slug)).map((s) => s[Math.floor(s.length / 2)]);
+
+const lum = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16);
+  return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+};
 
 /** Top banner: shade-card photo in the background, with breadcrumb and title on the left. */
 export default function CatalogueHero({ family }: { family?: Family }) {
   const title = family ? `${family.name} Wall Paint Colours` : "Wall Paint Colours for Every Room";
   const text = family ? family.blurb : "Browse the full Brikon colour catalogue, from soft whites to deep, dramatic hues.";
   // Stripes of a few shades from the family, light to dark
-  const pool = family ? family.shades : FAMILIES_PREVIEW;
+  // Sorted light to dark so the stripes form a gradient
+  const pool = family ? [...shadesOf(family.slug)].sort((a, b) => lum(b.hex) - lum(a.hex)) : FAMILIES_PREVIEW;
   const stripes = [0.1, 0.3, 0.5, 0.7, 0.9].map((p) => pool[Math.floor(p * (pool.length - 1))].hex);
 
   return (

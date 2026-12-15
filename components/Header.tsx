@@ -29,6 +29,7 @@ const SUBMENUS: Record<string, { name: string; href: string; text: string; soon?
   Services: [
     { name: "Interior Painting", href: "/services/brikon-paints-painting-service/interior-paints-and-textures", text: "Paints, textures and finishes for every room" },
     { name: "Exterior Painting", href: "/services/brikon-paints-painting-service/exterior-paints-and-textures", text: "Weatherproof paints and textures for your home's exterior" },
+    { name: "Wood Solutions", href: "/services/wood-solutions", text: "PU, melamine and polish finishes for wood" },
     { name: "Waterproofing Solutions", href: "/services/waterproofing-solutions", text: "Leak-free terraces, walls and bathrooms" },
   ],
   "Shade Cards": SHADE_CARDS.map((b) => ({
@@ -37,6 +38,7 @@ const SUBMENUS: Record<string, { name: string; href: string; text: string; soon?
     text: b.shades ? `${b.shades.toLocaleString("en-IN")} shades with colour codes` : "Coming soon",
     soon: !b.shades,
   })),
+  "More...": [{ name: "Blogs", href: "/blogs", text: "Painting tips, colour ideas and guides" }],
 };
 
 const links = [
@@ -46,6 +48,7 @@ const links = [
   ["Cost calculator", "/resources/tools/paint-quotation"],
   ["FAQs", "/#faq"],
   ["Find a store", "/#stores"],
+  ["More...", ""], // no page of its own: only opens its menu
 ];
 
 export default function Header() {
@@ -102,18 +105,28 @@ export default function Header() {
                 </div>
               ) : SUBMENUS[t] ? (
                 // Link with a small dropdown on hover (large screens); on phones the items are listed under it
-                <div key={h} className="group/sub relative lg:flex lg:self-stretch lg:items-center">
-                  <Link
-                    href={h}
-                    onClick={() => setOpen(false)}
-                    aria-haspopup="true"
-                    className="flex items-center gap-1 py-3 lg:py-0 font-semibold text-[15px] no-underline hover:text-brand lg:group-hover/sub:text-brand"
-                  >
-                    {t}
-                    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden className="max-lg:hidden transition lg:group-hover/sub:rotate-180">
-                      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-                    </svg>
-                  </Link>
+                <div key={t} className="group/sub relative lg:flex lg:self-stretch lg:items-center">
+                  {(() => {
+                    const label = (
+                      <>
+                        {t}
+                        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden className="max-lg:hidden transition lg:group-hover/sub:rotate-180">
+                          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+                        </svg>
+                      </>
+                    );
+                    const cls = "flex items-center gap-1 py-3 lg:py-0 font-semibold text-[15px] no-underline hover:text-brand lg:group-hover/sub:text-brand";
+                    // "More..." has no page: a button that opens the menu on hover or focus
+                    return h ? (
+                      <Link href={h} onClick={() => setOpen(false)} aria-haspopup="true" className={cls}>
+                        {label}
+                      </Link>
+                    ) : (
+                      <button type="button" aria-haspopup="true" className={`${cls} cursor-default`}>
+                        {label}
+                      </button>
+                    );
+                  })()}
                   <ul className="pl-4 pb-2 lg:p-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:top-full lg:hidden lg:group-hover/sub:block lg:group-focus-within/sub:block lg:min-w-[300px] lg:rounded-b-2xl lg:bg-white lg:p-3 lg:shadow-[0_24px_48px_rgb(15_20_28/.16)]">
                     {SUBMENUS[t].map((m) => (
                       <li key={m.href}>
@@ -220,7 +233,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
               const items = SUBMENUS[t];
               const expanded = sub === t;
               return (
-                <li key={h} className="border-b border-line/70 last:border-0">
+                <li key={t} className="border-b border-line/70 last:border-0">
                   {items ? (
                     <>
                       <button className={row} aria-expanded={expanded} onClick={() => setSub(expanded ? null : t)}>

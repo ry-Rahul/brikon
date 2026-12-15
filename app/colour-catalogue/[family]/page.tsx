@@ -5,6 +5,7 @@ import LeadPopup from "@/components/LeadPopup";
 import Footer from "@/components/Footer";
 import { ColourCatalogue } from "@/components/colour";
 import { FAMILIES, getFamily } from "@/lib/colours";
+import { shadesOf } from "@/lib/colour-shades";
 
 type Props = { params: Promise<{ family: string }> };
 
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!f) return {};
   return {
     title: `${f.name} Wall Paint Colours | Brikon Paints`,
-    description: `${f.blurb} Explore ${f.shades.length} ${f.name.toLowerCase()} shades by room, tone and temperature.`,
+    description: `${f.blurb} Explore ${shadesOf(f.slug).length} ${f.name.toLowerCase()} shades by room, tone and temperature.`,
   };
 }
 
