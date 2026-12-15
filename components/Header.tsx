@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { PHONE } from "@/lib/data";
 import { btn, wrap } from "@/lib/ui";
@@ -66,8 +66,7 @@ export default function Header() {
           <Logo />
           <nav
             aria-label="Main"
-            className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col bg-white border-b border-line px-4 py-2
-              lg:static lg:flex lg:flex-row lg:items-center lg:self-stretch lg:gap-[22px] lg:ml-auto lg:p-0 lg:border-0`}
+            className="hidden lg:flex lg:flex-row lg:items-center lg:self-stretch lg:gap-[22px] lg:ml-auto"
           >
             {links.map(([t, h]) =>
               h === CATALOGUE ? (
@@ -145,16 +144,145 @@ export default function Header() {
           </a>
           <button
             className="lg:hidden ml-auto w-11 h-11 grid place-items-center cursor-pointer"
-            aria-label="Menu"
+            aria-label="Open menu"
             aria-expanded={open}
-            onClick={() => setOpen(!open)}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen(true)}
           >
             <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden>
-              <path d={open ? "M5 5l14 14M19 5L5 19" : "M3 6h18M3 12h18M3 18h18"} stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
             </svg>
           </button>
         </div>
       </header>
+      <MobileMenu open={open} onClose={() => setOpen(false)} />
     </>
+  );
+}
+
+const Chevron = ({ className = "" }: { className?: string }) => (
+  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden className={className}>
+    <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+// Phones and tablets: the menu slides in from the right, over a dimmed page
+function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  // Which submenu (Services / Shade Cards) is expanded
+  const [sub, setSub] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden"; // page behind does not scroll
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, onClose]);
+
+  const row = "flex w-full items-center justify-between gap-3 rounded-xl px-3 py-3.5 text-[16px] font-semibold text-ink no-underline hover:bg-cream cursor-pointer";
+
+  return (
+    <div className={`lg:hidden fixed inset-0 z-50 ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
+      <div
+        onClick={onClose}
+        className={`absolute inset-0 bg-[#0b1a2e]/55 backdrop-blur-[2px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
+      />
+      <aside
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        inert={!open}
+        className={`absolute inset-y-0 right-0 flex w-[min(86vw,380px)] flex-col bg-white shadow-[-20px_0_50px_rgb(0_0_0/.2)]
+          transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${open ? "translate-x-0" : "translate-x-full"}`}
+      >
+        <div className="flex items-center justify-between border-b border-line px-5 min-h-[72px]">
+          <Logo />
+          <button
+            onClick={onClose}
+            aria-label="Close menu"
+            className="grid h-10 w-10 place-items-center rounded-full bg-cream text-ink cursor-pointer hover:bg-sky-2"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden>
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 py-3">
+          <ul>
+            {links.map(([t, h]) => {
+              const items = SUBMENUS[t];
+              const expanded = sub === t;
+              return (
+                <li key={h} className="border-b border-line/70 last:border-0">
+                  {items ? (
+                    <>
+                      <button className={row} aria-expanded={expanded} onClick={() => setSub(expanded ? null : t)}>
+                        {t}
+                        <Chevron className={`text-mute transition-transform duration-200 ${expanded ? "rotate-90 text-brand" : ""}`} />
+                      </button>
+                      <div className={`grid transition-[grid-template-rows] duration-300 ${expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                        <ul className="overflow-hidden">
+                          {items.map((m) => (
+                            <li key={m.href} className="pl-3 pr-1 pb-1 first:pt-0.5 last:pb-3">
+                              {m.soon ? (
+                                <div className="rounded-xl border-l-2 border-line px-3 py-2 opacity-60" aria-disabled="true">
+                                  <span className="block text-[15px] font-semibold text-ink">{m.name}</span>
+                                  <span className="block text-[13px] text-mute">{m.text}</span>
+                                </div>
+                              ) : (
+                                <Link
+                                  href={m.href}
+                                  onClick={onClose}
+                                  className="block rounded-xl border-l-2 border-brand/25 px-3 py-2 no-underline hover:border-brand hover:bg-cream"
+                                >
+                                  <span className="block text-[15px] font-semibold text-ink">{m.name}</span>
+                                  <span className="block text-[13px] text-mute">{m.text}</span>
+                                </Link>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </>
+                  ) : (
+                    <Link href={h} onClick={onClose} className={row}>
+                      {t}
+                      <Chevron className="text-mute" />
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="grid gap-2.5 border-t border-line bg-cream/60 p-5">
+          <a href="/#book" onClick={onClose} className={`${btn.primary} w-full justify-center`}>
+            Book a painter
+          </a>
+          <a
+            href={`tel:${PHONE.replace(/\s/g, "")}`}
+            className="flex items-center justify-center gap-2 rounded-full border border-line bg-white py-3 text-[15px] font-semibold text-navy no-underline hover:border-brand"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
+              <path
+                d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+            </svg>
+            Call {PHONE}
+          </a>
+        </div>
+      </aside>
+    </div>
   );
 }

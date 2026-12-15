@@ -114,7 +114,7 @@ export default function BookingForm() {
           {errors.name && <span className={err}>{errors.name}</span>}
         </div>
         <div>
-          <input id="b-email" aria-label="Email" type="email" className={field} value={f.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" placeholder="Enter email id" />
+          <input id="b-email" aria-label="Email" type="email" className={field} value={f.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" placeholder="Enter email id (optional)" />
           {errors.email && <span className={err}>{errors.email}</span>}
         </div>
         <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
@@ -126,7 +126,7 @@ export default function BookingForm() {
             {errors.phone && <span className={err}>{errors.phone}</span>}
           </div>
           <div>
-            <input id="b-pin" aria-label="Pin code" className={field} value={f.pin} onChange={(e) => set("pin", e.target.value.replace(/\D/g, ""))} inputMode="numeric" maxLength={6} autoComplete="postal-code" placeholder="Enter pin code" />
+            <input id="b-pin" aria-label="Pin code" className={field} value={f.pin} onChange={(e) => set("pin", e.target.value.replace(/\D/g, ""))} inputMode="numeric" maxLength={6} autoComplete="postal-code" placeholder="Pin code (optional)" />
             {errors.pin && <span className={err}>{errors.pin}</span>}
           </div>
         </div>

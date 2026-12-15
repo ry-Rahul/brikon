@@ -42,7 +42,7 @@ export default function HeroCarousel() {
       <div
         role="group"
         aria-label="Background photos"
-        className="absolute z-[3] left-1/2 -translate-x-1/2 bottom-[22px] flex items-center gap-0.5 bg-white rounded-full px-3 py-0.5 shadow-[0_10px_30px_rgb(0_0_0/.18)]"
+        className="absolute z-[3] left-1/2 -translate-x-1/2 bottom-3 sm:bottom-[22px] flex items-center gap-0 sm:gap-0.5 bg-white rounded-full px-1.5 sm:px-3 py-0 sm:py-0.5 shadow-[0_10px_30px_rgb(0_0_0/.18)]"
       >
         {slides.map((s, n) => (
           <button
@@ -50,11 +50,11 @@ export default function HeroCarousel() {
             aria-label={`Show photo ${n + 1}`}
             aria-current={n === i}
             onClick={() => setI(n)}
-            className={`group h-6 grid place-items-center cursor-pointer transition-[width] ${ease} ${n === i ? "w-10" : "w-5"}`}
+            className={`group h-4 sm:h-6 grid place-items-center cursor-pointer transition-[width] ${ease} ${n === i ? "w-6 sm:w-10" : "w-3 sm:w-5"}`}
           >
             <span
-              className={`block h-2.5 rounded-full transition-all ${ease} ${
-                n === i ? "w-[30px] bg-[#4a4a50]" : "w-2.5 bg-[#c9c9cc] group-hover:bg-[#9a9aa0]"
+              className={`block h-1.5 sm:h-2.5 rounded-full transition-all ${ease} ${
+                n === i ? "w-4 sm:w-[30px] bg-[#4a4a50]" : "w-1.5 sm:w-2.5 bg-[#c9c9cc] group-hover:bg-[#9a9aa0]"
               }`}
             />
           </button>

@@ -1,9 +1,9 @@
 "use client";
-import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { isDark } from "@/lib/colours";
-import { shadeHref, type BrandFamily } from "@/lib/shadeCards";
+import { downloadLink, shadeHref, type BrandFamily } from "@/lib/shadeCards";
 import { openLeadForm } from "@/lib/lead";
 import { btn, wrap } from "@/lib/ui";
 
@@ -31,9 +31,36 @@ function Swatch({ name, code, hex, href }: { name: string; code: string; hex: st
 
 /**
  * "Need help selecting the right colours?" banner: a cropped shade-card fan on the left, text and a download button on the right.
- * Without a `pdf` link yet, the button opens the lead form instead.
+ * `pdf` (a Google Drive file link or a direct PDF link) downloads straight away. With `noShadeCard`
+ * the button shows a message instead (`onNoShadeCard`); with neither, it opens the lead form.
  */
-function DownloadBanner({ brand, pdf }: { brand: string; pdf?: string }) {
+function DownloadBanner({ brand, pdf, noShadeCard, onNoShadeCard }: { brand: string; pdf?: string; noShadeCard?: boolean; onNoShadeCard: () => void }) {
+  const [downloading, setDownloading] = useState(false);
+
+  // Fetches the PDF in the background and saves it, so the page never navigates away (no reload).
+  // If that fails (e.g. a network hiccup), falls back to opening the link, which still downloads it.
+  async function download() {
+    if (!pdf || downloading) return;
+    const url = downloadLink(pdf);
+    setDownloading(true);
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Download failed: ${res.status}`);
+      const file = URL.createObjectURL(await res.blob());
+      const a = document.createElement("a");
+      a.href = file;
+      a.download = `${brand.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-shade-card.pdf`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(file), 10_000);
+    } catch {
+      window.location.href = url;
+    } finally {
+      setDownloading(false);
+    }
+  }
+
   const icon = (
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden>
       <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -62,11 +89,11 @@ function DownloadBanner({ brand, pdf }: { brand: string; pdf?: string }) {
         <h3 className="mt-2.5 text-[clamp(20px,1.9vw,26px)] font-semibold leading-tight">Need help selecting the right colours for your walls?</h3>
         <p className="mt-1.5 text-[15px] text-mute">Download the {brand} shade card, carefully curated by our colour consultants for confident colour choices.</p>
         {pdf ? (
-          <a href={pdf} target="_blank" rel="noopener" download className={cta}>
-            {icon} Download Shade Card
-          </a>
+          <button type="button" onClick={download} disabled={downloading} aria-busy={downloading} className={`${cta} disabled:cursor-wait disabled:opacity-80`}>
+            {icon} {downloading ? "Downloading…" : "Download Shade Card"}
+          </button>
         ) : (
-          <button type="button" onClick={openLeadForm} className={cta}>
+          <button type="button" onClick={noShadeCard ? onNoShadeCard : openLeadForm} className={cta}>
             {icon} Download Shade Card
           </button>
         )}
@@ -85,17 +112,26 @@ export default function ShadeCardBrowser({
   families,
   pdf,
   showDownload = true,
+  noShadeCard = false,
 }: {
   brand: string;
   brandSlug: string;
   families: BrandFamily[];
   pdf?: string;
   showDownload?: boolean;
+  noShadeCard?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const q = useDeferredValue(query.trim().toLowerCase());
   const [expanded, setExpanded] = useState<string[]>([]);
   const row = useRef<HTMLDivElement>(null);
+  // Short message at the bottom of the screen; hides itself after a few seconds
+  const [toast, setToast] = useState("");
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(""), 3500);
+    return () => clearTimeout(t);
+  }, [toast]);
 
   const results = useMemo(
     () =>
@@ -188,7 +224,7 @@ export default function ShadeCardBrowser({
                 </div>
               )}
               {/* Download banner after every family except the last */}
-              {showDownload && i < results.length - 1 && <DownloadBanner brand={brand} pdf={pdf} />}
+              {showDownload && i < results.length - 1 && <DownloadBanner brand={brand} pdf={pdf} noShadeCard={noShadeCard} onNoShadeCard={() => setToast(`Sorry, we don't have a ${brand} shade card to download yet.`)} />}
             </div>
           );
         })}
@@ -198,6 +234,16 @@ export default function ShadeCardBrowser({
           trademark of its owner; Brikon Paints is not affiliated with it.
         </p>
       </section>
+      {/* Toast */}
+      <div
+        role="status"
+        aria-live="polite"
+        className={`fixed bottom-6 left-1/2 z-50 w-[min(92vw,440px)] -translate-x-1/2 rounded-xl bg-ink px-5 py-3.5 text-center text-[15px] text-white shadow-[0_18px_40px_rgb(0_0_0/.3)] transition duration-300 ${
+          toast ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+        }`}
+      >
+        {toast}
+      </div>
     </>
   );
 }

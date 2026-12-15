@@ -30,3 +30,13 @@ export const shadeSlug = (s: BrandShade) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 export const shadeHref = (brandSlug: string, s: BrandShade) => `/colour-catalogue/${brandSlug}/${shadeSlug(s)}`;
+
+/**
+ * Turns a Google Drive file link ("…/file/d/<id>/view?usp=sharing" or "…open?id=<id>") into a link
+ * that downloads the file straight away. Other links are returned unchanged.
+ * The file must be shared as "Anyone with the link".
+ */
+export function downloadLink(url: string) {
+  const id = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]+)/)?.[1];
+  return id ? `https://drive.usercontent.google.com/download?id=${id}&export=download` : url;
+}

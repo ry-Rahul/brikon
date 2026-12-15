@@ -156,7 +156,7 @@ export default function QuotationTool() {
                   {leadErr.name && <span className={err}>{leadErr.name}</span>}
                 </div>
                 <div>
-                  <input aria-label="Email" type="email" className={whiteField} placeholder="Eg: myname@gmail.com" autoComplete="email" value={lead.email} onChange={(e) => setL("email", e.target.value)} />
+                  <input aria-label="Email" type="email" className={whiteField} placeholder="Email (optional)" autoComplete="email" value={lead.email} onChange={(e) => setL("email", e.target.value)} />
                   {leadErr.email && <span className={err}>{leadErr.email}</span>}
                 </div>
                 <div>
@@ -167,7 +167,7 @@ export default function QuotationTool() {
                   {leadErr.phone && <span className={err}>{leadErr.phone}</span>}
                 </div>
                 <div>
-                  <input aria-label="Pin code" className={whiteField} placeholder="6 digit PIN code" inputMode="numeric" autoComplete="postal-code" maxLength={6} value={lead.pin} onChange={(e) => setL("pin", e.target.value.replace(/\D/g, ""))} />
+                  <input aria-label="Pin code" className={whiteField} placeholder="PIN code (optional)" inputMode="numeric" autoComplete="postal-code" maxLength={6} value={lead.pin} onChange={(e) => setL("pin", e.target.value.replace(/\D/g, ""))} />
                   {leadErr.pin && <span className={err}>{leadErr.pin}</span>}
                 </div>
               </div>

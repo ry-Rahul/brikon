@@ -76,7 +76,7 @@ export default function ShadeCardPage({ brand }: { brand: ShadeCardPageBrand }) 
             <LeadFormCard idPrefix="sc" />
           </div>
         </section>
-        <ShadeCardBrowser brand={brand.name} brandSlug={brand.slug} families={brand.families} pdf={brand.pdf} showDownload={brand.showDownload ?? true} />
+        <ShadeCardBrowser brand={brand.name} brandSlug={brand.slug} families={brand.families} pdf={brand.pdf} showDownload={brand.showDownload ?? true} noShadeCard={brand.noShadeCard} />
       </main>
       <Footer />
     </>

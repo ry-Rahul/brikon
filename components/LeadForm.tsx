@@ -10,6 +10,7 @@ const field =
   "w-full h-[42px] px-3 text-base sm:text-[14px] rounded-md border border-[#c9ccd1] bg-white text-ink placeholder:text-[#8a8f96] transition focus:border-brand focus:ring-[3px] focus:ring-brand/15";
 const lbl = "block text-[13px] text-black mb-1";
 const req = <span className="text-[#d0312d]"> *</span>;
+const opt = <span className="font-normal text-[#8a8f96]"> (optional)</span>;
 const err = "block text-[11px] text-[#d0312d] mt-0.5";
 
 function IndiaFlag() {
@@ -117,7 +118,7 @@ export default function LeadForm({
           </div>
 
           <div>
-            <label htmlFor={id("email")} className={lbl}>Email{req}</label>
+            <label htmlFor={id("email")} className={lbl}>Email{opt}</label>
             <input id={id("email")} type="email" className={field} value={f.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" placeholder="Eg: myname@gmail.com" />
             {errors.email && <span className={err}>{errors.email}</span>}
           </div>
@@ -143,7 +144,7 @@ export default function LeadForm({
               {errors.phone && <span className={err}>{errors.phone}</span>}
             </div>
             <div>
-              <label htmlFor={id("pin")} className={lbl}>PIN Code{req}</label>
+              <label htmlFor={id("pin")} className={lbl}>PIN Code{opt}</label>
               <input id={id("pin")} className={field} value={f.pin} onChange={(e) => set("pin", e.target.value.replace(/\D/g, ""))} inputMode="numeric" maxLength={6} autoComplete="postal-code" placeholder="6 digit PIN code" />
               {errors.pin && <span className={err}>{errors.pin}</span>}
             </div>

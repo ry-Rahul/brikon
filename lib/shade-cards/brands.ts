@@ -12,8 +12,11 @@ export type ShadeCardPageBrand = {
   slug: string; // URL part: /colour-catalogue/<slug>
   name: string; // "Asian Paints"
   families: BrandFamily[];
-  /** Link to the downloadable shade card. Leave empty until it exists: the download buttons then open the lead form. */
+  /** Link to the downloadable shade card: a Google Drive file link ("Share → Copy link", shared as "Anyone with the link")
+   *  or any direct PDF link. Leave empty until it exists: the download buttons then open the lead form. */
   pdf: string;
+  /** The brand has no shade card to download: the download buttons show a short message instead. */
+  noShadeCard?: boolean;
   /** Show the "Download shade card" banners between colour families. Default: true. */
   showDownload?: boolean;
   /** Background photo of the top banner. Default: the shade-card fan photo. */
@@ -27,7 +30,7 @@ export const BRANDS: Record<string, ShadeCardPageBrand> = {
     slug: "shadeCard-asianPaints",
     name: "Asian Paints",
     families: asianPaints as BrandFamily[],
-    pdf: "", // link to the downloadable shade card; until then the download buttons open the lead form
+    pdf: "https://drive.google.com/file/d/1YtmygnLdblPJqUujW2nO_FCEnSogb2ni/view?usp=sharing",
   },
   "shadeCard-nerolacPaints": {
     slug: "shadeCard-nerolacPaints",
@@ -35,6 +38,7 @@ export const BRANDS: Record<string, ShadeCardPageBrand> = {
     families: nerolacPaints as BrandFamily[],
     heroImage: "/misc/nerolac.jpg.webp",
     pdf: "",
+    noShadeCard: true, // download buttons say there is no Nerolac shade card yet
   },
   "shadeCard-duluxPaints": {
     slug: "shadeCard-duluxPaints",
@@ -42,15 +46,14 @@ export const BRANDS: Record<string, ShadeCardPageBrand> = {
     families: duluxPaints as BrandFamily[],
     heroImage: "/misc/dulux-bg.webp",
     heroTint: "from-[#7a4f00]/90 via-[#b9860f]/70 to-[#f2c94c]/35", // warm mustard-to-yellow wash
-    pdf: "",
-    showDownload: false, // no "Download shade card" banners on this page
+    pdf: "https://drive.google.com/file/d/1gtA3FT8kKAF8odp6UoyH-7rKf10dSep3/view?usp=sharing",
   },
   "shadeCard-nipponPaints": {
     slug: "shadeCard-nipponPaints",
     name: "Nippon Paints",
     families: nipponPaints as BrandFamily[],
     heroTint: "from-[#8f1d24]/90 via-[#c8424a]/70 to-[#f08a8a]/35", // deep red fading to light red
-    pdf: "",
+    pdf: "https://drive.google.com/file/d/12zRV6JomZ5rWMmQS0TyJ_UxjW1YuPie7/view?usp=sharing",
   },
 };
 

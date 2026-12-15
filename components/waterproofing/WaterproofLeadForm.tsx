@@ -43,12 +43,12 @@ export default function WaterproofLeadForm() {
     else setFailed(true);
   }
 
-  const field = (k: "name" | "phone" | "pin" | "email", label: string, placeholder: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+  const field = (k: "name" | "phone" | "pin" | "email", label: string, placeholder: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}, optional = false) => (
     <div>
       <div className={box(!!errors[k])}>
         <label htmlFor={`wp-${k}`} className={floating}>
           {label}
-          <span className="text-[#d0312d]"> *</span>
+          {optional ? <span className="font-normal opacity-70"> (optional)</span> : <span className="text-[#d0312d]"> *</span>}
         </label>
         <input
           id={`wp-${k}`}
@@ -99,8 +99,8 @@ export default function WaterproofLeadForm() {
             <form onSubmit={submit} noValidate className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
               {field("name", "Name", "Enter your name", { autoComplete: "name" })}
               {field("phone", "Mobile Number", "Enter mobile number", { inputMode: "numeric", maxLength: 10, autoComplete: "tel-national" })}
-              {field("pin", "PIN Code", "Enter your PIN code", { inputMode: "numeric", maxLength: 6, autoComplete: "postal-code" })}
-              {field("email", "Email", "Enter your email", { type: "email", autoComplete: "email" })}
+              {field("pin", "PIN Code", "Enter your PIN code", { inputMode: "numeric", maxLength: 6, autoComplete: "postal-code" }, true)}
+              {field("email", "Email", "Enter your email", { type: "email", autoComplete: "email" }, true)}
 
               <label className="inline-flex cursor-pointer items-center gap-2.5 text-[15px] sm:col-span-2 -mt-1">
                 <input type="checkbox" checked={f.whatsapp} onChange={(e) => set("whatsapp", e.target.checked)} className="size-[18px] cursor-pointer accent-[#f2b53c]" />

@@ -17,9 +17,10 @@ export type LeadErrors = Partial<Record<keyof LeadFields, string>>;
 export function validateLead(f: LeadFields): LeadErrors {
   const er: LeadErrors = {};
   if (f.name.trim().length < 2) er.name = "Please enter your full name";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) er.email = "Enter a valid email id";
+  // Email and PIN code are optional: only checked when filled in
+  if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) er.email = "Enter a valid email id";
   if (!/^[6-9]\d{9}$/.test(f.phone)) er.phone = "Enter a valid 10-digit mobile no";
-  if (!/^\d{6}$/.test(f.pin)) er.pin = "Enter a 6-digit pin code";
+  if (f.pin && !/^\d{6}$/.test(f.pin)) er.pin = "Enter a 6-digit pin code";
   if (!f.start) er.start = "Please choose when you plan to start";
   if (!f.localPainter) er.localPainter = "Please choose Yes or No";
   return er;
