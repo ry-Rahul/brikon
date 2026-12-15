@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { band, wrap } from "@/lib/ui";
 
 // Drawn placeholders for categories without a photo yet. Swap for real photos
@@ -73,9 +74,9 @@ function TowerArt() {
 }
 
 const cards = [
-  { label: "Interior painting", hint: "Living rooms, bedrooms, kitchens", img: "/services/exteriorPainting.webp", pick: { service: "Interior painting", home: "2 BHK" } },
-  { label: "Exterior painting", hint: "Inside and out, end to end", img: "/services/interiorPainting.webp", pick: { service: "Exterior painting", home: "Villa / Bungalow" } },
-  { label: "waterproofing services", hint: "Society and tower exteriors", img: "/services/waterProofingServices.webp", pick: { service: "Exterior painting", home: "High-rise apartment" } },
+  { label: "Interior painting", hint: "Living rooms, bedrooms, kitchens", img: "/services/exteriorPainting.webp", href: "/services/brikon-paints-painting-service/interior-paints-and-textures", pick: { service: "Interior painting", home: "2 BHK" } },
+  { label: "Exterior painting", hint: "Inside and out, end to end", img: "/services/interiorPainting.webp", href: "/services/brikon-paints-painting-service/exterior-paints-and-textures", pick: { service: "Exterior painting", home: "Villa / Bungalow" } },
+  { label: "waterproofing services", hint: "Society and tower exteriors", img: "/services/waterProofingServices.webp", href: "/services/waterproofing-solutions", pick: { service: "Exterior painting", home: "High-rise apartment" } },
   { label: "wood solutions", hint: "Offices, shops and showrooms", img: "/services/woodSolutions.webp", pick: { service: "Interior painting", home: "Office / Commercial" } },
 ];
 
@@ -96,6 +97,50 @@ export default function BookOurService() {
 <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 xl:grid-cols-4 sm:gap-5 sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0">
 
   {cards.map((c) => (
+    c.href ? (
+    // Has its own page: opens it (no full page reload)
+    <Link key={c.label} href={c.href} aria-label={`${c.label}: see the service page`} className="group relative flex-none basis-[78%] snap-start sm:basis-auto aspect-[7/10] overflow-hidden rounded-[22px] bg-sky cursor-pointer text-left no-underline">
+      {/* Full-card background image */}
+      <Image
+        src={c.img}
+        alt={c.label}
+        fill
+        sizes="(max-width: 640px) 80vw, (max-width: 1280px) 50vw, 25vw"
+        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+      />
+
+      {/* Subtle bottom gradient */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+
+    {/* Floating white label */}
+      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 rounded-[14px] bg-white px-4 py-3.5 shadow-lg transition-transform duration-300 group-hover:-translate-y-1">
+
+        {/* Card title */}
+        <h3 className="min-w-0 truncate whitespace-nowrap text-[clamp(16px,1.35vw,21px)] leading-tight font-normal text-[#222]">
+          {c.label}
+        </h3>
+
+        {/* Arrow icon */}
+        <span className="shrink-0 text-[#222] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M7 17L17 7M7 7h10v10"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      </div>
+    </Link>
+    ) : (
     <button
       key={c.label}
       onClick={() => book(c.pick)}
@@ -142,6 +187,7 @@ export default function BookOurService() {
         </span>
       </div>
     </button>
+    )
   ))}
 
 </div>

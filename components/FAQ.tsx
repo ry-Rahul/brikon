@@ -39,11 +39,15 @@ export default function FAQ({
   items = faqs,
   title = "Frequently asked questions",
   openFirst = false,
+  initial,
 }: {
   items?: FaqItem[];
   title?: string;
   openFirst?: boolean;
+  /** Show only this many questions at first, with a "View all" button for the rest */
+  initial?: number;
 }) {
+  const more = initial !== undefined && items.length > initial;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -61,8 +65,14 @@ export default function FAQ({
           {title}
         </h2>
         <div className="max-w-[900px] mx-auto mt-[clamp(20px,3vw,40px)]">
+          {/* Checked by the "View all" button: shows the hidden questions (no JavaScript needed) */}
+          {more && <input type="checkbox" id="faq-all" className="peer sr-only" aria-label="View all questions" />}
           {items.map((f, i) => (
-            <details key={f.q} open={openFirst && i === 0} className="group border-b border-[#d9d9d9]">
+            <details
+              key={f.q}
+              open={openFirst && i === 0}
+              className={`group border-b border-[#d9d9d9] ${more && i >= initial ? "hidden peer-checked:block" : ""}`}
+            >
               <summary className="flex items-center justify-between gap-6 cursor-pointer list-none py-5 sm:py-6 text-[16px] sm:text-[18px] font-semibold leading-snug text-[#232323]">
                 {f.q}
                 {/* + when closed, × in a grey circle when open */}
@@ -75,6 +85,15 @@ export default function FAQ({
               <p className="-mt-2 pb-6 pr-14 text-[15px] sm:text-[16px] leading-relaxed text-[#555]">{rich(f.a)}</p>
             </details>
           ))}
+          {more && (
+            <label
+              htmlFor="faq-all"
+              aria-hidden
+              className="mx-auto mt-8 flex w-fit cursor-pointer items-center gap-2 rounded-full border-2 border-ink px-7 py-2.5 text-[15px] font-semibold uppercase tracking-wide text-ink transition hover:bg-ink hover:text-white peer-checked:hidden peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2"
+            >
+              View all
+            </label>
+          )}
         </div>
       </div>
     </section>

@@ -27,7 +27,8 @@ export function Logo({ dark = false }: { dark?: boolean }) {
 // `soon` items are shown greyed out, without a link, until their page exists.
 const SUBMENUS: Record<string, { name: string; href: string; text: string; soon?: boolean }[]> = {
   Services: [
-    { name: "Painting", href: "/", text: "Interior and exterior painting for your home" },
+    { name: "Interior Painting", href: "/services/brikon-paints-painting-service/interior-paints-and-textures", text: "Paints, textures and finishes for every room" },
+    { name: "Exterior Painting", href: "/services/brikon-paints-painting-service/exterior-paints-and-textures", text: "Weatherproof paints and textures for your home's exterior" },
     { name: "Waterproofing Solutions", href: "/services/waterproofing-solutions", text: "Leak-free terraces, walls and bathrooms" },
   ],
   "Shade Cards": SHADE_CARDS.map((b) => ({

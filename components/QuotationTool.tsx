@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import type { JOB, SPACE } from "@/lib/pricing";
 import { LOCAL_PAINTER_OPTIONS, START_OPTIONS, validateLead, type LeadErrors, type LeadFields } from "@/lib/lead";
 import { wrap } from "@/lib/ui";
@@ -8,13 +9,6 @@ type Job = keyof typeof JOB;
 type Space = keyof typeof SPACE;
 
 const STEPS = 2; // form steps; step 3 is the thank-you message
-
-// Left-hand title for each step: [gold line, cream line, text below]
-const TITLES: Record<number, [string, string, string]> = {
-  1: ["Painting Quotation", "Calculator", "Fill in your details and get a personalised quotation for Brikon painting services."],
-  2: ["Your quotation", "is almost ready", "Share your details and our painting expert will prepare a quotation for your home."],
-  3: ["Request", "received", "Sit back and relax. Our team will take it from here."],
-};
 
 const q = "text-[clamp(17px,1.5vw,21px)] font-medium leading-tight text-white";
 const err = "block text-[13px] text-[#ffb4a8] mt-1.5";
@@ -102,23 +96,24 @@ export default function QuotationTool() {
     setLeadErr({});
   }
 
-  const [gold, cream, sub] = TITLES[step];
-
   return (
-    <section ref={top} className="relative overflow-hidden scroll-mt-[72px] bg-[#35304f] bg-[radial-gradient(ellipse_at_20%_20%,#4a4370_0%,transparent_60%),radial-gradient(ellipse_at_90%_90%,#2a2542_0%,transparent_55%)]">
-      <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16 items-center py-[clamp(36px,5vw,72px)]`}>
-        {/* Left: title changes with each step */}
-        <div key={step} className="animate-fade-in">
-          <h1 className="text-[clamp(30px,3.2vw,46px)] font-semibold leading-[1.1] tracking-tight">
-            <span className="text-[#f0c27b]">{gold}</span>
-            <br />
-            <span className="text-[#fbe6c2]">{cream}</span>
-          </h1>
-          <p className="mt-4 text-[clamp(15px,1.2vw,18px)] leading-snug text-white/85 max-w-[34ch]">{sub}</p>
+    <section ref={top} className="relative overflow-hidden scroll-mt-[72px] bg-[#14315f]">
+      <div className={`${wrap} grid gap-8 items-center py-[clamp(24px,3vw,40px)] lg:flex lg:justify-between lg:gap-16`}>
+        {/* Left: calculator artwork, on the same navy as the section so it blends in */}
+        <div>
+          <h1 className="sr-only">Painting Quotation Calculator</h1>
+          <Image
+            src="/services/Brikon_Quotation_Calculator.png"
+            alt="Brikon Paints painting quotation calculator: find out your painting cost with a quick estimate"
+            width={2400}
+            height={2006}
+            priority
+            className="mx-auto h-auto w-full max-w-[480px] lg:mx-0 lg:max-w-[440px]"
+          />
         </div>
 
         {/* Right: current step */}
-        <div aria-live="polite">
+        <div aria-live="polite" className="lg:w-full lg:max-w-[520px]">
           {step <= STEPS && (
             <p className="text-[14px] text-white/80 mb-5">
               Step {String(step).padStart(2, "0")} of {String(STEPS).padStart(2, "0")}
