@@ -31,6 +31,8 @@ export const metadata: Metadata = {
     "painting contractors NCR",
   ],
   formatDetection: { telephone: true },
+  // Google Search Console ownership check; keep after verification
+  verification: { google: "Nh_TU3aqCvItiEbrymwh7CbrEMwNr94SrX3W7wx5SDw" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
