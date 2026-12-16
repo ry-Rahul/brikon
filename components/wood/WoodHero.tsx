@@ -21,9 +21,9 @@ export default function WoodHero() {
 
       <div className="mx-auto flex min-h-[460px] max-w-[900px] flex-col items-center justify-center px-4 py-16 text-center sm:min-h-[600px] lg:min-h-[min(calc(100svh-108px),820px)]">
         <h1 className="font-semibold leading-[1.05] tracking-tight text-[clamp(38px,6.4vw,84px)] [text-shadow:0_4px_24px_rgb(0_0_0/.35)]">
-          Explore the
+          Wood Polish Services
           <br />
-          World of Wood
+          in Noida
         </h1>
         <a
           href="#wood-finishes"

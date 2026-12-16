@@ -29,7 +29,8 @@ export default function WaterproofHero() {
           </svg>
           {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG logo */}
           <img src="/svgs/logo.svg" alt="Brikon Paints" width={884} height={360} className="relative mx-auto h-[56px] sm:h-[72px] w-auto -my-2 brightness-0 invert" />
-          <h1 className="relative mt-3 font-sans font-bold leading-[1.02] tracking-tight">
+          {/* Decorative title artwork; the page's real heading (H1) is the line below the frame */}
+          <div aria-hidden className="relative mt-3 font-sans font-bold leading-[1.02] tracking-tight">
             <span className="block text-[clamp(34px,7vw,72px)]">
               DAMP PR
               <span className="relative inline-block">
@@ -42,10 +43,11 @@ export default function WaterproofHero() {
               OF
             </span>
             <span className="block text-[clamp(32px,6.4vw,66px)] font-medium tracking-wide">SOLUTIONS</span>
-          </h1>
+          </div>
         </div>
 
-        <p className="mt-8 text-[clamp(18px,2.4vw,26px)] font-medium">One stop solution for leak free homes</p>
+        <h1 className="mt-8 text-[clamp(22px,3vw,34px)] font-semibold">Waterproofing Services in Noida</h1>
+        <p className="mt-2 text-[clamp(16px,2vw,22px)] font-medium">One stop solution for leak free homes</p>
 
         <div className="mt-8 flex flex-col sm:flex-row gap-4">
           <a

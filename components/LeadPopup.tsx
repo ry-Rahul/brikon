@@ -5,28 +5,20 @@ import LeadForm, { useLeadForm } from "@/components/LeadForm";
 import { PHONE } from "@/lib/data";
 import { OPEN_LEAD_EVENT } from "@/lib/lead";
 
-const DELAY_MS = 5000; // opens 5 seconds after every page load
-
 export default function LeadPopup() {
   const [open, setOpen] = useState(false);
   // Form state lives here, so closing and reopening the popup keeps what was typed
   const lead = useLeadForm();
   const { setSent } = lead;
 
-  // Open 5 seconds after every page load / refresh
+  // Opens only when a visitor clicks a button such as "Book free consultation" (see openLeadForm in lib/lead.ts)
   useEffect(() => {
-    const t = setTimeout(() => setOpen(true), DELAY_MS);
-    // Buttons such as "Book free consultation" open it straight away (see openLeadForm in lib/lead.ts)
     const openNow = () => {
-      clearTimeout(t);
       setSent(false);
       setOpen(true);
     };
     window.addEventListener(OPEN_LEAD_EVENT, openNow);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener(OPEN_LEAD_EVENT, openNow);
-    };
+    return () => window.removeEventListener(OPEN_LEAD_EVENT, openNow);
   }, [setSent]);
 
   const close = () => setOpen(false);

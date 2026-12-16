@@ -1,7 +1,7 @@
 // Sample content for Brikon Paints. Replace names, prices, phone numbers and
 // store addresses with your real business details before going live.
 
-export const PHONE = "1800 555 0123";
+export const PHONE = "+91 95607 66704";
 
 export const services = [
   { id: "interior", name: "Interior painting", text: "Living rooms, bedrooms and kitchens painted with low-odour paints, furniture covered and floors masked.", icon: "roller" },

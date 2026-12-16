@@ -27,6 +27,8 @@ export default function Home() {
       <Header />
       <LeadPopup />
       <main>
+        {/* Page heading for Google and screen readers; the hero is a photo carousel, so it isn't shown visually */}
+        <h1 className="sr-only">Brikon Paints: Wall Paint &amp; Home Painting Services in Noida</h1>
         {/* Hero */}
         {/* Hero: photo banner (fixed height) with the form card overlapping its bottom edge on desktop */}
         <section className="relative">
