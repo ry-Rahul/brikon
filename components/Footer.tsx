@@ -1,10 +1,11 @@
 import { Logo } from "@/components/Header";
 import { PHONE, services } from "@/lib/data";
 import { wrap } from "@/lib/ui";
+import { BUSINESS } from "@/lib/site";
 import { CITIES } from "@/lib/cities";
 import { WHATSAPP_ICON, WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from "@/components/WhatsAppButton";
 
-// Replace "#" with your real profile links. `bg` is each network's brand colour; icons are drawn in white.
+// Add real profile links in place of "#": entries left as "#" are hidden, so the footer never shows dead links. `bg` is each network's brand colour; icons are drawn in white.
 const SOCIAL: { name: string; href: string; bg: string; viewBox?: string; icon: React.ReactNode }[] = [
   {
     name: "Facebook",
@@ -14,7 +15,7 @@ const SOCIAL: { name: string; href: string; bg: string; viewBox?: string; icon: 
   },
   {
     name: "Instagram",
-    href: "#",
+    href: BUSINESS.instagram,
     bg: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285AEB_90%)]",
     icon: (
       <g fill="none" stroke="currentColor" strokeWidth="1.9">
@@ -108,7 +109,7 @@ export default function Footer() {
               Paints, colours and complete home painting services for Indian homes. Build without doubt.
             </p>
             <ul className="flex flex-wrap gap-2.5 mt-6" aria-label="Brikon Paints on social media">
-              {SOCIAL.map((s) => (
+              {SOCIAL.filter((s) => s.href !== "#").map((s) => (
                 <li key={s.name}>
                   <a
                     href={s.href}

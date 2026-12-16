@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BookingForm from "@/components/BookingForm";
-import HeroCarousel from "@/components/HeroCarousel";
+import HeroVideo from "@/components/HeroVideo";
 import BookOurService from "@/components/BookOurService";
 import StoreMap from "@/components/StoreMap";
 import LeadPopup from "@/components/LeadPopup";
@@ -30,10 +30,10 @@ export default function Home() {
         {/* Page heading for Google and screen readers; the hero is a photo carousel, so it isn't shown visually */}
         <h1 className="sr-only">Brikon Paints: Wall Paint &amp; Home Painting Services in Noida</h1>
         {/* Hero */}
-        {/* Hero: photo banner (fixed height) with the form card overlapping its bottom edge on desktop */}
+        {/* Hero: looping video banner (fixed height) with the form card overlapping its bottom edge on desktop */}
         <section className="relative">
           <div className="absolute inset-x-0 top-0 aspect-[2000/833] overflow-hidden bg-navy">
-            <HeroCarousel />
+            <HeroVideo />
           </div>
 
           <div className={`${wrap} relative z-[2] grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:gap-12`}>

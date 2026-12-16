@@ -26,6 +26,8 @@ export const BUSINESS = {
   /** Same as the footer: Mon–Sat, 9 am to 7 pm. Empty = not shown to Google. */
   openingHours: ["Mo-Sa 09:00-19:00"] as string[],
   priceRange: "₹₹",
+  /** Official social profiles. Shown in the footer and given to Google as the business's profiles. */
+  instagram: "https://www.instagram.com/brikon.in/",
 };
 
 /** Default link-preview image (app/opengraph-image.jpg), used when a page has no picture of its own. */
@@ -72,6 +74,7 @@ export function businessJsonLd() {
         },
         geo: { "@type": "GeoCoordinates", latitude: b.lat, longitude: b.lng },
         hasMap: b.mapUrl,
+        sameAs: [b.instagram].filter(Boolean),
         areaServed: b.areaServed.map((name) => ({ "@type": "City", name })),
         ...(b.openingHours.length && { openingHours: b.openingHours }),
         makesOffer: [

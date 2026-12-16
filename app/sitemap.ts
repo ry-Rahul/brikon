@@ -4,6 +4,7 @@ import { BLOGS } from "@/lib/blogs";
 import { CITIES } from "@/lib/cities";
 import { CATALOGUE, FAMILIES } from "@/lib/colours";
 import { BRANDS } from "@/lib/shade-cards/brands";
+import { WOOD_TYPES, woodTypeHref } from "@/components/wood/finishes";
 
 // Served at /sitemap.xml. Built from the same data as the pages, so new blogs,
 // colour families and shades are listed automatically.
@@ -27,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/blogs", 0.7, "weekly"),
     page(CATALOGUE, 0.7),
     ...CITIES.map((c) => page(`/${c.slug}`, 0.9)),
+    // Wood finish pages opened from the cards on the wood solutions page
+    ...WOOD_TYPES.map((t) => page(woodTypeHref(t.slug), 0.7)),
   ];
 
   const blogs: Entry[] = BLOGS.map((b) => ({
