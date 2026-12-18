@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 /** The public address of the website, without a trailing slash. Set NEXT_PUBLIC_SITE_URL when the domain changes. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.brikon.in").replace(/\/+$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://brikon.in").replace(/\/+$/, "");
 export const SITE_NAME = "Brikon Paints";
 
 /**
