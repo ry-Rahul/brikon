@@ -10,7 +10,7 @@
       <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>XML Sitemap | Brikon Paints</title>
+        <title>XML Sitemap | Brikon Home Paintingainting</title>
         <style>
           body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1a2836; background: #fbf8f2; margin: 0; padding: 32px 20px; }
           .wrap { max-width: 1080px; margin: 0 auto; }
@@ -31,7 +31,7 @@
       <body>
         <div class="wrap">
           <div class="head">
-            <h1>Brikon Paints — XML Sitemap</h1>
+            <h1>Brikon Home Paintingainting — XML Sitemap</h1>
             <p>Structured sitemap index &amp; section sitemaps for <a href="https://brikon.in">brikon.in</a>. <a href="/sitemap.xml">View Sitemap Index</a></p>
           </div>
           <xsl:choose>

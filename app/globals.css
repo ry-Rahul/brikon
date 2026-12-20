@@ -25,6 +25,14 @@
   @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 }
 
+/* Endless logo rows: the list is drawn twice, and sliding by half loops seamlessly.
+   animate-marquee goes left, animate-marquee-rev goes right. */
+@theme {
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-rev: marquee 40s linear infinite reverse;
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+}
+
 /* font-sans = Instrument Sans (body text), font-display = Manrope (headings), font-fredoka = Fredoka */
 @theme inline {
   --font-sans: var(--font-instrument), system-ui, sans-serif;

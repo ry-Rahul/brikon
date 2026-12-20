@@ -6,11 +6,13 @@ import BookOurService from "@/components/BookOurService";
 import StoreMap from "@/components/StoreMap";
 import LeadPopup from "@/components/LeadPopup";
 import WhyChooseUs from "@/components/WhyChooseUs";
+import ProjectsServed from "@/components/ProjectsServed";
 import FAQ from "@/components/FAQ";
 import SeoContent from "@/components/SeoContent";
 import { wrap } from "@/lib/ui";
 import PaintingCalculator from "@/components/PaintingCalculator";
 import TransformProcess from "@/components/TransformProcess";
+import GoogleReviews from "@/components/reviews/GoogleReviews";
 
 const icons: Record<string, React.ReactNode> = {
   roller: <path d="M4 4h12v5H4zM16 6h3v6h-8v3M10 15h2v6h-2z" />,
@@ -28,7 +30,7 @@ export default function Home() {
       <LeadPopup />
       <main>
         {/* Page heading for Google and screen readers; the hero is a photo carousel, so it isn't shown visually */}
-        <h1 className="sr-only">Brikon Paints: Wall Paint &amp; Home Painting Services in Noida</h1>
+        <h1 className="sr-only">Brikon Home Painting: Wall Paint &amp; Home Painting Services in Noida</h1>
         {/* Hero */}
         {/* Hero: looping video banner (fixed height) with the form card overlapping its bottom edge on desktop */}
         <section className="relative">
@@ -48,8 +50,10 @@ export default function Home() {
 
         <BookOurService />
         <WhyChooseUs />
+        <ProjectsServed />
         <PaintingCalculator />
         <TransformProcess />
+        <GoogleReviews />
         {/* <ColourOfTheYear /> */}
 
         {/* Services */}

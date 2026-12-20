@@ -7,9 +7,9 @@ type Block = { id: string; heading: string; intro: string[]; items?: Item[] };
 const blocks: Block[] = [
   {
     id: "brikon-home-painting-service",
-    heading: "Brikon Paints Home Painting Service in Noida & NCR",
+    heading: "Brikon Home Paintingainting Service in Noida & NCR",
     intro: [
-      "Painting a home is more than picking a colour. It takes the right surface preparation, the right paint for each wall, and a team that turns up on time and finishes the job properly. Brikon Paints handles all of it for you: a site visit and wall check before we quote, colour guidance, quality paints, a supervisor on every job, and a full cleanup when the work is done. You get a clear, itemised quote up front, so you know what you are paying for before a single wall is touched.",
+      "Painting a home is more than picking a colour. It takes the right surface preparation, the right paint for each wall, and a team that turns up on time and finishes the job properly. Brikon Home Paintingainting handles all of it for you: a site visit and wall check before we quote, colour guidance, quality paints, a supervisor on every job, and a full cleanup when the work is done. You get a clear, itemised quote up front, so you know what you are paying for before a single wall is touched.",
       "Beyond regular wall painting, Brikon can help with every surface in your home:",
     ],
     items: [
@@ -47,7 +47,7 @@ const blocks: Block[] = [
   },
   {
     id: "why-choose-brikon-paints",
-    heading: "Why choose Brikon Paints for your home?",
+    heading: "Why choose Brikon Home Paintingainting for your home?",
     intro: [
       "Brikon is built on one promise: **build without doubt**. Our rates are open and every quote is itemised, so there are no surprises on the final bill. A supervisor oversees your job from wall preparation to cleanup, our trained painters take care of your home and furniture, and we stick to the timeline we agree with you. Good paint, honest pricing and work done right the first time.",
     ],
@@ -60,26 +60,26 @@ export default function SeoContent() {
   return (
     <section className="pb-[clamp(48px,6vw,88px)]" aria-label="About Brikon painting services">
       <div className={wrap}>
-      <div className="max-w-[900px] mx-auto grid gap-[clamp(40px,5vw,64px)]">
-        {blocks.map((b) => (
-          <article key={b.id} aria-labelledby={b.id}>
-            <h2 id={b.id} className="text-center text-[clamp(22px,2.2vw,30px)] font-semibold">{b.heading}</h2>
-            <div className="mt-5 grid gap-3 text-[15px] sm:text-[16px] leading-relaxed text-[#444]">
-              {b.intro.map((p) => <p key={p.slice(0, 32)}>{rich(p)}</p>)}
-            </div>
-            {b.items && (
-              <div className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
-                {b.items.map((it) => (
-                  <section key={it.title}>
-                    <h3 className="font-sans text-[17px] sm:text-[19px] font-semibold text-[#232323]">{it.title}</h3>
-                    <p className="mt-2 text-[15px] sm:text-[16px] leading-relaxed text-[#555]">{it.text}</p>
-                  </section>
-                ))}
+        <div className="max-w-[900px] mx-auto grid gap-[clamp(40px,5vw,64px)]">
+          {blocks.map((b) => (
+            <article key={b.id} aria-labelledby={b.id}>
+              <h2 id={b.id} className="text-center text-[clamp(22px,2.2vw,30px)] font-semibold">{b.heading}</h2>
+              <div className="mt-5 grid gap-3 text-[15px] sm:text-[16px] leading-relaxed text-[#444]">
+                {b.intro.map((p) => <p key={p.slice(0, 32)}>{rich(p)}</p>)}
               </div>
-            )}
-          </article>
-        ))}
-      </div>
+              {b.items && (
+                <div className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
+                  {b.items.map((it) => (
+                    <section key={it.title}>
+                      <h3 className="font-sans text-[17px] sm:text-[19px] font-semibold text-[#232323]">{it.title}</h3>
+                      <p className="mt-2 text-[15px] sm:text-[16px] leading-relaxed text-[#555]">{it.text}</p>
+                    </section>
+                  ))}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

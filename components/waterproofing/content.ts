@@ -7,10 +7,10 @@ export type ContentBlock = { heading: string; paras: string[]; list?: string[]; 
 
 export const WATERPROOF_CONTENT: ContentBlock[] = [
   {
-    heading: "Why Choose Brikon Paints for Waterproofing?",
+    heading: "Why Choose Brikon Home Paintingainting for Waterproofing?",
     paras: [
       "Waterproofing is one of the most important things you can do to protect your home. The right treatment keeps your walls, ceilings and roof dry for years; the wrong one leads to leaks that keep coming back.",
-      "Brikon Paints looks after the whole job: inspection, diagnosis, recommendation, application and a final check. Our trained team finds where the water is really coming from before suggesting a fix, so you pay for a solution that works, not for guesswork.",
+      "Brikon Home Paintingainting looks after the whole job: inspection, diagnosis, recommendation, application and a final check. Our trained team finds where the water is really coming from before suggesting a fix, so you pay for a solution that works, not for guesswork.",
     ],
   },
   {
@@ -31,7 +31,7 @@ export const WATERPROOF_CONTENT: ContentBlock[] = [
   },
   {
     heading: "Types of Waterproofing Services We Offer",
-    paras: ["Brikon Paints offers waterproofing for every part of your home, including:"],
+    paras: ["Brikon Home Paintingainting offers waterproofing for every part of your home, including:"],
     list: [
       "Bathroom waterproofing",
       "Terrace and roof waterproofing",
@@ -85,11 +85,11 @@ export const WATERPROOF_CONTENT: ContentBlock[] = [
     paras: [
       "The cost depends on the area to be treated, the condition of the surface, the system used and how serious the problem is. Extra repairs such as crack filling or replacing damaged plaster can add to the total.",
       "Basic treatments are affordable, while long-lasting systems for terraces and bathrooms cost more, but they save you from repeated damage and repairs.",
-      "Brikon Paints gives you a clear, itemised quote after a site inspection, so you know exactly what you are paying for before any work begins.",
+      "Brikon Home Paintingainting gives you a clear, itemised quote after a site inspection, so you know exactly what you are paying for before any work begins.",
     ],
   },
   {
-    heading: "Why Brikon Paints Waterproofing Stands Out",
+    heading: "Why Brikon Home Paintingainting Waterproofing Stands Out",
     paras: [
       "Unlike a quick patch-up, Brikon starts with a proper diagnosis using moisture meters, crack checks and a surface assessment. You get a recommendation based on what is actually causing the problem, applied by a trained team and checked by a supervisor before handover.",
     ],
@@ -98,8 +98,8 @@ export const WATERPROOF_CONTENT: ContentBlock[] = [
 
 export const WATERPROOF_FAQS: FaqItem[] = [
   { q: "What types of waterproofing services are there?", a: "The main types are bathroom, terrace and roof, exterior wall, interior wall (damp proofing), basement, water tank and foundation waterproofing, plus crack filling and tile joint repairs." },
-  { q: "What is included in Brikon Paints' waterproofing service?", a: "An expert inspection to find the cause, a recommended system for each problem area, surface preparation, application by our trained team, and a final check before handover." },
-  { q: "Why should I hire Brikon Paints for waterproofing?", a: "We diagnose before we treat, use proven waterproofing systems and send a trained team with a supervisor, so you get an accurate fix that lasts instead of repeated patch-ups." },
+  { q: "What is included in Brikon Home Paintingainting's waterproofing service?", a: "An expert inspection to find the cause, a recommended system for each problem area, surface preparation, application by our trained team, and a final check before handover." },
+  { q: "Why should I hire Brikon Home Paintingainting for waterproofing?", a: "We diagnose before we treat, use proven waterproofing systems and send a trained team with a supervisor, so you get an accurate fix that lasts instead of repeated patch-ups." },
   { q: "What are the advantages of waterproofing before the monsoon?", a: "Treating your home before the rains prevents sudden leaks, dampness, fungus and structural damage, and dry weather gives the best conditions for the work." },
   { q: "How do I find a good waterproofing service near me?", a: "Book a free site visit on this page, call us, or message us on WhatsApp. Our expert will inspect your home and explain the options." },
   { q: "Who does the diagnosis, and how?", a: "A trained Brikon expert inspects your home using a moisture meter, a visual check of cracks and joints, and a surface assessment to find where the water is coming from." },
@@ -107,7 +107,7 @@ export const WATERPROOF_FAQS: FaqItem[] = [
   { q: "How long does waterproofing take?", a: "It depends on the area and the system used. Small jobs can be finished quickly, while terraces or several areas take longer. We give you a clear timeline with your quote." },
   { q: "Is waterproofing useful for a new home?", a: "Yes. Waterproofing a new home protects it from early leaks and keeps walls and finishes in good condition for longer." },
   { q: "Is waterproofing useful for an existing home?", a: "Yes. In an existing home it stops further damage, fixes problems that keep coming back and extends the life of your walls, roof and paint." },
-  { q: "Why choose Brikon Paints waterproofing solutions?", a: "Proper diagnosis, the right system for each area, a trained team and supervised work, with an itemised quote before anything starts." },
+  { q: "Why choose Brikon Home Paintingainting waterproofing solutions?", a: "Proper diagnosis, the right system for each area, a trained team and supervised work, with an itemised quote before anything starts." },
   { q: "Which waterproofing product is right for my home?", a: "It depends on the area, the surface and how serious the leakage is. Our expert recommends the right system after inspecting your home." },
   { q: "Is there a warranty on waterproofing?", a: "Warranty depends on the system and area treated. Our team explains the warranty for your chosen solution before the work starts." },
 ];

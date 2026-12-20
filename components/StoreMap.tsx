@@ -22,7 +22,7 @@ export default function StoreMap() {
         <div>
           <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-brand">Find a store</p>
           <h2 className="mt-2 text-[clamp(28px,3.4vw,44px)] font-bold leading-tight">{STORE.name}</h2>
-          <p className="mt-3 text-[16px] text-mute">See shade cards, get colour advice and buy Brikon paints.</p>
+          <p className="mt-3 text-[16px] text-mute">See shade cards, get colour advice and buy Brikon Home Painting.</p>
           <p className="mt-4 flex gap-2.5 text-[16px] text-ink">
             <svg className="mt-1 flex-none text-brand" width="20" height="20" viewBox="0 0 24 24" aria-hidden>
               <path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" strokeWidth="2" />

@@ -8,8 +8,8 @@ import { band, wrap } from "@/lib/ui";
 import { pageMeta } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Wall Painting Cost Calculator: Price per Sq Ft | Brikon Paints",
-  "Estimate your home painting cost per sq ft in two quick steps. Get a free site visit and an itemised wall painting quotation from Brikon Paints in Noida & NCR.",
+  "Wall Painting Cost Calculator: Price per Sq Ft | Brikon Home Paintingainting",
+  "Estimate your home painting cost per sq ft in two quick steps. Get a free site visit and an itemised wall painting quotation from Brikon Home Paintingainting in Noida & NCR.",
   "/resources/tools/paint-quotation"
 );
 

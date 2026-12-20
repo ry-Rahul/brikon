@@ -130,7 +130,7 @@ export default function BookingForm() {
             {errors.pin && <span className={err}>{errors.pin}</span>}
           </div>
         </div>
-{/* 
+        {/* 
          <label className="inline-flex items-center gap-2.5 cursor-pointer text-[14px]">
           <input id="b-wa" type="checkbox" checked={f.whatsapp} onChange={(e) => set("whatsapp", e.target.checked)} className="size-[18px] accent-[#9a9ea4] cursor-pointer" />
           Get updates on WhatsApp
@@ -157,7 +157,7 @@ export default function BookingForm() {
         </fieldset>
 
         <p className="text-[13px] leading-snug text-[#4b5058]">
-          By proceeding, I authorise Brikon Paints and its partners to contact me via WhatsApp, phone calls, SMS and e-mail, and I agree
+          By proceeding, I authorise Brikon Home Paintingainting and its partners to contact me via WhatsApp, phone calls, SMS and e-mail, and I agree
           to the <a href="#" className="text-[#1a0dab] underline">Terms &amp; Conditions</a> and <a href="#" className="text-[#1a0dab] underline">Privacy Policy</a>.
         </p>
 

@@ -4,7 +4,7 @@ import { EXTERIOR_CONTENT, EXTERIOR_FAQS } from "@/components/painting/exterior"
 import { pageMeta } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Exterior House Painting Services in Noida & NCR | Brikon Paints",
+  "Exterior House Painting Services in Noida & NCR | Brikon Home Paintingainting",
   "Weatherproof exterior wall painting and textures for homes in Noida & NCR. Crack filling, damp-proof primers and long-life exterior paints, with a free site inspection and cleanup.",
   "/services/brikon-paints-painting-service/exterior-paints-and-textures"
 );
@@ -14,12 +14,12 @@ export default function ExteriorPaintingPage() {
     <PaintingServicePage
       s={{
         hero: {
-          id: "v1797315777/b_remove_this_beautifu.webp",
+          id: "v1797790163/Brikon_exterior_painting_banner.png",
           width: 1575,
           height: 656,
-          alt: "Freshly painted two-storey house: protect your home exteriors with Brikon Paints",
+          alt: "Freshly painted two-storey house: protect your home exteriors with Brikon Home Paintingainting",
         },
-        h1: "Exterior Wall Painting Services by Brikon Paints",
+        h1: "Exterior Wall Painting Services by Brikon Home Paintingainting",
         beforeAfter: {
           src: "/services/exteriorBeforeAfter.webp",
           width: 1312,

@@ -1,6 +1,6 @@
-# Brikon Paints
+# Brikon Home Paintingainting
 
-Marketing and service-booking web application for **Brikon Paints** — showcasing interior/exterior paints, waterproofing, wood finishes, interactive colour tools, a painting cost estimator, store locator, and free site-survey booking.
+Marketing and service-booking web application for **Brikon Home Paintingainting** — showcasing interior/exterior paints, waterproofing, wood finishes, interactive colour tools, a painting cost estimator, store locator, and free site-survey booking.
 
 ## Tech Stack
 

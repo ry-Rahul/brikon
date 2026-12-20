@@ -65,7 +65,7 @@ export default function ShadeDetail({
     e.preventDefault(); // stay on the page; the link is still there for search engines and new tabs
     setShade(s);
     window.history.replaceState(null, "", shadeHref(brandSlug, s));
-    document.title = `${s.name} (${s.code}) | ${brand} Shade | Brikon Paints`;
+    document.title = `${s.name} (${s.code}) | ${brand} Shade | Brikon Home Paintingainting`;
   }
 
   const thumb = (on: boolean) =>
@@ -117,9 +117,8 @@ export default function ShadeDetail({
                   onClick={(e) => pick(s, e)}
                   aria-current={on ? "true" : undefined}
                   title={`${s.name} · ${s.code}`}
-                  className={`grid aspect-square place-items-center rounded-tl-[28px] rounded-br-md rounded-tr-md rounded-bl-md transition ${
-                    on ? "shadow-[0_8px_20px_rgb(15_20_28/.18)]" : "ring-1 ring-black/5 hover:-translate-y-0.5"
-                  }`}
+                  className={`grid aspect-square place-items-center rounded-tl-[28px] rounded-br-md rounded-tr-md rounded-bl-md transition ${on ? "shadow-[0_8px_20px_rgb(15_20_28/.18)]" : "ring-1 ring-black/5 hover:-translate-y-0.5"
+                    }`}
                   style={{ background: s.hex }}
                 >
                   {on && <Check dark={brightness(s.hex) <= 0.42} />}

@@ -11,7 +11,7 @@ export default function StoreLocator() {
     <section className={`${band} bg-cream`} id="stores">
       <div className={wrap}>
         <h2 className={h2}>Find a Brikon store</h2>
-        <p className={lead}>See shade cards, get colour advice and buy Brikon paints near you.</p>
+        <p className={lead}>See shade cards, get colour advice and buy Brikon Home Painting near you.</p>
         <div className="flex flex-wrap gap-3 items-end mt-5">
           <label className={`${label} flex-[1_1_260px]`}>
             City or pincode

@@ -140,7 +140,7 @@ export default function PaintingServicePage({ s }: { s: PaintingService }) {
               Starting a home painting or renovation project is exciting, but making the right choices can feel overwhelming.
             </p>
             <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-[#4a4f57]">
-              With the Brikon Paints painting service, you get a seamless, safe and expertly managed experience, from choosing colours to the final
+              With the Brikon Home Paintingainting painting service, you get a seamless, safe and expertly managed experience, from choosing colours to the final
               coat.
             </p>
             <ul className="mt-9 grid grid-cols-2 gap-6 sm:grid-cols-4">
@@ -191,11 +191,11 @@ export default function PaintingServicePage({ s }: { s: PaintingService }) {
 
         {/* Why Brikon: comparison banner (scrolls sideways on phones so the text stays readable) */}
         <section className={`${wrap} pb-[clamp(48px,6vw,88px)]`}>
-          <h2 className="sr-only">Reasons to opt for Brikon Paints</h2>
+          <h2 className="sr-only">Reasons to opt for Brikon Home Paintingainting</h2>
           <div className="-mx-4 overflow-x-auto px-4 pb-2 [scrollbar-width:thin] md:mx-0 md:px-0">
             <Image
               src="/services/Brikon_Paints_Banner.webp"
-              alt="Reasons to opt for Brikon Paints: genuine branded paints, end-to-end managed, wall health checkup, material and labour cost included, furniture and electrical outlets masking, post-painting cleanup and on-time completion, compared with others"
+              alt="Reasons to opt for Brikon Home Paintingainting: genuine branded paints, end-to-end managed, wall health checkup, material and labour cost included, furniture and electrical outlets masking, post-painting cleanup and on-time completion, compared with others"
               width={2000}
               height={783}
               sizes="(min-width: 1360px) 1360px, (min-width: 768px) 100vw, 760px"

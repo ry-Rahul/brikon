@@ -131,7 +131,7 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
     getEntries: () =>
       dedupeEntries([
         entry("/", maxFileLastMod("app/page.tsx", "components/HeroVideo.tsx", "components/Products.tsx"), 1.0, "weekly", [
-          { loc: "/opengraph-image.jpg", title: "Brikon Paints - Wall Painting Services in Noida & NCR" },
+          { loc: "/opengraph-image.jpg", title: "Brikon Home Paintingainting - Wall Painting Services in Noida & NCR" },
           { loc: "/services/interiorPainting.webp", title: "Interior Wall Painting Services" },
           { loc: "/services/exteriorPainting.webp", title: "Exterior House Painting Services" },
           { loc: "/services/waterProofingServices.webp", title: "Waterproofing Solutions" },

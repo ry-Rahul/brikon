@@ -17,7 +17,7 @@ function Swatch({ name, code, hex, href }: { name: string; code: string; hex: st
       <Link
         href={href}
         title={`${name} · ${code} · ${hex}`}
-        className="relative block aspect-[6/5] rounded-xl no-underline ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-lg"
+        className="relative block aspect-[6/5] rounded-md rounded-tr-[44px] no-underline ring-1 ring-black/10 transition hover:-translate-y-1 hover:shadow-lg"
         style={{ background: hex }}
       >
         <div className={`absolute inset-x-2.5 bottom-2.5 grid justify-items-start gap-1 text-[13px] sm:text-[14px] ${dark ? "text-white" : "text-ink"}`}>
@@ -161,7 +161,7 @@ export default function ShadeCardBrowser({
         <div ref={row} className="mt-6 flex snap-x gap-5 overflow-x-auto pb-3 [scrollbar-width:thin]">
           {families.map((f) => (
             <a key={f.slug} href={`#${f.slug}`} onClick={() => setQuery("")} className="group w-[112px] flex-none snap-start text-center no-underline">
-              <span className="block aspect-square rounded-xl ring-1 ring-black/5 transition group-hover:-translate-y-1 group-hover:shadow-lg" style={{ background: f.hex }} />
+              <span className="block aspect-square rounded-md rounded-tr-[28px] ring-1 ring-black/10 transition group-hover:-translate-y-1 group-hover:shadow-lg" style={{ background: f.hex }} />
               <span className="mt-2.5 block text-[15px] font-medium text-ink group-hover:text-brand">{f.name}</span>
               <span className="block text-[12px] text-mute">{f.shades.length} shades</span>
             </a>
@@ -231,16 +231,15 @@ export default function ShadeCardBrowser({
 
         <p className="mt-12 text-center text-[13px] text-mute">
           Colours on screen are close matches and can differ from the paint on your wall. Check a physical shade card before you buy. {brand} is a
-          trademark of its owner; Brikon Paints is not affiliated with it.
+          trademark of its owner; Brikon Home Paintingainting is not affiliated with it.
         </p>
       </section>
       {/* Toast */}
       <div
         role="status"
         aria-live="polite"
-        className={`fixed bottom-6 left-1/2 z-50 w-[min(92vw,440px)] -translate-x-1/2 rounded-xl bg-ink px-5 py-3.5 text-center text-[15px] text-white shadow-[0_18px_40px_rgb(0_0_0/.3)] transition duration-300 ${
-          toast ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
-        }`}
+        className={`fixed bottom-6 left-1/2 z-50 w-[min(92vw,440px)] -translate-x-1/2 rounded-xl bg-ink px-5 py-3.5 text-center text-[15px] text-white shadow-[0_18px_40px_rgb(0_0_0/.3)] transition duration-300 ${toast ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+          }`}
       >
         {toast}
       </div>

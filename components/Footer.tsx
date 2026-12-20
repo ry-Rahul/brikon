@@ -9,7 +9,7 @@ import { WHATSAPP_ICON, WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from "@/components/W
 const SOCIAL: { name: string; href: string; bg: string; viewBox?: string; icon: React.ReactNode }[] = [
   {
     name: "Facebook",
-    href: "#",
+    href: BUSINESS.facebook,
     bg: "bg-[#1877F2]",
     icon: <path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z" />,
   },
@@ -27,7 +27,7 @@ const SOCIAL: { name: string; href: string; bg: string; viewBox?: string; icon: 
   },
   {
     name: "YouTube",
-    href: "#",
+    href: BUSINESS.youtube,
     bg: "bg-[#FF0000]",
     icon: (
       <>
@@ -38,7 +38,7 @@ const SOCIAL: { name: string; href: string; bg: string; viewBox?: string; icon: 
   },
   {
     name: "X (Twitter)",
-    href: "#",
+    href: BUSINESS.x,
     bg: "bg-black ring-1 ring-white/25",
     icon: <path fill="currentColor" d="M17.3 3.5h3l-6.6 7.6 7.8 9.4h-6.1l-4.8-5.9-5.5 5.9h-3l7.1-8.1L1.8 3.5H8l4.3 5.4zm-1 15.2h1.7L7.1 5.2H5.3z" />,
   },
@@ -108,7 +108,7 @@ export default function Footer() {
             <p className="mt-4 max-w-[34ch] leading-relaxed">
               Paints, colours and complete home painting services for Indian homes. Build without doubt.
             </p>
-            <ul className="flex flex-wrap gap-2.5 mt-6" aria-label="Brikon Paints on social media">
+            <ul className="flex flex-wrap gap-2.5 mt-6" aria-label="Brikon Home Paintingainting on social media">
               {SOCIAL.filter((s) => s.href !== "#").map((s) => (
                 <li key={s.name}>
                   <a
@@ -156,7 +156,7 @@ export default function Footer() {
               </li>
               <li className="flex gap-3">
                 <Icon d="M3 6h18v12H3zM3 7l9 6 9-6" />
-                <a href="mailto:hello@brikonpaints.com" className={link}>hello@brikonpaints.com</a>
+                <a href={`mailto:${BUSINESS.email}`} className={link}>{BUSINESS.email}</a>
               </li>
               <li className="flex gap-3">
                 <Icon d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5" />
@@ -180,7 +180,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col gap-3 py-6 border-t border-white/10 text-[13px] sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} Brikon Paints. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Brikon Home Paintingainting. All rights reserved.</span>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li><a href="#" className={link}>Privacy Policy</a></li>
             <li><a href="#" className={link}>Terms &amp; Conditions</a></li>

@@ -28,7 +28,7 @@ export default function WaterproofHero() {
             <path d="M8 332V78L320 8l312 70v254z" stroke="white" strokeWidth="6" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           </svg>
           {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG logo */}
-          <img src="/svgs/logo.svg" alt="Brikon Paints" width={884} height={360} className="relative mx-auto h-[56px] sm:h-[72px] w-auto -my-2 brightness-0 invert" />
+          <img src="/svgs/logo.svg" alt="Brikon Home Paintingainting" width={884} height={360} className="relative mx-auto h-[56px] sm:h-[72px] w-auto -my-2 brightness-0 invert" />
           {/* Decorative title artwork; the page's real heading (H1) is the line below the frame */}
           <div aria-hidden className="relative mt-3 font-sans font-bold leading-[1.02] tracking-tight">
             <span className="block text-[clamp(34px,7vw,72px)]">

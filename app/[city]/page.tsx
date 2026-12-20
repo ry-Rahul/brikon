@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCity((await params).city);
   if (!c) return {};
   return pageMeta(
-    `Wall Painting Services in ${c.name} | Home Painters | Brikon Paints`,
+    `Wall Painting Services in ${c.name} | Home Painters | Brikon Home Paintingainting`,
     `Professional wall painting services in ${c.name}: interior & exterior painting, waterproofing and wood polish. Free site visit, itemised per sq ft quote and full cleanup.`,
     `/${c.slug}`
   );

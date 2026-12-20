@@ -9,12 +9,12 @@ import { SHADE_CARDS, shadeCardHref } from "@/lib/shadeCards";
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <a href="/#top" className="flex flex-none items-center no-underline" aria-label="Brikon Paints home">
+    <a href="/#top" className="flex flex-none items-center no-underline" aria-label="Brikon Home Paintingainting home">
       {/* The SVG has built-in margins, so it is drawn a bit larger than the visible logo. On dark backgrounds it is turned white. */}
       {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG, no optimisation needed */}
       <img
         src="/svgs/logo.svg"
-        alt="Brikon Paints"
+        alt="Brikon Home Paintingainting"
         width={884}
         height={360}
         className={`h-[60px] w-auto -my-2 -ml-[7px] ${dark ? "brightness-0 invert" : ""}`}
@@ -91,9 +91,8 @@ export default function Header() {
                     </svg>
                   </Link>
                   <div
-                    className={`pointer-events-none absolute inset-x-0 top-full hidden ${
-                      megaClosed ? "" : "lg:group-hover/colours:block lg:group-focus-within/colours:block"
-                    }`}
+                    className={`pointer-events-none absolute inset-x-0 top-full hidden ${megaClosed ? "" : "lg:group-hover/colours:block lg:group-focus-within/colours:block"
+                      }`}
                   >
                     {/* Full header width, so the panel lines up with the page content */}
                     <div className={`${wrap} flex justify-end`}>

@@ -104,7 +104,7 @@ export default function QuotationTool() {
           <h1 className="sr-only">Painting Quotation Calculator</h1>
           <Image
             src="/services/Brikon_Quotation_Calculator.png"
-            alt="Brikon Paints painting quotation calculator: find out your painting cost with a quick estimate"
+            alt="Brikon Home Paintingainting painting quotation calculator: find out your painting cost with a quick estimate"
             width={2400}
             height={2006}
             priority
@@ -186,7 +186,7 @@ export default function QuotationTool() {
               </div>
 
               <p className="text-[12.5px] leading-snug text-white/75">
-                By proceeding, I authorise Brikon Paints and its partners to contact me via WhatsApp, phone calls, SMS and e-mail, and I agree
+                By proceeding, I authorise Brikon Home Paintingainting and its partners to contact me via WhatsApp, phone calls, SMS and e-mail, and I agree
                 to the <a href="#" className="text-[#cbbcff] underline">Terms &amp; Conditions</a> and <a href="#" className="text-[#cbbcff] underline">Privacy Policy</a>.
               </p>
 

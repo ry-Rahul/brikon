@@ -13,6 +13,8 @@ export type BlogSection = {
   heading: string;
   /** Shown beside the heading and first paragraph */
   image?: BlogImage;
+  /** A colour chip shown under the heading, for colour guides */
+  swatch?: { hex: string; label: string };
   paras: string[];
   list?: string[];
   /** Numbered sub-points: "1. Solid Wood", "2. Plywood"… */
@@ -35,6 +37,218 @@ export type Blog = {
 };
 
 export const BLOGS: Blog[] = [
+  {
+    slug: "calming-wall-colours-for-home",
+    title: "7 Calming Wall Colours for a Peaceful, Relaxing Home",
+    excerpt: "Soft greens, airy blues, warm neutrals and gentle pastels: the calming wall colours that make a home feel restful, and how to use them in every room.",
+    category: "Colour Ideas",
+    tags: ["Calming colours", "Bedroom colours", "Wall colour ideas"],
+    author: "Brikon Team",
+    date: "2026-12-18",
+    cover: { src: "/colour-rooms/bk-5202.webp", alt: "Living room with soft mint green walls, a cream sofa and an arched doorway" },
+    intro:
+      "Your walls are the biggest surface in any room, so their colour quietly sets the mood every time you walk in. Bright, saturated shades bring energy, while soft, muted ones help you slow down and switch off. If you want your home to feel like a place to unwind, these seven calming wall colours are a great place to start, along with tips on where to use them and what to pair them with.",
+    sections: [
+      {
+        heading: "How wall colours affect the way a room feels",
+        paras: [
+          "Colour does not change a room's size or temperature, but it does change how we experience it. Three things decide whether a colour feels calm or lively:",
+        ],
+        items: [
+          { title: "Saturation", paras: ["Muted, greyed-down colours feel calmer than pure, bright ones. A dusty sage is more restful than a lime green, even though both are greens."] },
+          { title: "Lightness", paras: ["Light shades reflect more light and make rooms feel open and airy. Very dark shades feel cosy and enclosing, which can be calming too, but in smaller doses."] },
+          { title: "Undertone", paras: ["Cool colours (blues, greens, lavenders) feel fresh and quiet. Warm colours (beiges, peaches, blushes) feel soft and welcoming. Both can be calming when they are gentle enough."] },
+        ],
+      },
+      {
+        heading: "Sage green",
+        swatch: { hex: "#b9c9ad", label: "Soft sage" },
+        image: { src: "/colour-rooms/bk-5204.webp", alt: "Living room painted in soft sage green" },
+        paras: [
+          "Green is the colour of leaves and open spaces, so it naturally feels fresh and restful. A greyed **sage green** is one of the most calming wall colours you can choose: it is soft enough to fade into the background but still has character.",
+          "It works beautifully with natural wood, cane, linen and indoor plants, and it suits both modern and traditional homes. Explore more shades in our [green wall colours](/colour-catalogue/green-wall-colours).",
+        ],
+        list: ["Best for: bedrooms, living rooms, study rooms", "Pair with: warm whites, oak or teak wood, terracotta pots"],
+      },
+      {
+        heading: "Airy powder blue",
+        swatch: { hex: "#c9dcea", label: "Powder blue" },
+        image: { src: "/colour-rooms/bk-2103.webp", alt: "Living room painted in light powder blue" },
+        paras: [
+          "Pale blue feels like a clear sky or calm water. It is cool and quiet, which makes it a favourite for rooms where you want to rest or focus. Light blues also make small rooms feel larger and are a good choice for hot, sunny rooms because they feel visually cooler.",
+          "Keep it soft and slightly grey for the calmest effect; bright aqua and turquoise are more energetic. See more in our [blue wall colours](/colour-catalogue/blue-wall-colours).",
+        ],
+        list: ["Best for: bedrooms, bathrooms, kids' rooms", "Pair with: crisp white trims, light wood, navy or rust accents"],
+      },
+      {
+        heading: "Soft dove grey",
+        swatch: { hex: "#d5d8d8", label: "Dove grey" },
+        image: { src: "/colour-rooms/bk-1104.webp", alt: "Living room painted in light dove grey" },
+        paras: [
+          "A light, warm-leaning grey is the ultimate calm neutral. It is less stark than pure white, hides marks better, and lets furniture, art and plants stand out. Greys with a slight warm or green undertone feel cosier than icy blue-greys.",
+          "Warm yellow lighting in the evening gives grey walls a soft glow. Browse our [grey wall colours](/colour-catalogue/grey-wall-colours) for options.",
+        ],
+        list: ["Best for: living rooms, home offices, hallways", "Pair with: dark wood, brass, mustard or emerald cushions"],
+      },
+      {
+        heading: "Warm beige and sand",
+        swatch: { hex: "#eadcc2", label: "Warm sand" },
+        image: { src: "/colour-rooms/bk-3102.webp", alt: "Living room painted in warm beige" },
+        paras: [
+          "Earthy beiges and sandy neutrals bring warmth without being loud. They feel grounded and welcoming, which is why they are so popular for living and dining rooms. At night, under warm lights, they create a cosy, relaxed mood.",
+          "Choose a beige with a gentle pink or peach undertone for a softer look, or a greige for a more modern feel. Find more in our [brown and beige wall colours](/colour-catalogue/brown-wall-colours).",
+        ],
+        list: ["Best for: living rooms, dining rooms, bedrooms", "Pair with: cream fabrics, cane, olive green and deep brown"],
+      },
+      {
+        heading: "Gentle lavender",
+        swatch: { hex: "#d6cde3", label: "Pale lavender" },
+        image: { src: "/colour-rooms/bk-6103.webp", alt: "Living room painted in soft lavender" },
+        paras: [
+          "Lavender sits between calming blue and warm pink, so it feels peaceful yet soft. A pale, greyed lavender is lovely in bedrooms and quiet corners like a reading nook or prayer room.",
+          "Avoid strong purples if calm is the goal; keep the shade light and dusty. Explore our [purple wall colours](/colour-catalogue/purple-wall-colours).",
+        ],
+        list: ["Best for: bedrooms, girls' rooms, meditation spaces", "Pair with: white, silver-grey, sage green and soft gold"],
+      },
+      {
+        heading: "Soft blush pink",
+        swatch: { hex: "#f1ddd5", label: "Blush" },
+        image: { src: "/colour-rooms/bk-6202.webp", alt: "Living room painted in very soft blush pink" },
+        paras: [
+          "Pink is full of energy when it is bright, but a pale, slightly earthy blush is warm, gentle and surprisingly versatile. It is not just a colour for girls' rooms: blush walls look elegant in living rooms and bedrooms when paired with natural materials.",
+          "Look for a pink with a hint of beige so it reads as a soft neutral. See more in our [pink wall colours](/colour-catalogue/pink-wall-colours).",
+        ],
+        list: ["Best for: bedrooms, living rooms, dressing areas", "Pair with: beige, terracotta, olive green and brass"],
+      },
+      {
+        heading: "Warm off-white",
+        swatch: { hex: "#f4eee2", label: "Warm white" },
+        image: { src: "/colour-rooms/bk-7202.webp", alt: "Living room painted in warm off-white" },
+        paras: [
+          "Sometimes the calmest choice is the simplest. A warm off-white makes rooms feel bright, open and uncluttered, and it never goes out of style. Unlike a stark brilliant white, a creamy off-white feels soft and lived-in.",
+          "It is also the easiest colour to pair with anything, so you can change your décor around it for years. Browse our [off-white wall colours](/colour-catalogue/off-white-wall-colours).",
+        ],
+        list: ["Best for: any room, especially small or dark ones", "Pair with: wood, rattan, linen and any accent colour"],
+      },
+      {
+        heading: "Which calming colour suits which room",
+        paras: ["Use this as a quick guide when planning your home:"],
+        list: [
+          "**Bedroom:** sage green, powder blue, lavender or blush, for rest and better sleep",
+          "**Living room:** warm beige, dove grey or sage, which feel welcoming and easy to decorate around",
+          "**Kids' room:** powder blue, soft green or pale peach, calm but still cheerful",
+          "**Study or home office:** sage green or dove grey, which help you focus without distraction",
+          "**Bathroom:** powder blue, sea green or warm white, for a fresh, spa-like feel",
+          "**Small or dark rooms:** warm off-white or a very light blue to bounce light around",
+        ],
+      },
+      {
+        heading: "Tips to make calming colours work",
+        paras: ["A calming colour can still feel off if it is used the wrong way. Keep these tips in mind:"],
+        items: [
+          { title: "Test before you commit", paras: ["Paint a large sample patch on two walls and look at it in the morning, afternoon and under evening lights. Colours shift a lot with light."] },
+          { title: "Choose a soft finish", paras: ["A matt or low-sheen finish feels calmer than gloss because it does not create glare. For finishes and paint types, read our guide to the [best paint for interior walls](/blogs/best-paint-for-interior-walls)."] },
+          { title: "Keep the palette small", paras: ["Use one main wall colour, one supporting shade and one accent. Too many colours in one room feels busy, however soft each one is."] },
+          { title: "Use warm lighting at night", paras: ["Warm white bulbs (around 2700K to 3000K) make most calming colours look soft and cosy in the evening."] },
+          { title: "Do not forget the ceiling", paras: ["A ceiling one or two shades lighter than the walls, or a warm white, keeps the room feeling open and restful."] },
+        ],
+      },
+      {
+        heading: "Get help choosing your colours",
+        paras: [
+          "Not sure which shade will work in your light? Browse the full [Brikon colour catalogue](/colour-catalogue) for ideas, then [book a free site visit](/services/brikon-paints-painting-service/interior-paints-and-textures). Our expert can bring shade cards, test colours on your walls and give you an itemised quote. You can also estimate your budget with the [painting cost calculator](/resources/tools/paint-quotation).",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "What is the most calming colour for a bedroom?", a: "Soft, muted shades work best: sage green, powder blue, pale lavender and warm greige are all popular choices. Keep them light and slightly greyed rather than bright." },
+      { q: "Which shade of green is most calming?", a: "Greyed, muted greens like sage, eucalyptus and soft mint are the most restful. Bright lime and emerald greens are more energetic." },
+      { q: "Are dark colours ever calming?", a: "Yes. Deep navy, forest green or charcoal can feel cosy and enclosing, especially in bedrooms and dens. Use them on one wall or in larger rooms with good light so the space does not feel cramped." },
+      { q: "Which colours feel calming at night?", a: "Warm neutrals like beige, taupe and warm grey look soft and cosy under warm evening lighting. Pair them with dimmable, warm white bulbs for the best effect." },
+    ],
+  },
+  {
+    slug: "white-tile-adhesive-for-white-floors-and-walls",
+    title: "White Tile Adhesive: Why White Floors & Walls Need It",
+    excerpt: "Grey adhesive can dull white marble and light tiles from below. Here is why white tile adhesive keeps white floors and walls bright, and how to use it well.",
+    category: "Decor",
+    tags: ["White tile adhesive", "Marble flooring", "Tiling"],
+    author: "Brikon Team",
+    date: "2026-12-18",
+    cover: { src: "/waterproof/waterproffingImg.jpg", alt: "Cutaway view of a two-storey home showing a tiled bathroom, living room and kitchen" },
+    intro:
+      "White marble, light vitrified tiles and translucent stone make a home look clean, calm and open. But the material under the tile matters as much as the tile itself. Ordinary grey adhesive can show through light stone, leave dark lines at the joints and make a brand-new white floor look a shade duller. This guide explains why white floors and walls look best with a white tile adhesive, and what to check before your tiling work starts.",
+    sections: [
+      {
+        heading: "Why white floors and walls are so popular",
+        paras: ["White and light-coloured stone and tiles stay in demand because they work in almost any home:"],
+        items: [
+          { title: "Rooms look bigger", paras: ["Light, continuous surfaces make small rooms, passages and bathrooms feel more open. With fewer visual breaks, the eye reads the space as larger than it is."] },
+          { title: "More natural light", paras: ["Polished white marble and glossy tiles reflect daylight and lamp light around the room, so spaces feel brighter and you need fewer lights during the day."] },
+          { title: "A timeless look", paras: ["White never really goes out of style. It suits modern, classic and minimal interiors, and it lets you change wall colours and furniture later without redoing the floor."] },
+          { title: "A seamless finish", paras: ["Well-laid white marble or large tiles with thin joints can look like one continuous surface, which gives a premium, polished feel."] },
+        ],
+      },
+      {
+        heading: "The problem with grey adhesive under white surfaces",
+        paras: [
+          "Most standard tile adhesives and traditional cement-sand mortar are grey, because they are made with ordinary grey cement. Under dark or opaque tiles this does not matter. Under white and light materials it often does.",
+          "**Natural stone like white marble is slightly translucent and porous.** A grey bed underneath can show through as a dull, patchy or greyish tint, especially in thinner slabs and under strong light. Moisture from a wet cement bed can also carry stains up into the stone.",
+          "**With light tiles, the problem shows at the edges.** Grey adhesive squeezes into the joints and around the tile edges, so the grout lines look darker and uneven even when you use white grout.",
+          "The result is a white floor that never looks quite as white as the sample in the showroom.",
+        ],
+      },
+      {
+        heading: "What white tile adhesive is",
+        paras: [
+          "White tile adhesive is a ready-mix, cement-based adhesive made with **white cement** instead of grey cement, plus polymers that improve grip and flexibility. You mix it with water on site and apply it in a thin, even bed with a notched trowel.",
+          "Because the bed underneath is white, it does not darken translucent stone or light tiles, and any adhesive that reaches the joints blends in with white or light grout.",
+        ],
+      },
+      {
+        heading: "Benefits of using white tile adhesive",
+        paras: ["Apart from keeping the colour true, a good polymer-modified white adhesive has practical advantages over the old sand-cement method:"],
+        list: [
+          "Keeps white marble, onyx and light tiles bright, with no grey shadow from below",
+          "Cleaner, even-looking joints with white or light-coloured grout",
+          "Strong bond for heavy, large-format and low-porosity tiles like vitrified and porcelain",
+          "Thin-bed application, so floors are not raised much and walls carry less weight",
+          "Less water in the bed, which lowers the risk of staining and efflorescence on stone",
+          "Ready to mix and apply, with more consistent results than site-made mortar",
+          "Works on floors and walls, indoors and in wet areas like bathrooms and kitchens",
+        ],
+      },
+      {
+        heading: "Where to use white tile adhesive",
+        paras: ["Use a white adhesive wherever the finished surface is white, light or translucent:"],
+        list: [
+          "White marble floors and staircases, including Makrana and Italian marble",
+          "White or light vitrified and porcelain tiles in living rooms and bedrooms",
+          "Glass mosaic and translucent tiles in bathrooms and feature walls",
+          "Bathroom and kitchen walls with white or pastel tiles",
+          "Onyx and other backlit or light-coloured natural stone",
+        ],
+      },
+      {
+        heading: "Tips for a long-lasting white tiled finish",
+        paras: ["The adhesive is only one part of a good tiling job. These steps keep white surfaces looking new for longer:"],
+        items: [
+          { title: "Fix damp before you tile", paras: ["Moisture rising through a floor or seeping through a wall can stain light stone and loosen tiles. In bathrooms, terraces and ground floors, get [waterproofing](/services/waterproofing-solutions) done before the tiles go down."] },
+          { title: "Prepare the surface", paras: ["The base should be clean, level and free of dust, oil and loose plaster. An uneven base leads to hollow spots and cracked tiles."] },
+          { title: "Choose the right grade of adhesive", paras: ["Large-format tiles, vitrified tiles, wall cladding and heavy stone need a higher-grade, polymer-modified adhesive. Check the pack for the tile type and size it is rated for."] },
+          { title: "Get full coverage", paras: ["Apply adhesive to both the floor and the back of large tiles or slabs so there are no gaps underneath. Hollow areas sound dull when tapped and are the first to crack."] },
+          { title: "Clean joints and use matching grout", paras: ["Wipe away extra adhesive from the joints before it sets, then fill them with a white or colour-matched grout. Epoxy grout resists stains best in kitchens and bathrooms."] },
+          { title: "Seal natural stone", paras: ["Marble is porous. A stone sealer after laying and polishing helps it resist tea, oil and water stains."] },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can I use grey tile adhesive for white tiles?", a: "For fully opaque, glazed tiles it can work, but grey adhesive often shows at the edges and darkens the joints. For white marble, translucent stone, glass mosaic and light tiles, a white adhesive gives a much cleaner finish." },
+      { q: "Is white tile adhesive stronger than cement mortar?", a: "A polymer-modified white adhesive bonds better than traditional sand-cement mortar, especially with low-porosity vitrified and porcelain tiles, which do not grip well on plain cement." },
+      { q: "Can white tile adhesive be used in bathrooms?", a: "Yes. Cement-based polymer adhesives are suitable for wet areas, but the floor and walls should be waterproofed first. Adhesive alone is not a waterproofing layer." },
+      { q: "Why does my white marble look yellow or grey after laying?", a: "This is usually caused by a grey or wet cement bed showing through the stone, or by moisture carrying stains up from below. Using white adhesive, fixing damp first and sealing the marble helps prevent it." },
+    ],
+  },
   {
     slug: "wall-paint-price-per-sq-ft",
     title: "Wall Painting Cost per Sq Ft in 2026: Rates, Examples & How to Save",
@@ -511,6 +725,12 @@ export const BLOGS: Blog[] = [
 ];
 
 export const getBlog = (slug: string) => BLOGS.find((b) => b.slug === slug);
+
+/** Rough reading time in minutes, at about 220 words a minute */
+export function readMinutes(b: Blog): number {
+  const text = [b.intro, ...b.sections.flatMap((s) => [s.heading, ...s.paras, ...(s.list ?? []), ...(s.items ?? []).flatMap((i) => [i.title, ...i.paras])]), ...b.faqs.flatMap((f) => [f.q, f.a])].join(" ");
+  return Math.max(1, Math.round(text.split(/\s+/).length / 220));
+}
 
 /** "2026-12-04" -> "04 DEC 2026" */
 export const blogDate = (d: string) =>

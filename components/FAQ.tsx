@@ -6,7 +6,7 @@ import { wrap } from "@/lib/ui";
 export type FaqItem = { q: string; a: string };
 
 const faqs: FaqItem[] = [
-  { q: "How do I book Brikon Paints' home painting service?", a: "Request a callback on this page or message us on WhatsApp. Our team will visit your home, measure the walls and give you a clear, itemised quote before any work starts." },
+  { q: "How do I book Brikon home painting service?", a: "Request a callback on this page or message us on WhatsApp. Our team will visit your home, measure the walls and give you a clear, itemised quote before any work starts." },
   { q: "Who will paint my house?", a: "Trained and verified professional **house painters** from the Brikon team, with a supervisor who checks the work at every stage." },
   { q: "Will Brikon clean up my house after the painting is done?", a: "Yes. Cleanup and a proper handover walkthrough are part of every Brikon job. We leave your home ready to live in, not just freshly painted." },
   { q: "What tools do you use, and how do they help me?", a: "We use sanding machines to get a smooth base, then rollers and sprayers for an even coat. This means a cleaner finish, less mess and faster **wall painting**." },

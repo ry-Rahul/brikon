@@ -18,7 +18,7 @@ import bannerRange from "@/public/wood/banner-range.webp";
 import { pageMeta } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Wood Polish & Wood Finishing Services in Noida & NCR | Brikon Paints",
+  "Wood Polish & Wood Finishing Services in Noida & NCR | Brikon Home Paintingainting",
   "PU, melamine, polish and stain finishes for doors, furniture, kitchens and outdoor wood in Noida & NCR. Expert wood polishing with a free site visit.",
   "/services/wood-solutions"
 );
@@ -60,7 +60,7 @@ export default function WoodSolutionsPage() {
               Explore Our Range of Wood Finishes
             </h2>
             <p className="mt-5 max-w-[40ch] text-[clamp(17px,1.5vw,21px)] leading-relaxed text-white/85">
-              Premium wood finishing by Brikon Paints, crafted to bring out every grain and detail.
+              Premium wood finishing by Brikon Home Paintingainting, crafted to bring out every grain and detail.
             </p>
             <a href="#wood-finishes" className="mt-8 inline-flex min-h-[52px] w-fit items-center gap-3 rounded-full border-2 border-white px-7 text-[17px] font-semibold text-white no-underline transition hover:bg-white hover:text-[#2b1a10]">
               View finishes <Arrow />

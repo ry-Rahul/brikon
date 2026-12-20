@@ -170,9 +170,9 @@ export default function WoodGuideContent() {
           ))}
         </ol>
 
-        <h2 className={h2}>How Can Brikon Paints Help With Wood Finishing in Your Home?</h2>
+        <h2 className={h2}>How Can Brikon Home Paintingainting Help With Wood Finishing in Your Home?</h2>
         <p className={p}>
-          A wood finishing job takes time, the right tools and practice, but you don&apos;t have to do it yourself. Brikon Paints offers complete{" "}
+          A wood finishing job takes time, the right tools and practice, but you don&apos;t have to do it yourself. Brikon Home Paintingainting offers complete{" "}
           <Link href="/services/wood-solutions" className={a}>
             wood polish and finishing services
           </Link>{" "}
