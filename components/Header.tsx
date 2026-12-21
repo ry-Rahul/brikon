@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { PHONE } from "@/lib/data";
 import { btn, wrap } from "@/lib/ui";
 import { CATALOGUE } from "@/lib/colours";
@@ -12,9 +13,23 @@ import { HOSPITALS_PATH } from "@/lib/hospitals";
 import { OFFICES_PATH } from "@/lib/offices";
 import { SOCIETIES_PATH } from "@/lib/societies";
 
-export function Logo({ dark = false }: { dark?: boolean }) {
+/** Goes to the home page. When already there, scrolls back to the top. */
+export function Logo({ dark = false, onNavigate }: { dark?: boolean; onNavigate?: () => void }) {
+  const pathname = usePathname();
   return (
-    <a href="/#top" className="flex flex-none items-center no-underline" aria-label="Brikon Home Paintingainting home">
+    <Link
+      href="/"
+      onClick={(e) => {
+        onNavigate?.();
+        // Let Ctrl/Cmd/Shift + click open a new tab or window as usual
+        if (pathname !== "/" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        window.history.replaceState(null, "", "/"); // drop any #section from the address
+        window.scrollTo({ top: 0 }); // smooth, from the scroll-behavior set in globals.css
+      }}
+      className="flex flex-none items-center no-underline"
+      aria-label="Brikon Home Paintingainting home"
+    >
       {/* The SVG has built-in margins, so it is drawn a bit larger than the visible logo. On dark backgrounds it is turned white. */}
       {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG, no optimisation needed */}
       <img
@@ -24,7 +39,7 @@ export function Logo({ dark = false }: { dark?: boolean }) {
         height={360}
         className={`h-[60px] w-auto -my-2 -ml-[7px] ${dark ? "brightness-0 invert" : ""}`}
       />
-    </a>
+    </Link>
   );
 }
 
@@ -229,7 +244,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${open ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex items-center justify-between border-b border-line px-5 min-h-[72px]">
-          <Logo />
+          <Logo onNavigate={onClose} />
           <button
             onClick={onClose}
             aria-label="Close menu"
