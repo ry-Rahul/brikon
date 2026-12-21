@@ -4,6 +4,11 @@ import { BLOGS } from "@/lib/blogs";
 import { CITIES } from "@/lib/cities";
 import { CATALOGUE, FAMILIES } from "@/lib/colours";
 import { BRANDS } from "@/lib/shade-cards/brands";
+import { FACILITIES_PATH } from "@/lib/facilities";
+import { HOTELS_PATH } from "@/lib/hotels";
+import { HOSPITALS_PATH } from "@/lib/hospitals";
+import { OFFICES_PATH } from "@/lib/offices";
+import { SOCIETIES_PATH } from "@/lib/societies";
 import { SITE_URL } from "@/lib/site";
 import { WOOD_TYPES, woodTypeHref } from "@/components/wood/finishes";
 
@@ -209,6 +214,11 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
             { loc: "/wood/banner-range.webp", title: "Wood Finish Range" },
           ]
         ),
+        entry(FACILITIES_PATH, maxFileLastMod("app/noida-warehouses-cold-storage/page.tsx", "lib/facilities.ts"), 0.85),
+        entry(HOTELS_PATH, maxFileLastMod("app/noida-hotels/page.tsx", "lib/hotels.ts"), 0.85),
+        entry(OFFICES_PATH, maxFileLastMod("app/noida-corporate-offices/page.tsx", "lib/offices.ts"), 0.85),
+        entry(HOSPITALS_PATH, maxFileLastMod("app/noida-hospitals/page.tsx", "lib/hospitals.ts"), 0.85),
+        entry(SOCIETIES_PATH, maxFileLastMod("app/noida-societies/page.tsx", "lib/societies.ts"), 0.85),
         ...WOOD_TYPES.map((t) =>
           entry(
             woodTypeHref(t.slug),

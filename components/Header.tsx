@@ -6,6 +6,11 @@ import { btn, wrap } from "@/lib/ui";
 import { CATALOGUE } from "@/lib/colours";
 import ColourMegaMenu from "@/components/colour/ColourMegaMenu";
 import { SHADE_CARDS, shadeCardHref } from "@/lib/shadeCards";
+import { FACILITIES_PATH } from "@/lib/facilities";
+import { HOTELS_PATH } from "@/lib/hotels";
+import { HOSPITALS_PATH } from "@/lib/hospitals";
+import { OFFICES_PATH } from "@/lib/offices";
+import { SOCIETIES_PATH } from "@/lib/societies";
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
@@ -38,17 +43,27 @@ const SUBMENUS: Record<string, { name: string; href: string; text: string; soon?
     text: b.shades ? `${b.shades.toLocaleString("en-IN")} shades with colour codes` : "Coming soon",
     soon: !b.shades,
   })),
+  // Add more places we serve here; each one needs its own page
+  "We Serve": [
+    { name: "Warehouse & cold storage", href: FACILITIES_PATH, text: "Warehouses, depots and cold storages in Noida & NCR" },
+    { name: "Noida Hotels", href: HOTELS_PATH, text: "Leading hotels in Noida and Greater Noida" },
+    { name: "Noida Corporate Offices", href: OFFICES_PATH, text: "Business towers, IT parks and company campuses" },
+    { name: "Noida Hospitals", href: HOSPITALS_PATH, text: "Major hospitals in Noida and Greater Noida" },
+    { name: "Noida Societies", href: SOCIETIES_PATH, text: "Well-known housing societies and apartments" },
+  ],
   "More...": [{ name: "Blogs", href: "/blogs", text: "Painting tips, colour ideas and guides" }],
 };
 
+// An empty address means the item has no page of its own: it only opens its menu
 const links = [
   ["Services", "/#services"],
   ["Colours", CATALOGUE],
   ["Shade Cards", "/colour-catalogue/shadeCard-asianPaints"],
+  ["We Serve", ""],
   ["Cost calculator", "/resources/tools/paint-quotation"],
   ["FAQs", "/#faq"],
   ["Find a store", "/#stores"],
-  ["More...", ""], // no page of its own: only opens its menu
+  ["More...", ""],
 ];
 
 export default function Header() {
@@ -66,11 +81,11 @@ export default function Header() {
         </div>
       </div>
       <header id="top" className="sticky top-0 z-20 bg-white border-b border-line">
-        <div className={`${wrap} flex items-center gap-6 min-h-[72px]`}>
+        <div className={`${wrap} flex items-center gap-6 lg:max-xl:gap-4 min-h-[72px]`}>
           <Logo />
           <nav
             aria-label="Main"
-            className="hidden lg:flex lg:flex-row lg:items-center lg:self-stretch lg:gap-[22px] lg:ml-auto"
+            className="hidden lg:flex lg:flex-row lg:items-center lg:self-stretch lg:gap-3 xl:gap-[22px] lg:ml-auto lg:whitespace-nowrap"
           >
             {links.map(([t, h]) =>
               h === CATALOGUE ? (
@@ -83,7 +98,7 @@ export default function Header() {
                       setMegaClosed(true);
                     }}
                     aria-haspopup="true"
-                    className="flex items-center gap-1 py-3 lg:py-0 font-semibold text-[15px] no-underline hover:text-brand lg:group-hover/colours:text-brand"
+                    className="flex items-center gap-1 py-3 lg:py-0 font-semibold text-[15px] lg:max-xl:text-[14px] no-underline hover:text-brand lg:group-hover/colours:text-brand"
                   >
                     {t}
                     <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden className="max-lg:hidden transition lg:group-hover/colours:rotate-180">
@@ -96,7 +111,7 @@ export default function Header() {
                   >
                     {/* Full header width, so the panel lines up with the page content */}
                     <div className={`${wrap} flex justify-end`}>
-                      <div className="pointer-events-auto">
+                      <div className="pointer-events-auto whitespace-normal">
                         <ColourMegaMenu onNavigate={() => setMegaClosed(true)} />
                       </div>
                     </div>
@@ -114,8 +129,8 @@ export default function Header() {
                         </svg>
                       </>
                     );
-                    const cls = "flex items-center gap-1 py-3 lg:py-0 font-semibold text-[15px] no-underline hover:text-brand lg:group-hover/sub:text-brand";
-                    // "More..." has no page: a button that opens the menu on hover or focus
+                    const cls = "flex items-center gap-1 py-3 lg:py-0 font-semibold text-[15px] lg:max-xl:text-[14px] no-underline hover:text-brand lg:group-hover/sub:text-brand";
+                    // No page of its own ("We Serve", "More..."): a button that opens the menu on hover or focus
                     return h ? (
                       <Link href={h} onClick={() => setOpen(false)} aria-haspopup="true" className={cls}>
                         {label}
@@ -126,7 +141,7 @@ export default function Header() {
                       </button>
                     );
                   })()}
-                  <ul className="pl-4 pb-2 lg:p-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:top-full lg:hidden lg:group-hover/sub:block lg:group-focus-within/sub:block lg:min-w-[300px] lg:rounded-b-2xl lg:bg-white lg:p-3 lg:shadow-[0_24px_48px_rgb(15_20_28/.16)]">
+                  <ul className="pl-4 pb-2 lg:p-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:top-full lg:hidden lg:group-hover/sub:block lg:group-focus-within/sub:block lg:min-w-[300px] lg:whitespace-normal lg:rounded-b-2xl lg:bg-white lg:p-3 lg:shadow-[0_24px_48px_rgb(15_20_28/.16)]">
                     {SUBMENUS[t].map((m) => (
                       <li key={m.href}>
                         {m.soon ? (
@@ -146,13 +161,13 @@ export default function Header() {
                 </div>
               ) : (
                 // Link: moves between pages without a full page reload
-                <Link key={h} href={h} onClick={() => setOpen(false)} className="py-3 lg:py-0 font-semibold text-[15px] no-underline hover:text-brand">
+                <Link key={h} href={h} onClick={() => setOpen(false)} className="py-3 lg:py-0 font-semibold text-[15px] lg:max-xl:text-[14px] no-underline hover:text-brand">
                   {t}
                 </Link>
               )
             )}
           </nav>
-          <a href="/#book" className={`${btn.primary} max-lg:hidden`}>
+          <a href="/#book" className={`${btn.primary} flex-none whitespace-nowrap max-lg:hidden lg:max-xl:px-4 lg:max-xl:text-[15px]`}>
             Book a painter
           </a>
           <button
