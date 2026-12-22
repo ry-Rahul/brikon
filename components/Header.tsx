@@ -65,11 +65,11 @@ const SUBMENUS: Record<string, { name: string; href: string; text: string; soon?
   ],
   // Add more places we serve here; each one needs its own page
   "We Serve": [
+    { name: "Societies", href: SOCIETIES_PATH, text: "Well-known housing societies and apartments" },
+    { name: "Corporate Offices", href: OFFICES_PATH, text: "Business towers, IT parks and company campuses" },
+    { name: "Hotels", href: HOTELS_PATH, text: "Leading hotels in Noida and Greater Noida" },
+    { name: "Hospitals", href: HOSPITALS_PATH, text: "Major hospitals in Noida and Greater Noida" },
     { name: "Warehouse & cold storage", href: FACILITIES_PATH, text: "Warehouses, depots and cold storages in Noida & NCR" },
-    { name: "Noida Hotels", href: HOTELS_PATH, text: "Leading hotels in Noida and Greater Noida" },
-    { name: "Noida Corporate Offices", href: OFFICES_PATH, text: "Business towers, IT parks and company campuses" },
-    { name: "Noida Hospitals", href: HOSPITALS_PATH, text: "Major hospitals in Noida and Greater Noida" },
-    { name: "Noida Societies", href: SOCIETIES_PATH, text: "Well-known housing societies and apartments" },
   ],
   "More...": [
     { name: "Cost calculator", href: "/resources/tools/paint-quotation", text: "Estimate your painting cost in a minute" },

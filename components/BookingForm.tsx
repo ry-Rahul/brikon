@@ -32,7 +32,8 @@ function Radio({ name, value, checked, onChange }: { name: string; value: string
   );
 }
 
-export default function BookingForm() {
+/** `onSent`: called after the lead is saved, instead of showing the "Thanks" card (the home hero shows a video then). */
+export default function BookingForm({ onSent }: { onSent?: (lead: { name: string; phone: string }) => void } = {}) {
   const [f, setF] = useState<Form>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
   const [sent, setSent] = useState(false);
@@ -71,7 +72,10 @@ export default function BookingForm() {
     setFailed(false);
     const ok = await sendLead({ ...f, whatsapp: f.whatsapp ? "Yes" : "No", source: "Site inspection form" });
     setSending(false);
-    if (ok) setSent(true);
+    if (ok) {
+      if (onSent) onSent({ name: f.name.trim(), phone: f.phone });
+      else setSent(true);
+    }
     else setFailed(true);
   }
 
