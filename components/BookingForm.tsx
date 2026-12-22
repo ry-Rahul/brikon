@@ -19,9 +19,9 @@ type Form = {
 const empty: Form = { name: "", email: "", phone: "", pin: "", whatsapp: true, start: "", localPainter: "", service: "", home: "", shade: "" };
 
 const field =
-  "w-full h-[46px] px-3.5 text-base sm:text-[14px] rounded-[10px] border border-[#9a9ea4] bg-white text-ink placeholder:text-[#8a939c] placeholder:tracking-wide transition focus:border-brand focus:ring-[3px] focus:ring-brand/15";
+  "w-full h-[46px] lg:h-[56px] px-3.5 text-base sm:text-[14px] rounded-[10px] border border-[#9a9ea4] bg-white text-ink placeholder:text-[#8a939c] placeholder:tracking-wide transition focus:border-brand focus:ring-[3px] focus:ring-brand/15";
 const err = "block text-[12px] text-[#c0392b] mt-1";
-const q = "text-[14px] font-semibold text-black";
+const q = "text-[14px] lg:text-[15px] font-semibold text-black";
 
 function Radio({ name, value, checked, onChange }: { name: string; value: string; checked: boolean; onChange: (v: string) => void }) {
   return (
@@ -75,7 +75,8 @@ export default function BookingForm() {
     else setFailed(true);
   }
 
-  const box = "bg-white text-ink rounded-xl px-[clamp(18px,2.4vw,32px)] py-[clamp(20px,2.4vw,30px)] shadow-[0_24px_60px_rgb(20_47_82/.18)]";
+  // On desktop the card is taller than the hero video, so it hangs below the video's bottom edge
+  const box = "bg-white text-ink rounded-xl px-[clamp(18px,2.4vw,32px)] py-[clamp(20px,2.4vw,30px)] lg:pt-4 lg:pb-8 shadow-[0_24px_60px_rgb(20_47_82/.18)]";
 
   if (sent)
     return (
@@ -98,7 +99,7 @@ export default function BookingForm() {
 
   return (
     <div className={box} id="book">
-      <h2 className="sm:whitespace-nowrap text-[clamp(20px,5.6vw,28px)] sm:text-[28px] lg:text-[clamp(22px,1.9vw,28px)] font-normal leading-tight tracking-tight text-[#232838] mb-3.5">Get a free site inspection</h2>
+      <h2 className="sm:whitespace-nowrap text-[clamp(20px,5.6vw,28px)] sm:text-[28px] lg:text-[clamp(22px,1.9vw,28px)] font-normal leading-tight tracking-tight text-[#232838] mb-3.5 lg:mb-4">Get a free site inspection</h2>
 
       {/* {chips.length > 0 && (
         <div className="flex flex-wrap gap-2 -mt-2 mb-4">
@@ -108,7 +109,7 @@ export default function BookingForm() {
         </div>
       )} */}
 
-      <form onSubmit={submit} noValidate className="grid gap-3">
+      <form onSubmit={submit} noValidate className="grid gap-3 lg:gap-3">
         <div>
           <input id="b-name" aria-label="Full name" className={field} value={f.name} onChange={(e) => set("name", e.target.value)} autoComplete="name" placeholder="Enter full name" />
           {errors.name && <span className={err}>{errors.name}</span>}
@@ -117,7 +118,7 @@ export default function BookingForm() {
           <input id="b-email" aria-label="Email" type="email" className={field} value={f.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" placeholder="Enter email id (optional)" />
           {errors.email && <span className={err}>{errors.email}</span>}
         </div>
-        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 lg:gap-4">
           <div>
             <div className="relative">
               <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[14px] text-ink/80 pointer-events-none">+91</span>
@@ -138,7 +139,7 @@ export default function BookingForm() {
 
         <fieldset>
           <legend className={q}>When do you plan to start with the painting? <span className="text-[#c0392b]">*</span></legend>
-          <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-1">
+          <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-1 lg:mt-2.5">
             {["Immediate", "Within a month", "After 1 month"].map((v) => (
               <Radio key={v} name="start" value={v} checked={f.start === v} onChange={(x) => set("start", x)} />
             ))}
@@ -148,7 +149,7 @@ export default function BookingForm() {
 
         <fieldset>
           <legend className={q}>Is there a local painter hired? <span className="text-[#c0392b]">*</span></legend>
-          <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-1">
+          <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-1 lg:mt-2.5">
             {["Yes", "No"].map((v) => (
               <Radio key={v} name="local" value={v} checked={f.localPainter === v} onChange={(x) => set("localPainter", x)} />
             ))}
@@ -156,7 +157,7 @@ export default function BookingForm() {
           {errors.localPainter && <span className={err}>{errors.localPainter}</span>}
         </fieldset>
 
-        <p className="text-[13px] leading-snug text-[#4b5058]">
+        <p className="text-[13px] lg:text-[14px] leading-snug lg:leading-relaxed text-[#4b5058]">
           By proceeding, I authorise Brikon Home Painting and its partners to contact me via WhatsApp, phone calls, SMS and e-mail, and I agree
           to the <a href="/terms-and-conditions" target="_blank" rel="noopener" className="text-[#1a0dab] underline">Terms &amp; Conditions</a> and <a href="/privacy-policy" target="_blank" rel="noopener" className="text-[#1a0dab] underline">Privacy Policy</a>.
         </p>
@@ -171,7 +172,7 @@ export default function BookingForm() {
           type="submit"
           disabled={sending}
           aria-busy={sending}
-          className="group w-full disabled:opacity-70 disabled:cursor-wait h-[48px] rounded-full bg-[linear-gradient(90deg,#1f4f86,#2f6db0)] text-white text-[15px] font-semibold tracking-wide inline-flex items-center justify-center gap-3 cursor-pointer shadow-[0_10px_24px_rgb(31_79_134/.3)] transition hover:shadow-[0_14px_30px_rgb(31_79_134/.4)] hover:-translate-y-px"
+          className="group w-full disabled:opacity-70 disabled:cursor-wait h-[48px] lg:h-[56px] lg:mt-1 rounded-full bg-[linear-gradient(90deg,#1f4f86,#2f6db0)] text-white text-[15px] font-semibold tracking-wide inline-flex items-center justify-center gap-3 cursor-pointer shadow-[0_10px_24px_rgb(31_79_134/.3)] transition hover:shadow-[0_14px_30px_rgb(31_79_134/.4)] hover:-translate-y-px"
         >
           {sending ? "Sending…" : "Book an appointment"}
           <svg className="transition-transform group-hover:translate-x-1" width="18" height="18" viewBox="0 0 24 24" aria-hidden><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>

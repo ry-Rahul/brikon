@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { cldVideo } from "@/lib/cloudinary";
 import fallback from "@/public/hero/hero-video-fallback.jpg";
 
-const VIDEO_ID = "trimHeroSectionVideo"; // Cloudinary: home page hero video
+const VIDEO_ID = "Brikon_expert_painting_20_percent_money_back.mp4"; // Cloudinary: home page hero video
 
 /**
  * Home page hero background: a muted video that loops forever, over a still image of the same scene.

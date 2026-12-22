@@ -66,7 +66,11 @@ const SUBMENUS: Record<string, { name: string; href: string; text: string; soon?
     { name: "Noida Hospitals", href: HOSPITALS_PATH, text: "Major hospitals in Noida and Greater Noida" },
     { name: "Noida Societies", href: SOCIETIES_PATH, text: "Well-known housing societies and apartments" },
   ],
-  "More...": [{ name: "Blogs", href: "/blogs", text: "Painting tips, colour ideas and guides" }],
+  "More...": [
+    { name: "Blogs", href: "/blogs", text: "Painting tips, colour ideas and guides" },
+    { name: "FAQs", href: "/#faq", text: "Answers to common questions about our service" },
+    { name: "Find a store", href: "/#stores", text: "Visit a Brikon store near you" },
+  ],
 };
 
 // An empty address means the item has no page of its own: it only opens its menu
@@ -76,8 +80,6 @@ const links = [
   ["Shade Cards", "/colour-catalogue/shadeCard-asianPaints"],
   ["We Serve", ""],
   ["Cost calculator", "/resources/tools/paint-quotation"],
-  ["FAQs", "/#faq"],
-  ["Find a store", "/#stores"],
   ["More...", ""],
 ];
 
@@ -149,7 +151,12 @@ export default function Header() {
                       </button>
                     );
                   })()}
-                  <ul className="pl-4 pb-2 lg:p-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:top-full lg:hidden lg:group-hover/sub:block lg:group-focus-within/sub:block lg:min-w-[300px] lg:whitespace-normal lg:rounded-b-2xl lg:bg-white lg:p-3 lg:shadow-[0_24px_48px_rgb(15_20_28/.16)]">
+                  <ul
+                    className={`pl-4 pb-2 lg:p-0 lg:absolute ${
+                      // The last menu sits at the right edge: line it up on the right so it stays on screen
+                      t === links[links.length - 1][0] ? "lg:right-0" : "lg:left-1/2 lg:-translate-x-1/2"
+                    } lg:top-full lg:hidden lg:group-hover/sub:block lg:group-focus-within/sub:block lg:min-w-[300px] lg:whitespace-normal lg:rounded-b-2xl lg:bg-white lg:p-3 lg:shadow-[0_24px_48px_rgb(15_20_28/.16)]`}
+                  >
                     {SUBMENUS[t].map((m) => (
                       <li key={m.href}>
                         {m.soon ? (
@@ -175,9 +182,9 @@ export default function Header() {
               )
             )}
           </nav>
-          <a href="/#book" className={`${btn.primary} flex-none whitespace-nowrap max-lg:hidden lg:max-xl:px-4 lg:max-xl:text-[15px]`}>
+          {/* <a href="/#book" className={`${btn.primary} flex-none whitespace-nowrap max-lg:hidden lg:max-xl:px-4 lg:max-xl:text-[15px]`}>
             Book a painter
-          </a>
+          </a> */}
           <button
             className="lg:hidden ml-auto w-11 h-11 grid place-items-center cursor-pointer"
             aria-label="Open menu"
