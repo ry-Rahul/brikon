@@ -44,7 +44,8 @@ export default function Home() {
             {/* Empty column: keeps the photo visible beside the form */}
             <div aria-hidden className="aspect-[2000/833] -mx-4 lg:mx-0 lg:aspect-auto lg:h-[min(41.65vw,max(calc(100svh-184px),380px))]" />
 
-            <div className="lg:pt-14 pb-4">
+            {/* Space above the form: 56px, less on short windows (see BookingForm) */}
+            <div className="lg:pt-[clamp(24px,calc(30.77svh_-_185.2px),56px)] pb-4">
               <BookingForm />
             </div>
           </div>

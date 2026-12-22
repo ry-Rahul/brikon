@@ -19,7 +19,7 @@ type Form = {
 const empty: Form = { name: "", email: "", phone: "", pin: "", whatsapp: true, start: "", localPainter: "", service: "", home: "", shade: "" };
 
 const field =
-  "w-full h-[46px] lg:h-[56px] px-3.5 text-base sm:text-[14px] rounded-[10px] border border-[#9a9ea4] bg-white text-ink placeholder:text-[#8a939c] placeholder:tracking-wide transition focus:border-brand focus:ring-[3px] focus:ring-brand/15";
+  "w-full h-[46px] lg:h-[clamp(44px,calc(11.54svh_-_34.5px),56px)] px-3.5 text-base sm:text-[14px] rounded-[10px] border border-[#9a9ea4] bg-white text-ink placeholder:text-[#8a939c] placeholder:tracking-wide transition focus:border-brand focus:ring-[3px] focus:ring-brand/15";
 const err = "block text-[12px] text-[#c0392b] mt-1";
 const q = "text-[14px] lg:text-[15px] font-semibold text-black";
 
@@ -76,7 +76,9 @@ export default function BookingForm() {
   }
 
   // On desktop the card is taller than the hero video, so it hangs below the video's bottom edge
-  const box = "bg-white text-ink rounded-xl px-[clamp(18px,2.4vw,32px)] py-[clamp(20px,2.4vw,30px)] lg:pt-4 lg:pb-8 shadow-[0_24px_60px_rgb(20_47_82/.18)]";
+  // On large screens the field and button heights and the bottom padding shrink a little on short windows
+  // (under 784px tall, e.g. 15" Windows laptops), so the next section still peeks in below the form
+  const box = "bg-white text-ink rounded-xl px-[clamp(18px,2.4vw,32px)] py-[clamp(20px,2.4vw,30px)] lg:pt-4 lg:pb-[clamp(20px,calc(11.54svh_-_58.5px),32px)] shadow-[0_24px_60px_rgb(20_47_82/.18)]";
 
   if (sent)
     return (
@@ -172,7 +174,7 @@ export default function BookingForm() {
           type="submit"
           disabled={sending}
           aria-busy={sending}
-          className="group w-full disabled:opacity-70 disabled:cursor-wait h-[48px] lg:h-[56px] lg:mt-1 rounded-full bg-[#f2b046] text-[#1f1f1f] text-[15px] lg:text-[16px] font-bold tracking-wide inline-flex items-center justify-center gap-3 cursor-pointer shadow-[0_10px_24px_rgb(242_176_70/.35)] transition hover:bg-[#eaa531] hover:shadow-[0_14px_30px_rgb(242_176_70/.45)] hover:-translate-y-px"
+          className="group w-full disabled:opacity-70 disabled:cursor-wait h-[48px] lg:h-[clamp(44px,calc(11.54svh_-_34.5px),56px)] lg:mt-1 rounded-full bg-[#f2b046] text-[#1f1f1f] text-[15px] lg:text-[16px] font-bold tracking-wide inline-flex items-center justify-center gap-3 cursor-pointer shadow-[0_10px_24px_rgb(242_176_70/.35)] transition hover:bg-[#eaa531] hover:shadow-[0_14px_30px_rgb(242_176_70/.45)] hover:-translate-y-px"
         >
           {sending ? "Sending…" : "Book an appointment"}
           <svg className="transition-transform group-hover:translate-x-1" width="18" height="18" viewBox="0 0 24 24" aria-hidden><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
