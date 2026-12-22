@@ -231,7 +231,7 @@ export default function ShadeCardBrowser({
 
         <p className="mt-12 text-center text-[13px] text-mute">
           Colours on screen are close matches and can differ from the paint on your wall. Check a physical shade card before you buy. {brand} is a
-          trademark of its owner; Brikon Home Paintingainting is not affiliated with it.
+          trademark of its owner; Brikon Home Painting is not affiliated with it.
         </p>
       </section>
       {/* Toast */}

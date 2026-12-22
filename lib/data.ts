@@ -1,4 +1,4 @@
-// Sample content for Brikon Home Paintingainting. Replace names, prices, phone numbers and
+// Sample content for Brikon Home Painting. Replace names, prices, phone numbers and
 // store addresses with your real business details before going live.
 
 export const PHONE = "+91 95607 66704";
@@ -119,9 +119,9 @@ export const faqs = [
 
 export const stores = [
   { name: "Brikon Colour Studio, Andheri", city: "Mumbai", pin: "400053", addr: "Shop 4, Link Road, Andheri West" },
-  { name: "Brikon Home Paintingainting, Karol Bagh", city: "Delhi", pin: "110005", addr: "12 Ajmal Khan Road, Karol Bagh" },
+  { name: "Brikon Home Painting, Karol Bagh", city: "Delhi", pin: "110005", addr: "12 Ajmal Khan Road, Karol Bagh" },
   { name: "Brikon Colour Studio, Indiranagar", city: "Bengaluru", pin: "560038", addr: "100 Feet Road, Indiranagar" },
-  { name: "Brikon Home Paintingainting, Salt Lake", city: "Kolkata", pin: "700091", addr: "Sector V, Salt Lake" },
-  { name: "Brikon Home Paintingainting, Kothrud", city: "Pune", pin: "411038", addr: "Paud Road, Kothrud" },
+  { name: "Brikon Home Painting, Salt Lake", city: "Kolkata", pin: "700091", addr: "Sector V, Salt Lake" },
+  { name: "Brikon Home Painting, Kothrud", city: "Pune", pin: "411038", addr: "Paud Road, Kothrud" },
   { name: "Brikon Colour Studio, Gachibowli", city: "Hyderabad", pin: "500032", addr: "DLF Road, Gachibowli" },
 ];

@@ -108,7 +108,7 @@ export default function Footer() {
             <p className="mt-4 max-w-[34ch] leading-relaxed">
               Paints, colours and complete home painting services for Indian homes. Build without doubt.
             </p>
-            <ul className="flex flex-wrap gap-2.5 mt-6" aria-label="Brikon Home Paintingainting on social media">
+            <ul className="flex flex-wrap gap-2.5 mt-6" aria-label="Brikon Home Painting on social media">
               {SOCIAL.filter((s) => s.href !== "#").map((s) => (
                 <li key={s.name}>
                   <a
@@ -180,10 +180,10 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col gap-3 py-6 border-t border-white/10 text-[13px] sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} Brikon Home Paintingainting. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Brikon Home Painting. All rights reserved.</span>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            <li><a href="#" className={link}>Privacy Policy</a></li>
-            <li><a href="#" className={link}>Terms &amp; Conditions</a></li>
+            <li><a href="/privacy-policy" className={link}>Privacy Policy</a></li>
+            <li><a href="/terms-and-conditions" className={link}>Terms &amp; Conditions</a></li>
             <li><a href="/#top" className={link}>Back to top ↑</a></li>
           </ul>
         </div>

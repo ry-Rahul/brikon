@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = getFamily((await params).family);
   if (!f) return {};
   return pageMeta(
-    `${f.name} Wall Paint Colours | Brikon Home Paintingainting`,
+    `${f.name} Wall Paint Colours | Brikon Home Painting`,
     `${f.blurb} Explore ${shadesOf(f.slug).length} ${f.name.toLowerCase()} shades by room, tone and temperature.`,
     `${CATALOGUE}/${f.slug}`
   );

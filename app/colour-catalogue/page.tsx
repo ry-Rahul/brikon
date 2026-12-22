@@ -6,7 +6,7 @@ import { ColourCatalogue } from "@/components/colour";
 import { pageMeta } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Wall Paint Colours Catalogue: 2,200+ Shades | Brikon Home Paintingainting",
+  "Wall Paint Colours Catalogue: 2,200+ Shades | Brikon Home Painting",
   "Browse 2,200+ wall paint colours by family, room, tone and temperature. See each shade on a wall, save favourites and book a free colour consultation in Noida & NCR.",
   "/colour-catalogue"
 );

@@ -83,7 +83,7 @@ export default function WaterproofLeadForm() {
             <h2 className="font-sans text-[clamp(38px,5vw,68px)] font-bold leading-[1.02] tracking-tight text-brand">
               Waterproofing, made easy
             </h2>
-            <p className="mt-4 max-w-[34ch] text-[17px] sm:text-[20px] text-mute">Get a free waterproofing evaluation by a Brikon Home Paintingainting expert.</p>
+            <p className="mt-4 max-w-[34ch] text-[17px] sm:text-[20px] text-mute">Get a free waterproofing evaluation by a Brikon Home Painting expert.</p>
           </div>
 
           {sent ? (
@@ -123,8 +123,8 @@ export default function WaterproofLeadForm() {
               </fieldset>
 
               <p className="text-[13px] leading-snug text-[#4b5058]">
-                By proceeding, I authorise Brikon Home Paintingainting and its partners to contact me via WhatsApp, phone calls, SMS and e-mail, and I agree to the{" "}
-                <a href="#" className="text-[#1a0dab] underline">Terms &amp; Conditions</a> and <a href="#" className="text-[#1a0dab] underline">Privacy Policy</a>.
+                By proceeding, I authorise Brikon Home Painting and its partners to contact me via WhatsApp, phone calls, SMS and e-mail, and I agree to the{" "}
+                <a href="/terms-and-conditions" target="_blank" rel="noopener" className="text-[#1a0dab] underline">Terms &amp; Conditions</a> and <a href="/privacy-policy" target="_blank" rel="noopener" className="text-[#1a0dab] underline">Privacy Policy</a>.
               </p>
               <div className="flex flex-col items-stretch sm:items-end justify-center gap-2">
                 <button

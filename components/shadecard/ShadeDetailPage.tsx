@@ -42,7 +42,7 @@ export function shadeDetailMetadata(brand: ShadeCardPageBrand, slug: string): Me
   if (!found) return {};
   const { shade, family } = found;
   return {
-    title: `${shade.name} (${shade.code}) | ${brand.name} Shade | Brikon Home Paintingainting`,
+    title: `${shade.name} (${shade.code}) | ${brand.name} Shade | Brikon Home Painting`,
     description: `See ${brand.name} ${shade.name} (colour code ${shade.code}, ${shade.hex}) on the walls of a living room, compare similar ${family.name.toLowerCase()} shades and book a free colour consultation.`,
     // Kept out of Google until each shade page has something unique (e.g. real room photos).
     // Visitors still see the page, and Google still follows its links to the rest of the site.

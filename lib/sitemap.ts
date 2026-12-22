@@ -7,6 +7,7 @@ import { BRANDS } from "@/lib/shade-cards/brands";
 import { FACILITIES_PATH } from "@/lib/facilities";
 import { HOTELS_PATH } from "@/lib/hotels";
 import { HOSPITALS_PATH } from "@/lib/hospitals";
+import { PRIVACY_PATH, TERMS_PATH } from "@/lib/legal";
 import { OFFICES_PATH } from "@/lib/offices";
 import { SOCIETIES_PATH } from "@/lib/societies";
 import { SITE_URL } from "@/lib/site";
@@ -136,7 +137,7 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
     getEntries: () =>
       dedupeEntries([
         entry("/", maxFileLastMod("app/page.tsx", "components/HeroVideo.tsx", "components/Products.tsx"), 1.0, "weekly", [
-          { loc: "/opengraph-image.jpg", title: "Brikon Home Paintingainting - Wall Painting Services in Noida & NCR" },
+          { loc: "/opengraph-image.jpg", title: "Brikon Home Painting - Wall Painting Services in Noida & NCR" },
           { loc: "/services/interiorPainting.webp", title: "Interior Wall Painting Services" },
           { loc: "/services/exteriorPainting.webp", title: "Exterior House Painting Services" },
           { loc: "/services/waterProofingServices.webp", title: "Waterproofing Solutions" },
@@ -152,6 +153,8 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
             { loc: "/misc/paintquatationCalculator.webp", title: "Paint Quotation Estimator" },
           ]
         ),
+        entry(TERMS_PATH, maxFileLastMod("app/terms-and-conditions/page.tsx", "lib/legal.ts"), 0.3, "yearly"),
+        entry(PRIVACY_PATH, maxFileLastMod("app/privacy-policy/page.tsx", "lib/legal.ts"), 0.3, "yearly"),
       ]),
   },
   {

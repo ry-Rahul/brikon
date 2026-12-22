@@ -7,9 +7,9 @@ type Block = { id: string; heading: string; intro: string[]; items?: Item[] };
 const blocks: Block[] = [
   {
     id: "brikon-home-painting-service",
-    heading: "Brikon Home Paintingainting Service in Noida & NCR",
+    heading: "Brikon Home Painting Service in Noida & NCR",
     intro: [
-      "Painting a home is more than picking a colour. It takes the right surface preparation, the right paint for each wall, and a team that turns up on time and finishes the job properly. Brikon Home Paintingainting handles all of it for you: a site visit and wall check before we quote, colour guidance, quality paints, a supervisor on every job, and a full cleanup when the work is done. You get a clear, itemised quote up front, so you know what you are paying for before a single wall is touched.",
+      "Painting a home is more than picking a colour. It takes the right surface preparation, the right paint for each wall, and a team that turns up on time and finishes the job properly. Brikon Home Painting handles all of it for you: a site visit and wall check before we quote, colour guidance, quality paints, a supervisor on every job, and a full cleanup when the work is done. You get a clear, itemised quote up front, so you know what you are paying for before a single wall is touched.",
       "Beyond regular wall painting, Brikon can help with every surface in your home:",
     ],
     items: [
@@ -47,7 +47,7 @@ const blocks: Block[] = [
   },
   {
     id: "why-choose-brikon-paints",
-    heading: "Why choose Brikon Home Paintingainting for your home?",
+    heading: "Why choose Brikon Home Painting for your home?",
     intro: [
       "Brikon is built on one promise: **build without doubt**. Our rates are open and every quote is itemised, so there are no surprises on the final bill. A supervisor oversees your job from wall preparation to cleanup, our trained painters take care of your home and furniture, and we stick to the timeline we agree with you. Good paint, honest pricing and work done right the first time.",
     ],

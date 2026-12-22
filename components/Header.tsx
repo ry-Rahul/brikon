@@ -28,13 +28,13 @@ export function Logo({ dark = false, onNavigate }: { dark?: boolean; onNavigate?
         window.scrollTo({ top: 0 }); // smooth, from the scroll-behavior set in globals.css
       }}
       className="flex flex-none items-center no-underline"
-      aria-label="Brikon Home Paintingainting home"
+      aria-label="Brikon Home Painting"
     >
       {/* The SVG has built-in margins, so it is drawn a bit larger than the visible logo. On dark backgrounds it is turned white. */}
       {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG, no optimisation needed */}
       <img
         src="/svgs/logo.svg"
-        alt="Brikon Home Paintingainting"
+        alt="Brikon Home Painting"
         width={884}
         height={360}
         className={`h-[60px] w-auto -my-2 -ml-[7px] ${dark ? "brightness-0 invert" : ""}`}
@@ -87,15 +87,8 @@ export default function Header() {
   const [megaClosed, setMegaClosed] = useState(false);
   return (
     <>
-      <div className="bg-navy text-sky text-sm">
-        <div className={`${wrap} flex flex-wrap justify-between gap-3 py-2`}>
-          <span>Free site survey on every painting booking</span>
-          <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="font-semibold text-white no-underline">
-            Call {PHONE}
-          </a>
-        </div>
-      </div>
-      <header id="top" className="sticky top-0 z-20 bg-white border-b border-line">
+      {/* "#top" is here, not on the sticky header: that is always in view, so links to it would not scroll */}
+      <header className="sticky top-0 z-20 bg-white border-b border-line">
         <div className={`${wrap} flex items-center gap-6 lg:max-xl:gap-4 min-h-[72px]`}>
           <Logo />
           <nav

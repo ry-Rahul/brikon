@@ -1,7 +1,7 @@
 // Floating WhatsApp chat button (bottom-right on every page).
 // Number is in international format without "+" or spaces: 91 = India.
 export const WHATSAPP_NUMBER = "919560766704";
-export const WHATSAPP_MESSAGE = "Hi Brikon Home Paintingainting, I would like to know more about your painting services.";
+export const WHATSAPP_MESSAGE = "Hi Brikon Home Painting, I would like to know more about your painting services.";
 
 // WhatsApp logo (32×32 viewBox), also used in the footer
 export const WHATSAPP_ICON =

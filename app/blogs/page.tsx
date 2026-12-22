@@ -10,8 +10,8 @@ import { btn, wrap } from "@/lib/ui";
 import { pageMeta } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
-  "Wall Painting Tips, Paint Guides & Colour Ideas | Brikon Home Paintingainting Blog",
-  "Wall painting tips, paint price guides, colour ideas, waterproofing advice and wood finish guides from the Brikon Home Paintingainting team.",
+  "Wall Painting Tips, Paint Guides & Colour Ideas | Brikon Home Painting Blog",
+  "Wall painting tips, paint price guides, colour ideas, waterproofing advice and wood finish guides from the Brikon Home Painting team.",
   "/blogs"
 );
 

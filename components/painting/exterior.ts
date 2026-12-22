@@ -47,7 +47,7 @@ export const EXTERIOR_CONTENT: ServiceBlock[] = [
 
 export const EXTERIOR_FAQS: FaqItem[] = [
   {
-    q: "What is the Brikon Home Paintingainting exterior painting service?",
+    q: "What is the Brikon Home Painting exterior painting service?",
     a: "It is a complete, end-to-end painting service for the outside of your home. Our trained painters use genuine branded paints, and you get a free consultation to help you choose paints, shades and textures. The site inspection is **free** with every painting booking.",
   },
   {
@@ -79,7 +79,7 @@ export const EXTERIOR_FAQS: FaqItem[] = [
     a: "We use moisture meters to check for dampness, laser distance meters for accurate measurements, masking films to protect windows and fittings, electric sanders for surface preparation, and sprayers for a smooth, even finish. This means a better result and a hassle-free experience.",
   },
   {
-    q: "What are the benefits of choosing Brikon Home Paintingainting?",
+    q: "What are the benefits of choosing Brikon Home Painting?",
     a: "Safety for your family, a hassle-free experience, help picturing your home in your chosen colours, access to premium paints and textures, and expert painters for a superior finish.",
   },
   {

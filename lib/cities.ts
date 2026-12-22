@@ -22,7 +22,7 @@ export const CITIES: City[] = [
     name: "Noida",
     tagline: "Interior & exterior painting, waterproofing and wood polish across every sector of Noida.",
     intro: [
-      "Brikon Home Paintingainting is based in **Sector 51, Noida**, so our experts can usually visit your home within a day or two of your call. From apartments in high-rise societies to independent houses and builder floors, our trained painters handle the whole job: site inspection, colour advice, surface repair, painting and a full cleanup.",
+      "Brikon Home Painting is based in **Sector 51, Noida**, so our experts can usually visit your home within a day or two of your call. From apartments in high-rise societies to independent houses and builder floors, our trained painters handle the whole job: site inspection, colour advice, surface repair, painting and a full cleanup.",
       "You get a free site visit and a written, itemised quote per sq ft before any work starts, so there are no surprises.",
     ],
     areas: ["Sector 18", "Sector 50", "Sector 51", "Sector 62", "Sector 75", "Sector 76", "Sector 78", "Sector 93", "Sector 100", "Sector 128", "Sector 137", "Sector 143", "Sector 150", "Noida Expressway"],
@@ -50,7 +50,7 @@ export const CITIES: City[] = [
     name: "Greater Noida",
     tagline: "Painting for new flats, villas and plots in Greater Noida and Greater Noida West.",
     intro: [
-      "Greater Noida has some of NCR's newest homes, and many families moving in want to replace the builder's basic paint with a finish that lasts. Brikon Home Paintingainting paints new and lived-in homes across Greater Noida and Greater Noida West (Noida Extension), with a free site visit and a clear per sq ft quote.",
+      "Greater Noida has some of NCR's newest homes, and many families moving in want to replace the builder's basic paint with a finish that lasts. Brikon Home Painting paints new and lived-in homes across Greater Noida and Greater Noida West (Noida Extension), with a free site visit and a clear per sq ft quote.",
       "Our team checks every wall before quoting, because new towers often hide early seepage and hairline cracks that should be fixed before painting.",
     ],
     areas: ["Greater Noida West", "Gaur City", "Techzone 4", "Noida Extension", "Pari Chowk", "Alpha 1 & 2", "Beta 1 & 2", "Gamma", "Delta", "Knowledge Park", "Omicron", "Zeta"],
@@ -78,7 +78,7 @@ export const CITIES: City[] = [
     name: "Ghaziabad",
     tagline: "House painting, damp repair and waterproofing for flats and independent homes in Ghaziabad.",
     intro: [
-      "Ghaziabad has a mix of high-rise societies, builder floors and older independent houses, and each needs a different approach. Brikon Home Paintingainting inspects your home for free, recommends the right paint for each wall, and gives you an itemised per sq ft quote.",
+      "Ghaziabad has a mix of high-rise societies, builder floors and older independent houses, and each needs a different approach. Brikon Home Painting inspects your home for free, recommends the right paint for each wall, and gives you an itemised per sq ft quote.",
       "Our trained painters cover furniture and floors, repair cracks and damp patches, and clean up fully when the job is done.",
     ],
     areas: ["Indirapuram", "Vaishali", "Vasundhara", "Kaushambi", "Raj Nagar Extension", "Crossings Republik", "Raj Nagar", "Shalimar Garden", "Govindpuram", "Nyay Khand", "Shakti Khand", "Ahinsa Khand"],
@@ -106,7 +106,7 @@ export const CITIES: City[] = [
     name: "Delhi",
     tagline: "Professional home painting for flats, builder floors and houses in East Delhi and beyond.",
     intro: [
-      "Brikon Home Paintingainting serves homes across East and South-East Delhi, just across the river from our Noida base, and other parts of Delhi on request. Whether it is a DDA flat, a builder floor or a family house, we handle the full painting job with a free site visit and a transparent per sq ft quote.",
+      "Brikon Home Painting serves homes across East and South-East Delhi, just across the river from our Noida base, and other parts of Delhi on request. Whether it is a DDA flat, a builder floor or a family house, we handle the full painting job with a free site visit and a transparent per sq ft quote.",
       "A supervisor manages every job, so the work stays on schedule and the finish is checked before we leave.",
     ],
     areas: ["Mayur Vihar", "Patparganj", "Preet Vihar", "Laxmi Nagar", "Shakarpur", "Vasundhara Enclave", "Dilshad Garden", "Krishna Nagar", "Kalkaji", "Okhla", "Sarita Vihar", "Jasola"],

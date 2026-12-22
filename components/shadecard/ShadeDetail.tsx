@@ -65,7 +65,7 @@ export default function ShadeDetail({
     e.preventDefault(); // stay on the page; the link is still there for search engines and new tabs
     setShade(s);
     window.history.replaceState(null, "", shadeHref(brandSlug, s));
-    document.title = `${s.name} (${s.code}) | ${brand} Shade | Brikon Home Paintingainting`;
+    document.title = `${s.name} (${s.code}) | ${brand} Shade | Brikon Home Painting`;
   }
 
   const thumb = (on: boolean) =>

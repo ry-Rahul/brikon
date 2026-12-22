@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   // Base for every relative link in the page head (canonical, link previews)
   metadataBase: new URL(SITE_URL),
   ...pageMeta(
-    "Wall Painting Services in Noida & NCR | Home Painters | Brikon Home Paintingainting",
+    "Wall Painting Services in Noida & NCR | Home Painters | Brikon Home Painting",
     "Professional wall painting services in Noida, Greater Noida, Ghaziabad and Delhi NCR. Interior & exterior painting, waterproofing and wood polish with a free site visit and a clear per sq ft quote.",
     "/"
   ),

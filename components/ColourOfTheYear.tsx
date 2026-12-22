@@ -60,7 +60,7 @@ export default function ColourOfTheYear() {
         <div>
           <Logo />
           <h2 className="text-[clamp(40px,5vw,64px)] font-semibold mt-[18px] mb-3.5">Colour of the years</h2>
-          <p className="text-lg md:max-w-[30ch] mb-8">Explore and elevate your space with featured shades from Brikon Home Paintingainting.</p>
+          <p className="text-lg md:max-w-[30ch] mb-8">Explore and elevate your space with featured shades from Brikon Home Painting.</p>
           <a href="#colours" className={btn.outline}>
             View colour catalogue
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>

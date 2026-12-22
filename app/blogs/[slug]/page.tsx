@@ -28,7 +28,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const b = getBlog((await params).slug);
   if (!b) return {};
-  const m = pageMeta(`${b.title} | Brikon Home Paintingainting Blog`, b.excerpt, `/blogs/${b.slug}`);
+  const m = pageMeta(`${b.title} | Brikon Home Painting Blog`, b.excerpt, `/blogs/${b.slug}`);
   return { ...m, openGraph: { ...m.openGraph, title: b.title, images: [b.cover.src], type: "article", publishedTime: b.date } };
 }
 
@@ -117,8 +117,8 @@ export default async function BlogPage({ params }: Props) {
     image: `${SITE_URL}${b.cover.src}`,
     datePublished: b.date,
     mainEntityOfPage: url,
-    author: { "@type": "Organization", name: "Brikon Home Paintingainting" },
-    publisher: { "@type": "Organization", name: "Brikon Home Paintingainting" },
+    author: { "@type": "Organization", name: "Brikon Home Painting" },
+    publisher: { "@type": "Organization", name: "Brikon Home Painting" },
   };
 
   return (

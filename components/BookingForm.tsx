@@ -157,8 +157,8 @@ export default function BookingForm() {
         </fieldset>
 
         <p className="text-[13px] leading-snug text-[#4b5058]">
-          By proceeding, I authorise Brikon Home Paintingainting and its partners to contact me via WhatsApp, phone calls, SMS and e-mail, and I agree
-          to the <a href="#" className="text-[#1a0dab] underline">Terms &amp; Conditions</a> and <a href="#" className="text-[#1a0dab] underline">Privacy Policy</a>.
+          By proceeding, I authorise Brikon Home Painting and its partners to contact me via WhatsApp, phone calls, SMS and e-mail, and I agree
+          to the <a href="/terms-and-conditions" target="_blank" rel="noopener" className="text-[#1a0dab] underline">Terms &amp; Conditions</a> and <a href="/privacy-policy" target="_blank" rel="noopener" className="text-[#1a0dab] underline">Privacy Policy</a>.
         </p>
 
         {failed && (

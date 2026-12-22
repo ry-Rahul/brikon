@@ -132,7 +132,7 @@ export const WOOD_CONTENT: WoodBlock[] = [
     ],
   },
   {
-    heading: "How Can Brikon Home Paintingainting Help With Interior & Exterior Wood Finishes?",
+    heading: "How Can Brikon Home Painting Help With Interior & Exterior Wood Finishes?",
     paras: [
       "Brikon brings together good-looking finishes and long-lasting protection. From premium polishes for furniture to tough exterior coatings for main doors and gates, our trained team recommends the right product for your wood, prepares the surface properly and applies it neatly, with furniture and floors covered and the site cleaned afterwards. Expert advice and a wide choice of shades mean every wooden surface gets the right care and character.",
     ],

@@ -167,9 +167,9 @@ export default function LeadForm({
           </fieldset>
 
           <p className="text-[11.5px] leading-snug text-[#4b5058]">
-            By proceeding, I authorise Brikon Home Paintingainting and its partners to contact me via WhatsApp, phone calls, SMS and e-mail, and I
-            agree to the <a href="#" className="text-[#1a0dab] underline">Terms &amp; Conditions</a> and{" "}
-            <a href="#" className="text-[#1a0dab] underline">Privacy Policy</a>.
+            By proceeding, I authorise Brikon Home Painting and its partners to contact me via WhatsApp, phone calls, SMS and e-mail, and I
+            agree to the <a href="/terms-and-conditions" target="_blank" rel="noopener" className="text-[#1a0dab] underline">Terms &amp; Conditions</a> and{" "}
+            <a href="/privacy-policy" target="_blank" rel="noopener" className="text-[#1a0dab] underline">Privacy Policy</a>.
           </p>
 
           {failed && (
@@ -184,8 +184,8 @@ export default function LeadForm({
             disabled={sending}
             aria-busy={sending}
             className={`w-full disabled:opacity-70 disabled:cursor-wait h-[44px] rounded-full text-[15px] font-semibold tracking-wide cursor-pointer transition ${complete
-                ? "bg-[linear-gradient(90deg,#1f4f86,#2f6db0)] text-white shadow-[0_10px_24px_rgb(31_79_134/.3)] hover:-translate-y-px"
-                : "bg-[#e3e3e3] text-[#2a2a2a]"
+              ? "bg-[linear-gradient(90deg,#1f4f86,#2f6db0)] text-white shadow-[0_10px_24px_rgb(31_79_134/.3)] hover:-translate-y-px"
+              : "bg-[#e3e3e3] text-[#2a2a2a]"
               }`}
           >
             {sending ? "Sending…" : "Book free site visit"}

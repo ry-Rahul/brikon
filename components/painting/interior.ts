@@ -10,7 +10,7 @@ export const INTERIOR_CONTENT: ServiceBlock[] = [
   {
     heading: "Trusted and Professional Home Interior Painting Services",
     paras: [
-      "Everyone wants a home that feels calm and comfortable the moment they walk into a room. A professional home interior painting service makes that easy: experts help you choose the right shades and finish, and apply them properly. So if you are tired of searching for the ‘best interior painting services near me’, you can tick that off your list and start your painting journey with Brikon Home Paintingainting.",
+      "Everyone wants a home that feels calm and comfortable the moment they walk into a room. A professional home interior painting service makes that easy: experts help you choose the right shades and finish, and apply them properly. So if you are tired of searching for the ‘best interior painting services near me’, you can tick that off your list and start your painting journey with Brikon Home Painting.",
     ],
   },
   {
@@ -69,7 +69,7 @@ export const INTERIOR_CONTENT: ServiceBlock[] = [
 
 export const INTERIOR_FAQS: FaqItem[] = [
   {
-    q: "What is the Brikon Home Paintingainting interior painting service?",
+    q: "What is the Brikon Home Painting interior painting service?",
     a: "It is a complete, end-to-end home painting service. Our team visits your home, helps you choose paints, shades and textures in a free colour consultation, and our trained painters do the work under a supervisor, using genuine branded paints. The site inspection is **free** with every painting booking.",
   },
   {
@@ -97,7 +97,7 @@ export const INTERIOR_FAQS: FaqItem[] = [
     a: "We check walls for dampness with moisture meters and measure accurately with laser distance meters. Furniture and floors are covered with masking film, walls are sanded with electric sanders, and dust is cleared with vacuum cleaners. On some plans we also spray paint for a smooth, even finish in less time.",
   },
   {
-    q: "What are the benefits of choosing Brikon Home Paintingainting?",
+    q: "What are the benefits of choosing Brikon Home Painting?",
     a: "A hassle-free experience from start to finish, a free colour consultation to help you picture your home in your chosen shades, genuine branded paints, trained painters for a superior finish, and complete safety for you and your family.",
   },
   {

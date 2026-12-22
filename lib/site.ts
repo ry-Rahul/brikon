@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 
 /** The public address of the website, without a trailing slash. Set NEXT_PUBLIC_SITE_URL when the domain changes. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://brikon.in").replace(/\/+$/, "");
-export const SITE_NAME = "Brikon Home Paintingainting";
+export const SITE_NAME = "Brikon Home Painting";
 
 /**
  * Business details for Google (structured data on every page). Keep them exactly the same as on
  * your Google Business Profile. Leave a field empty ("") rather than guessing.
  */
 export const BUSINESS = {
-  name: "Brikon Home Paintingainting",
+  name: "Brikon Home Painting",
   description:
     "Home painting company in Noida & NCR: interior and exterior wall painting, waterproofing, texture and wood finishing, with a free site visit and itemised quote.",
   telephone: "+91-96674-59928", // the WhatsApp number used on the site
