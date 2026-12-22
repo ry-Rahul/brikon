@@ -97,7 +97,7 @@ export default function QuotationTool() {
   }
 
   return (
-    <section ref={top} className="relative overflow-hidden scroll-mt-[72px] bg-[#14315f]">
+    <section ref={top} className="relative overflow-hidden scroll-mt-[60px] bg-[#14315f]">
       <div className={`${wrap} grid gap-8 items-center py-[clamp(24px,3vw,40px)] lg:flex lg:justify-between lg:gap-16`}>
         {/* Left: calculator artwork, on the same navy as the section so it blends in */}
         <div>

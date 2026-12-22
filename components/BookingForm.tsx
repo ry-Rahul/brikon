@@ -172,7 +172,7 @@ export default function BookingForm() {
           type="submit"
           disabled={sending}
           aria-busy={sending}
-          className="group w-full disabled:opacity-70 disabled:cursor-wait h-[48px] lg:h-[56px] lg:mt-1 rounded-full bg-[linear-gradient(90deg,#1f4f86,#2f6db0)] text-white text-[15px] font-semibold tracking-wide inline-flex items-center justify-center gap-3 cursor-pointer shadow-[0_10px_24px_rgb(31_79_134/.3)] transition hover:shadow-[0_14px_30px_rgb(31_79_134/.4)] hover:-translate-y-px"
+          className="group w-full disabled:opacity-70 disabled:cursor-wait h-[48px] lg:h-[56px] lg:mt-1 rounded-full bg-[#f2b046] text-[#1f1f1f] text-[15px] lg:text-[16px] font-bold tracking-wide inline-flex items-center justify-center gap-3 cursor-pointer shadow-[0_10px_24px_rgb(242_176_70/.35)] transition hover:bg-[#eaa531] hover:shadow-[0_14px_30px_rgb(242_176_70/.45)] hover:-translate-y-px"
         >
           {sending ? "Sending…" : "Book an appointment"}
           <svg className="transition-transform group-hover:translate-x-1" width="18" height="18" viewBox="0 0 24 24" aria-hidden><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>

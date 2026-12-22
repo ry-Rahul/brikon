@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PHONE } from "@/lib/data";
+import { openLeadForm } from "@/lib/lead";
 import { btn, wrap } from "@/lib/ui";
 import { CATALOGUE } from "@/lib/colours";
 import ColourMegaMenu from "@/components/colour/ColourMegaMenu";
@@ -14,7 +15,7 @@ import { OFFICES_PATH } from "@/lib/offices";
 import { SOCIETIES_PATH } from "@/lib/societies";
 
 /** Goes to the home page. When already there, scrolls back to the top. */
-export function Logo({ dark = false, onNavigate }: { dark?: boolean; onNavigate?: () => void }) {
+export function Logo({ dark = false, small = false, onNavigate }: { dark?: boolean; small?: boolean; onNavigate?: () => void }) {
   const pathname = usePathname();
   return (
     <Link
@@ -37,7 +38,7 @@ export function Logo({ dark = false, onNavigate }: { dark?: boolean; onNavigate?
         alt="Brikon Home Painting"
         width={884}
         height={360}
-        className={`h-[60px] w-auto -my-2 -ml-[7px] ${dark ? "brightness-0 invert" : ""}`}
+        className={`${small ? "h-[50px] -ml-[6px]" : "h-[60px] -ml-[7px]"} w-auto -my-2 ${dark ? "brightness-0 invert" : ""}`}
       />
     </Link>
   );
@@ -52,12 +53,16 @@ const SUBMENUS: Record<string, { name: string; href: string; text: string; soon?
     { name: "Wood Solutions", href: "/services/wood-solutions", text: "PU, melamine and polish finishes for wood" },
     { name: "Waterproofing Solutions", href: "/services/waterproofing-solutions", text: "Leak-free terraces, walls and bathrooms" },
   ],
-  "Shade Cards": SHADE_CARDS.map((b) => ({
-    name: `${b.name} Shade Card`,
-    href: shadeCardHref(b),
-    text: b.shades ? `${b.shades.toLocaleString("en-IN")} shades with colour codes` : "Coming soon",
-    soon: !b.shades,
-  })),
+  // Phone menu only: on large screens "Colours" opens ColourMegaMenu, which has these shade cards too
+  Colours: [
+    { name: "All Colours", href: CATALOGUE, text: "Browse colours by family" },
+    ...SHADE_CARDS.map((b) => ({
+      name: `${b.name} Shade Card`,
+      href: shadeCardHref(b),
+      text: b.shades ? `${b.shades.toLocaleString("en-IN")} shades with colour codes` : "Coming soon",
+      soon: !b.shades,
+    })),
+  ],
   // Add more places we serve here; each one needs its own page
   "We Serve": [
     { name: "Warehouse & cold storage", href: FACILITIES_PATH, text: "Warehouses, depots and cold storages in Noida & NCR" },
@@ -67,6 +72,7 @@ const SUBMENUS: Record<string, { name: string; href: string; text: string; soon?
     { name: "Noida Societies", href: SOCIETIES_PATH, text: "Well-known housing societies and apartments" },
   ],
   "More...": [
+    { name: "Cost calculator", href: "/resources/tools/paint-quotation", text: "Estimate your painting cost in a minute" },
     { name: "Blogs", href: "/blogs", text: "Painting tips, colour ideas and guides" },
     { name: "FAQs", href: "/#faq", text: "Answers to common questions about our service" },
     { name: "Find a store", href: "/#stores", text: "Visit a Brikon store near you" },
@@ -77,9 +83,7 @@ const SUBMENUS: Record<string, { name: string; href: string; text: string; soon?
 const links = [
   ["Services", "/#services"],
   ["Colours", CATALOGUE],
-  ["Shade Cards", "/colour-catalogue/shadeCard-asianPaints"],
   ["We Serve", ""],
-  ["Cost calculator", "/resources/tools/paint-quotation"],
   ["More...", ""],
 ];
 
@@ -89,13 +93,16 @@ export default function Header() {
   const [megaClosed, setMegaClosed] = useState(false);
   return (
     <>
-      {/* "#top" is here, not on the sticky header: that is always in view, so links to it would not scroll */}
+      {/* "#top" is here, not on the sticky header: that is always in view, so links to it would not scroll.
+          It also has to be the first thing on every page: after a page change Next.js scrolls the page's top
+          elements into view, and a sticky header alone would leave the new page scrolled halfway down. */}
+      <div id="top" aria-hidden className="h-px -mb-px" />
       <header className="sticky top-0 z-20 bg-white border-b border-line">
-        <div className={`${wrap} flex items-center gap-6 lg:max-xl:gap-4 min-h-[72px]`}>
-          <Logo />
+        <div className={`${wrap} flex items-center gap-2 min-[380px]:gap-3 sm:gap-6 lg:max-xl:gap-4 min-h-[60px]`}>
+          <Logo small />
           <nav
             aria-label="Main"
-            className="hidden lg:flex lg:flex-row lg:items-center lg:self-stretch lg:gap-3 xl:gap-[22px] lg:ml-auto lg:whitespace-nowrap"
+            className="hidden lg:flex lg:flex-row lg:items-center lg:self-stretch lg:gap-7 xl:gap-10 lg:ml-auto lg:mr-3 xl:mr-6 lg:whitespace-nowrap"
           >
             {links.map(([t, h]) =>
               h === CATALOGUE ? (
@@ -108,7 +115,7 @@ export default function Header() {
                       setMegaClosed(true);
                     }}
                     aria-haspopup="true"
-                    className="flex items-center gap-1 py-3 lg:py-0 font-semibold text-[15px] lg:max-xl:text-[14px] no-underline hover:text-brand lg:group-hover/colours:text-brand"
+                    className="flex items-center gap-1 py-3 lg:py-0 font-semibold text-[15px] lg:text-[16px] xl:text-[17px] no-underline hover:text-brand lg:group-hover/colours:text-brand"
                   >
                     {t}
                     <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden className="max-lg:hidden transition lg:group-hover/colours:rotate-180">
@@ -139,7 +146,7 @@ export default function Header() {
                         </svg>
                       </>
                     );
-                    const cls = "flex items-center gap-1 py-3 lg:py-0 font-semibold text-[15px] lg:max-xl:text-[14px] no-underline hover:text-brand lg:group-hover/sub:text-brand";
+                    const cls = "flex items-center gap-1 py-3 lg:py-0 font-semibold text-[15px] lg:text-[16px] xl:text-[17px] no-underline hover:text-brand lg:group-hover/sub:text-brand";
                     // No page of its own ("We Serve", "More..."): a button that opens the menu on hover or focus
                     return h ? (
                       <Link href={h} onClick={() => setOpen(false)} aria-haspopup="true" className={cls}>
@@ -176,7 +183,7 @@ export default function Header() {
                 </div>
               ) : (
                 // Link: moves between pages without a full page reload
-                <Link key={h} href={h} onClick={() => setOpen(false)} className="py-3 lg:py-0 font-semibold text-[15px] lg:max-xl:text-[14px] no-underline hover:text-brand">
+                <Link key={h} href={h} onClick={() => setOpen(false)} className="py-3 lg:py-0 font-semibold text-[15px] lg:text-[16px] xl:text-[17px] no-underline hover:text-brand">
                   {t}
                 </Link>
               )
@@ -185,8 +192,16 @@ export default function Header() {
           {/* <a href="/#book" className={`${btn.primary} flex-none whitespace-nowrap max-lg:hidden lg:max-xl:px-4 lg:max-xl:text-[15px]`}>
             Book a painter
           </a> */}
+          {/* Opens the booking popup (LeadPopup, on every page) */}
           <button
-            className="lg:hidden ml-auto w-11 h-11 grid place-items-center cursor-pointer"
+            type="button"
+            onClick={openLeadForm}
+            className="ml-auto lg:ml-0 flex-none whitespace-nowrap max-[359px]:hidden cursor-pointer rounded-full bg-[#f2b046] px-3 py-2 text-[13px] min-[380px]:px-4 min-[380px]:text-[14px] font-bold text-[#1f1f1f] shadow-[0_6px_16px_rgb(242_176_70/.35)] transition hover:bg-[#eaa531] hover:-translate-y-px sm:px-5 sm:py-2 sm:text-[15px] lg:max-xl:px-4 lg:max-xl:text-[14px]"
+          >
+            Book Free Site Visit
+          </button>
+          <button
+            className="lg:hidden max-[359px]:ml-auto w-11 h-11 grid place-items-center cursor-pointer"
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -243,8 +258,8 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         className={`absolute inset-y-0 right-0 flex w-[min(86vw,380px)] flex-col bg-white shadow-[-20px_0_50px_rgb(0_0_0/.2)]
           transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${open ? "translate-x-0" : "translate-x-full"}`}
       >
-        <div className="flex items-center justify-between border-b border-line px-5 min-h-[72px]">
-          <Logo onNavigate={onClose} />
+        <div className="flex items-center justify-between border-b border-line px-5 min-h-[60px]">
+          <Logo small onNavigate={onClose} />
           <button
             onClick={onClose}
             aria-label="Close menu"
