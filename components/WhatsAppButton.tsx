@@ -16,12 +16,14 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
       title="Chat with us on WhatsApp"
-      className="group fixed z-40 right-4 bottom-4 sm:right-6 sm:bottom-6 grid place-items-center size-14 sm:size-[60px] rounded-full bg-[#25d366] text-white shadow-[0_10px_28px_rgb(0_0_0/.25)] transition hover:scale-105 hover:shadow-[0_14px_34px_rgb(0_0_0/.3)]"
+      className="group fixed z-40 right-4 bottom-4 sm:right-6 sm:bottom-6 grid place-items-center size-14 sm:size-[60px] rounded-[18px] bg-[linear-gradient(180deg,#5cbd5f,#3d9f42)] text-white shadow-[0_10px_28px_rgb(0_0_0/.22)] transition hover:scale-105 hover:shadow-[0_14px_34px_rgb(0_0_0/.28)]"
     >
-      {/* Soft pulse ring to draw attention (off when reduced motion is preferred) */}
-      <span aria-hidden className="absolute inset-0 rounded-full bg-[#25d366] opacity-40 animate-ping [animation-duration:2.4s]" />
-      <svg className="relative size-8 sm:size-[34px]" viewBox="0 0 32 32" aria-hidden fill="currentColor">
-        <path d={WHATSAPP_ICON} />
+      {/* Chat bubble with three dots (opens WhatsApp) */}
+      <svg className="size-8 sm:size-[34px]" viewBox="0 0 32 32" aria-hidden>
+        <path d="M16 4C8.82 4 3 8.93 3 15c0 3.13 1.55 5.95 4.04 7.95L5.5 28.2a.6.6 0 0 0 .86.68l5.62-2.87c1.27.33 2.62.5 4.02.5 7.18 0 13-4.93 13-11S23.18 4 16 4Z" fill="currentColor" />
+        <circle cx="10.5" cy="15" r="2" fill="#46a64a" />
+        <circle cx="16" cy="15" r="2" fill="#46a64a" />
+        <circle cx="21.5" cy="15" r="2" fill="#46a64a" />
       </svg>
     </a>
   );

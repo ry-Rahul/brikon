@@ -93,9 +93,7 @@ export default function Header() {
   const [megaClosed, setMegaClosed] = useState(false);
   return (
     <>
-      {/* "#top" is here, not on the sticky header: that is always in view, so links to it would not scroll.
-          It also has to be the first thing on every page: after a page change Next.js scrolls the page's top
-          elements into view, and a sticky header alone would leave the new page scrolled halfway down. */}
+      {/* "#top" (for "Back to top" links) is here, not on the sticky header: that is always in view, so links to it would not scroll */}
       <div id="top" aria-hidden className="h-px -mb-px" />
       <header className="sticky top-0 z-20 bg-white border-b border-line">
         <div className={`${wrap} flex items-center gap-2 min-[380px]:gap-3 sm:gap-6 lg:max-xl:gap-4 min-h-[60px]`}>

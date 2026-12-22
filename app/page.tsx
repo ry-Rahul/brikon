@@ -34,13 +34,15 @@ export default function Home() {
         {/* Hero */}
         {/* Hero: looping video banner (fixed height) with the form card overlapping its bottom edge on desktop */}
         <section className="relative">
-          <div className="absolute inset-x-0 top-0 aspect-[2000/833] overflow-hidden bg-navy">
+          {/* Height follows the screen width, but on large screens never more than the window height minus 184px
+              (header + a strip of the next section), so wide but short laptop screens look like a 13" MacBook */}
+          <div className="absolute inset-x-0 top-0 aspect-[2000/833] lg:aspect-auto lg:h-[min(41.65vw,max(calc(100svh-184px),380px))] overflow-hidden bg-navy">
             <HeroVideo />
           </div>
 
           <div className={`${wrap} relative z-[2] grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:gap-12`}>
             {/* Empty column: keeps the photo visible beside the form */}
-            <div aria-hidden className="aspect-[2000/833] -mx-4 lg:mx-0 lg:aspect-auto lg:h-[41.65vw]" />
+            <div aria-hidden className="aspect-[2000/833] -mx-4 lg:mx-0 lg:aspect-auto lg:h-[min(41.65vw,max(calc(100svh-184px),380px))]" />
 
             <div className="lg:pt-14 pb-4">
               <BookingForm />
