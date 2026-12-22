@@ -4,12 +4,12 @@ import { BLOGS } from "@/lib/blogs";
 import { CITIES } from "@/lib/cities";
 import { CATALOGUE, FAMILIES } from "@/lib/colours";
 import { BRANDS } from "@/lib/shade-cards/brands";
-import { FACILITIES_PATH } from "@/lib/facilities";
-import { HOTELS_PATH } from "@/lib/hotels";
-import { HOSPITALS_PATH } from "@/lib/hospitals";
+import { FACILITIES_PATH, FACILITY_GROUPS, type PlaceGroup } from "@/lib/facilities";
+import { HOTEL_GROUPS, HOTELS_PATH } from "@/lib/hotels";
+import { HOSPITAL_GROUPS, HOSPITALS_PATH } from "@/lib/hospitals";
 import { PRIVACY_PATH, TERMS_PATH } from "@/lib/legal";
-import { OFFICES_PATH } from "@/lib/offices";
-import { SOCIETIES_PATH } from "@/lib/societies";
+import { OFFICE_GROUPS, OFFICES_PATH } from "@/lib/offices";
+import { SOCIETIES, SOCIETIES_PATH } from "@/lib/societies";
 import { SITE_URL } from "@/lib/site";
 import { WOOD_TYPES, woodTypeHref } from "@/components/wood/finishes";
 
@@ -111,6 +111,12 @@ function entry(
     priority,
     images: normalizeImages(images),
   };
+}
+
+/** One entry per place page under "We Serve" (hotels, offices, hospitals, warehouses) */
+function placeEntries(groups: PlaceGroup[], ...files: string[]): SitemapUrlEntry[] {
+  const lastmod = maxFileLastMod(...files, "components/serve/PlaceDetailPage.tsx", "components/serve/kinds.ts");
+  return groups.flatMap((g) => g.items).map((p) => entry(p.href, lastmod, 0.6));
 }
 
 /** Deduplicates URL entries by canonical <loc>, preserving first occurrence. */
@@ -222,6 +228,11 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
         entry(OFFICES_PATH, maxFileLastMod("app/noida-corporate-offices/page.tsx", "lib/offices.ts"), 0.85),
         entry(HOSPITALS_PATH, maxFileLastMod("app/noida-hospitals/page.tsx", "lib/hospitals.ts"), 0.85),
         entry(SOCIETIES_PATH, maxFileLastMod("app/noida-societies/page.tsx", "lib/societies.ts"), 0.85),
+        ...SOCIETIES.map((s) => entry(s.href!, maxFileLastMod("app/noida-societies/[slug]/page.tsx", "lib/societies.ts"), 0.7)),
+        ...placeEntries(FACILITY_GROUPS, "app/noida-warehouses-cold-storage/[slug]/page.tsx", "lib/facilities.ts"),
+        ...placeEntries(HOTEL_GROUPS, "app/noida-hotels/[slug]/page.tsx", "lib/hotels.ts"),
+        ...placeEntries(OFFICE_GROUPS, "app/noida-corporate-offices/[slug]/page.tsx", "lib/offices.ts"),
+        ...placeEntries(HOSPITAL_GROUPS, "app/noida-hospitals/[slug]/page.tsx", "lib/hospitals.ts"),
         ...WOOD_TYPES.map((t) =>
           entry(
             woodTypeHref(t.slug),

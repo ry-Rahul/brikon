@@ -43,8 +43,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // data-scroll-behavior: globals.css scrolls smoothly; this lets Next.js switch that off while it moves to
+  // the top of a new page, otherwise the new page can stop halfway down (see Next.js "missing-data-scroll-behavior")
   return (
-    <html lang="en" className={`${fredoka.variable} ${manrope.variable} ${instrument.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${fredoka.variable} ${manrope.variable} ${instrument.variable}`}>
       <body>
         {/* Business details for Google: a home painting company in Noida & NCR */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd()).replace(/</g, "\\u003c") }} />

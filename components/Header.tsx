@@ -319,9 +319,17 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         </nav>
 
         <div className="grid gap-2.5 border-t border-line bg-cream/60 p-5">
-          <a href="/#book" onClick={onClose} className={`${btn.primary} w-full justify-center`}>
-            Book a painter
-          </a>
+          {/* Same yellow button as "Book Free Site Visit" in the header: closes the menu and opens the booking popup */}
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              openLeadForm();
+            }}
+            className={`${btn.primary} w-full cursor-pointer justify-center !bg-[#f2b046] font-bold !text-[#1f1f1f] shadow-[0_6px_16px_rgb(242_176_70/.35)] hover:!bg-[#eaa531]`}
+          >
+            Book Free Site Visit
+          </button>
           <a
             href={`tel:${PHONE.replace(/\s/g, "")}`}
             className="flex items-center justify-center gap-2 rounded-full border border-line bg-white py-3 text-[15px] font-semibold text-navy no-underline hover:border-brand"

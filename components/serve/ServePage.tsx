@@ -21,13 +21,29 @@ export type ServeContent = {
 };
 
 function FacilityCard({ f }: { f: Facility }) {
+  const linked = !!f.href;
   return (
-    <li className={`${card} flex flex-col overflow-hidden`}>
+    <li
+      className={`${card} relative flex flex-col overflow-hidden ${
+        linked ? "group/fc transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgb(0_0_0/.12)] focus-within:ring-2 focus-within:ring-brand motion-reduce:transition-none motion-reduce:hover:translate-y-0" : ""
+      }`}
+    >
       {/* Empty alt: the picture only illustrates the type of site */}
-      <Image src={`/facilities/${f.img}.webp`} alt="" width={640} height={360} sizes="(min-width: 1024px) 440px, (min-width: 640px) 50vw, 100vw" className="aspect-[2/1] w-full object-cover" />
+      <div className="overflow-hidden">
+        <Image src={`/facilities/${f.img}.webp`} alt="" width={640} height={360} sizes="(min-width: 1024px) 440px, (min-width: 640px) 50vw, 100vw" className={`aspect-[2/1] w-full object-cover ${linked ? "transition duration-500 group-hover/fc:scale-105 motion-reduce:transition-none motion-reduce:group-hover/fc:scale-100" : ""}`} />
+      </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="text-[13px] font-semibold text-brand">{f.type}</p>
-        <h3 className="mt-1.5 text-[18px] font-bold leading-snug text-ink">{f.name}</h3>
+        <h3 className="mt-1.5 text-[18px] font-bold leading-snug text-ink">
+          {f.href ? (
+            // The link covers the whole card (after:inset-0), so the card is one click target
+            <Link href={f.href} className="text-inherit no-underline outline-none after:absolute after:inset-0 group-hover/fc:text-brand">
+              {f.name}
+            </Link>
+          ) : (
+            f.name
+          )}
+        </h3>
         <p className="mt-2 text-[15px] leading-relaxed text-mute">{f.address}</p>
         {(f.size || f.temp || f.rooms || f.beds) && (
           <dl className="mt-auto grid gap-1 pt-4 text-[14px]">
@@ -58,6 +74,12 @@ function FacilityCard({ f }: { f: Facility }) {
           </dl>
         )}
         {f.served && <p className="mt-4 w-fit rounded-full bg-sky px-3 py-1 text-[13px] font-semibold text-navy">Served by Brikon</p>}
+        {linked && (
+          <p aria-hidden className="mt-auto flex items-center gap-1.5 pt-4 text-[14px] font-bold text-brand">
+            View details
+            <span className="transition group-hover/fc:translate-x-1 motion-reduce:transition-none">&rarr;</span>
+          </p>
+        )}
       </div>
     </li>
   );
