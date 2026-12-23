@@ -34,6 +34,11 @@ export async function sendLead(data: Record<string, string | boolean>): Promise<
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...data, page: typeof location !== "undefined" ? location.pathname : "" }),
     });
+    // Tell Google Tag Manager a lead came in, so it can count it as a conversion (trigger on the event "generate_lead")
+    if (res.ok && typeof window !== "undefined") {
+      const w = window as unknown as { dataLayer?: unknown[] };
+      (w.dataLayer = w.dataLayer || []).push({ event: "generate_lead", lead_page: location.pathname });
+    }
     return res.ok;
   } catch {
     return false;

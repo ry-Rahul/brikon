@@ -40,8 +40,8 @@ const SERVICES = [
 
 const PROMISES = ["Free site visit & wall check", "Itemised per sq ft quote", "Trained, supervised painters", "Furniture covered, full cleanup"];
 
-const Tick = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden className="mt-0.5 flex-none text-brand">
+const Tick = ({ light = false }: { light?: boolean }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden className={`mt-0.5 flex-none ${light ? "text-[#f2b046]" : "text-brand"}`}>
     <circle cx="12" cy="12" r="11" fill="currentColor" opacity=".12" />
     <path d="M7 12.5l3.2 3.2L17 9" stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
@@ -79,21 +79,25 @@ export default async function CityPage({ params }: Props) {
       <LeadPopup />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <main>
-        {/* Hero: heading and promises, with the lead form */}
-        <section className="bg-cream py-[clamp(32px,5vw,72px)]">
+        {/* Hero: heading and promises over a photo, with the lead form */}
+        <section className="relative isolate overflow-hidden bg-[#2b2b2b] py-[clamp(32px,5vw,72px)] text-white">
+          {/* Small, light file on purpose (about 25 KB): it is only a backdrop */}
+          <Image src="/cities/city-hero-bg.webp" alt="" fill priority sizes="100vw" className="-z-10 object-cover object-[70%_50%]" />
+          {/* Dark shade behind the text so it stays readable; lighter on the right where the photo shows */}
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/60 to-black/35 lg:from-black/75 lg:via-black/50 lg:to-black/20" />
           <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-14`}>
             <div>
-              <nav aria-label="Breadcrumb" className="text-[14px] text-mute">
-                <Link href="/" className="hover:text-brand">Home</Link> <span aria-hidden>/</span> Painting services in {c.name}
+              <nav aria-label="Breadcrumb" className="text-[14px] text-white/80">
+                <Link href="/" className="text-inherit hover:text-white">Home</Link> <span aria-hidden>/</span> Painting services in {c.name}
               </nav>
-              <h1 className="mt-4 text-[clamp(34px,4.6vw,60px)] font-bold leading-[1.05] tracking-tight">
-                Wall Painting Services in <span className="text-brand">{c.name}</span>
+              <h1 className="mt-4 text-[clamp(34px,4.6vw,60px)] font-bold leading-[1.05] tracking-tight [text-shadow:0_2px_14px_rgb(0_0_0/.45)]">
+                Wall Painting Services in <span className="text-[#f2b046]">{c.name}</span>
               </h1>
-              <p className="mt-4 max-w-[56ch] text-[clamp(17px,1.5vw,20px)] text-mute">{c.tagline}</p>
+              <p className="mt-4 max-w-[56ch] text-[clamp(17px,1.5vw,20px)] text-white/90 [text-shadow:0_1px_8px_rgb(0_0_0/.6)]">{c.tagline}</p>
               <ul className="mt-7 grid gap-3 sm:grid-cols-2">
                 {PROMISES.map((p) => (
-                  <li key={p} className="flex gap-2.5 text-[16px] font-medium text-ink">
-                    <Tick /> {p}
+                  <li key={p} className="flex gap-2.5 text-[16px] font-medium text-white [text-shadow:0_1px_6px_rgb(0_0_0/.6)]">
+                    <Tick light /> {p}
                   </li>
                 ))}
               </ul>

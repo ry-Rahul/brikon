@@ -1,4 +1,4 @@
-// Text for each "We Serve" category's place pages (see PlaceDetailPage).
+ // Text for each "We Serve" category's place pages (see PlaceDetailPage).
 import type { PlaceKind, Service, Step } from "@/components/serve/PlaceDetailPage";
 import { FACILITIES_PATH } from "@/lib/facilities";
 import { HOSPITALS_PATH } from "@/lib/hospitals";
