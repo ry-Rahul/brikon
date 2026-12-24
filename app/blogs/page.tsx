@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import LeadPopup from "@/components/LeadPopup";
@@ -34,10 +35,18 @@ export default function BlogsPage() {
       <LeadPopup />
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden bg-cream-2">
-          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-[360px] rounded-full bg-sky opacity-60 blur-3xl" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-20 size-[300px] rounded-full bg-cream blur-3xl" />
-          <div className={`${wrap} relative py-[clamp(44px,6vw,88px)]`}>
+        <section className="relative isolate overflow-hidden bg-cream-2">
+          <Image
+            src="/blogs/blogs-hero-bg.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="-z-20 object-cover object-[70%_50%]"
+          />
+          {/* Fades the photo to cream behind the text so it stays easy to read */}
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-cream-2 from-25% via-cream-2/85 via-50% to-cream-2/10 max-md:from-cream-2/95 max-md:via-cream-2/85 max-md:to-cream-2/70" />
+          <div className={`${wrap} relative py-[clamp(56px,8vw,120px)]`}>
             <nav aria-label="Breadcrumb" className="text-[13px] text-mute">
               <Link href="/" className="text-inherit no-underline hover:text-ink">Home</Link>
               <span className="mx-1.5">/</span>
@@ -47,7 +56,7 @@ export default function BlogsPage() {
             <h1 className="mt-3 max-w-[18ch] font-display text-[clamp(36px,5vw,64px)] font-bold leading-[1.05] tracking-tight text-ink">
               Ideas &amp; guides for a beautiful home
             </h1>
-            <p className="mt-4 max-w-[58ch] text-[clamp(16px,1.4vw,18px)] leading-relaxed text-[#4a4f57]">
+            <p className="mt-4 max-w-[58ch] text-[clamp(16px,1.4vw,18px)] leading-relaxed text-[#3f444c]">
               Painting tips, colour ideas, cost guides and expert advice on waterproofing and wood finishes, written by the people who paint homes every day.
             </p>
           </div>

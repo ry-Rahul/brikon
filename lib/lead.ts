@@ -26,6 +26,9 @@ export function validateLead(f: LeadFields): LeadErrors {
   return er;
 }
 
+/** Google Ads conversion action "Submit lead forms" (account AW-18651659404). */
+const ADS_LEAD_CONVERSION = "AW-18651659404/mqE5CM_B2dIdEIz55r1F";
+
 /** Sends a lead to the Google Sheet (via /api/lead). Returns true when it was saved. */
 export async function sendLead(data: Record<string, string | boolean>): Promise<boolean> {
   try {
@@ -34,10 +37,13 @@ export async function sendLead(data: Record<string, string | boolean>): Promise<
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...data, page: typeof location !== "undefined" ? location.pathname : "" }),
     });
-    // Tell Google Tag Manager a lead came in, so it can count it as a conversion (trigger on the event "generate_lead")
     if (res.ok && typeof window !== "undefined") {
-      const w = window as unknown as { dataLayer?: unknown[] };
+      const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
+      // Tell Google Tag Manager a lead came in (trigger on the event "generate_lead")
       (w.dataLayer = w.dataLayer || []).push({ event: "generate_lead", lead_page: location.pathname });
+      // Google Ads "Submit lead forms" conversion. Fired here, after the lead is saved,
+      // so it counts real submissions only (not page views).
+      w.gtag?.("event", "conversion", { send_to: ADS_LEAD_CONVERSION, value: 1.0, currency: "INR" });
     }
     return res.ok;
   } catch {
