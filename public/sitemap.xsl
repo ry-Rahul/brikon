@@ -32,7 +32,7 @@
         <div class="wrap">
           <div class="head">
             <h1>Brikon Home Painting — XML Sitemap</h1>
-            <p>Structured sitemap index &amp; section sitemaps for <a href="https://brikon.in">brikon.in</a>. <a href="/sitemap.xml">View Sitemap Index</a></p>
+            <p>Structured sitemap index &amp; section sitemaps for <a href="https://www.brikon.in">www.brikon.in</a>. <a href="/sitemap.xml">View Sitemap Index</a></p>
           </div>
           <xsl:choose>
             <xsl:when test="sitemap:sitemapindex">
