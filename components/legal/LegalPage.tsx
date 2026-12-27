@@ -37,7 +37,7 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
       <main>
         <section className="relative isolate overflow-hidden bg-[#2b2b2b] text-white">
           {/* Small, low-quality webp (about 40 KB): only a backdrop behind the title */}
-          <Image src={doc.bg} alt="" fill priority sizes="100vw" className="-z-10 object-cover object-[70%_50%] lg:object-center" />
+          <Image src={doc.bg} alt={doc.bgAlt} fill priority sizes="100vw" className="-z-10 object-cover object-[70%_50%] lg:object-center" />
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 via-black/60 to-black/35 lg:from-black/70 lg:via-black/50 lg:via-45% lg:to-transparent lg:to-80%" />
           <div className={`${wrap} py-[clamp(44px,6vw,96px)]`}>
             <nav aria-label="Breadcrumb" className="text-[13px] text-white/80">

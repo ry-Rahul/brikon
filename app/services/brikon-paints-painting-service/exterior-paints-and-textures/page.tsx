@@ -21,7 +21,7 @@ export default function ExteriorPaintingPage() {
         },
         h1: "Exterior Wall Painting Services by Brikon Home Painting",
         beforeAfter: {
-          src: "/services/exteriorBeforeAfter.webp",
+          src: "/services/exterior-painting-before-after.webp",
           width: 1312,
           height: 1364,
           alt: "The same house before painting, with peeling walls, and after, with fresh cream and red exterior paint",

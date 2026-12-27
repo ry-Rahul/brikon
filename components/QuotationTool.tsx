@@ -103,7 +103,7 @@ export default function QuotationTool() {
         <div>
           <h1 className="sr-only">Painting Quotation Calculator</h1>
           <Image
-            src="/services/Brikon_Quotation_Calculator.png"
+            src="/services/painting-quotation-calculator.png"
             alt="Brikon Home Painting painting quotation calculator: find out your painting cost with a quick estimate"
             width={2400}
             height={2006}

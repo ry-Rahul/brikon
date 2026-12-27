@@ -24,8 +24,8 @@ export default function CatalogueHero({ family }: { family?: Family }) {
   return (
     <section className="relative isolate overflow-hidden bg-navy text-white">
       <Image
-        src="/misc/colorbg720p.webp"
-        alt=""
+        src="/misc/colour-swatch-fan-in-hands.webp"
+        alt="Hands holding a fan of paint colour swatches"
         fill
         priority
         sizes="100vw"

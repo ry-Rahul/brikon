@@ -74,10 +74,10 @@ function TowerArt() {
 }
 
 const cards = [
-  { label: "Interior painting", hint: "Living rooms, bedrooms, kitchens", img: "/services/interiorPainting.webp", href: "/services/brikon-paints-painting-service/interior-paints-and-textures", pick: { service: "Interior painting", home: "2 BHK" } },
-  { label: "Exterior painting", hint: "Inside and out, end to end", img: "/services/exteriorPainting.webp", href: "/services/brikon-paints-painting-service/exterior-paints-and-textures", pick: { service: "Exterior painting", home: "Villa / Bungalow" } },
-  { label: "waterproofing services", hint: "Society and tower exteriors", img: "/services/waterProofingServices.webp", href: "/services/waterproofing-solutions", pick: { service: "Exterior painting", home: "High-rise apartment" } },
-  { label: "wood solutions", hint: "Offices, shops and showrooms", img: "/services/woodSolutions.webp", href: "/services/wood-solutions", pick: { service: "Interior painting", home: "Office / Commercial" } },
+  { label: "Interior painting", hint: "Living rooms, bedrooms, kitchens", img: "/services/interior-painting.webp", href: "/services/brikon-paints-painting-service/interior-paints-and-textures", pick: { service: "Interior painting", home: "2 BHK" } },
+  { label: "Exterior painting", hint: "Inside and out, end to end", img: "/services/exterior-painting.webp", href: "/services/brikon-paints-painting-service/exterior-paints-and-textures", pick: { service: "Exterior painting", home: "Villa / Bungalow" } },
+  { label: "waterproofing services", hint: "Society and tower exteriors", img: "/services/waterproofing-services.webp", href: "/services/waterproofing-solutions", pick: { service: "Exterior painting", home: "High-rise apartment" } },
+  { label: "wood solutions", hint: "Offices, shops and showrooms", img: "/services/wood-solutions.webp", href: "/services/wood-solutions", pick: { service: "Interior painting", home: "Office / Commercial" } },
 ];
 
 export default function BookOurService() {

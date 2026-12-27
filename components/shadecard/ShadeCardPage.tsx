@@ -36,7 +36,7 @@ export default function ShadeCardPage({ brand }: { brand: ShadeCardPageBrand }) 
       <LeadPopup />
       <main>
         <section className="relative isolate overflow-hidden bg-navy text-white">
-          <Image src={brand.heroImage ?? "/misc/shade-card-fan.webp"} alt="" fill priority sizes="100vw" className="-z-10 object-cover object-center" />
+          <Image src={brand.heroImage ?? "/misc/shade-card-fan.webp"} alt={brand.heroAlt ?? "Fan deck of paint colour swatches"} fill priority sizes="100vw" className="-z-10 object-cover object-center" />
           {/* Darkens the photo so the text on the left and the form on the right both stand out */}
           <div aria-hidden className={`absolute inset-0 -z-10 bg-gradient-to-r ${brand.heroTint ?? "from-navy/90 via-navy/65 to-navy/30"}`} />
           <div className={`${wrap} grid items-center gap-10 py-12 lg:grid-cols-[1fr_440px] lg:py-16`}>

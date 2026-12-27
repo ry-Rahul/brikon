@@ -75,7 +75,7 @@ function DownloadBanner({ brand, pdf, noShadeCard, onNoShadeCard }: { brand: str
       {/* The fan is zoomed in and cropped, so the colour strips fill the panel */}
       <div className="relative h-[200px] sm:h-[240px] md:h-auto">
         <Image
-          src="/misc/shade-card-image.jpg"
+          src="/misc/colour-shade-card-fan.jpg"
           alt={`${brand} shade card`}
           fill
           sizes="100vw"

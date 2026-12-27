@@ -16,6 +16,7 @@ export default function OfficesPage() {
       title="Corporate office painting in Noida"
       intro="Interior and exterior painting, textures, wood polish and waterproofing for offices, IT parks and business towers across Noida. We visit the site, measure the work, and give you a written quote."
       bg="/services/noida-offices-bg.webp"
+      bgAlt="Bright open-plan office floor with desks and large windows"
       jumps={[{ id: "expressway", label: "Noida Expressway" }, { id: "sector-62", label: "Sector 62 IT hub" }]}
       groups={OFFICE_GROUPS}
       cta="Need your office painted?"

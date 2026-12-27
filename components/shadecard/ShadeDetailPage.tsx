@@ -85,7 +85,7 @@ export default function ShadeDetailPage({ brand, slug }: { brand: ShadeCardPageB
             className="relative block aspect-[2992/816] overflow-hidden rounded-2xl shadow-[0_18px_40px_rgb(15_20_28/.08)] md:aspect-auto md:min-h-[220px] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_50px_rgb(15_20_28/.16)] motion-reduce:hover:translate-y-0"
           >
             {/* Fills the card; trimmed from the left so the title and "Calculate now" on the right stay whole */}
-            <Image src="/misc/paintquatationCalculator.webp" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-right" />
+            <Image src="/misc/paint-quotation-calculator-banner.webp" alt="Painting Quotation Calculator banner: get a painting cost estimate in minutes, with a Calculate now button" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-right" />
           </Link>
           <Link href={brandHref} className="group relative isolate flex min-h-[220px] flex-col justify-center overflow-hidden rounded-2xl p-7 text-white no-underline">
             {/* Stripes of every colour family in this brand */}
@@ -108,7 +108,7 @@ export default function ShadeDetailPage({ brand, slug }: { brand: ShadeCardPageB
 
         {/* Lead form */}
         <section className="relative isolate overflow-hidden bg-navy py-14 text-white lg:py-20">
-          <Image src="/misc/shade-card-fan.webp" alt="" fill sizes="100vw" className="-z-10 object-cover object-center" />
+          <Image src="/misc/shade-card-fan.webp" alt="Fan deck of paint colour swatches" fill sizes="100vw" className="-z-10 object-cover object-center" />
           {/* Darkens the photo so the white text on the left reads clearly */}
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/75 to-navy/40" />
           <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[1fr_460px]`}>

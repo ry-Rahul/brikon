@@ -21,6 +21,8 @@ export type ShadeCardPageBrand = {
   showDownload?: boolean;
   /** Background photo of the top banner. Default: the shade-card fan photo. */
   heroImage?: string;
+  /** Alt text for heroImage. Default: describes the shade-card fan photo. */
+  heroAlt?: string;
   /** Tailwind gradient classes for the colour wash over the hero photo (keep the left side dark for the white text). Default: navy. */
   heroTint?: string;
 };
@@ -36,7 +38,8 @@ export const BRANDS: Record<string, ShadeCardPageBrand> = {
     slug: "shadeCard-nerolacPaints",
     name: "Nerolac Paints",
     families: nerolacPaints as BrandFamily[],
-    heroImage: "/misc/nerolac.jpg.webp",
+    heroImage: "/misc/paintbrushes-white-room.webp",
+    heroAlt: "Paintbrushes held up in a freshly painted white room",
     pdf: "",
     noShadeCard: true, // download buttons say there is no Nerolac shade card yet
   },
@@ -44,7 +47,8 @@ export const BRANDS: Record<string, ShadeCardPageBrand> = {
     slug: "shadeCard-duluxPaints",
     name: "Dulux Paints",
     families: duluxPaints as BrandFamily[],
-    heroImage: "/misc/dulux-bg.webp",
+    heroImage: "/misc/green-panelled-bedroom.webp",
+    heroAlt: "Bedroom with a pale green panelled wall, a wall clock and a bedside table",
     heroTint: "from-[#7a4f00]/90 via-[#b9860f]/70 to-[#f2c94c]/35", // warm mustard-to-yellow wash
     pdf: "https://drive.google.com/file/d/1gtA3FT8kKAF8odp6UoyH-7rKf10dSep3/view?usp=sharing",
   },

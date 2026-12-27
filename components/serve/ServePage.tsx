@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import LeadButton from "@/components/LeadButton";
 import type { Facility, FacilityGroup } from "@/lib/facilities";
 import { btn, card, h2, lead, note, wrap } from "@/lib/ui";
+import { facilityImgAlt } from "@/lib/facility-images";
 
 export type ServeContent = {
   /** Last part of the breadcrumb */
@@ -14,6 +15,8 @@ export type ServeContent = {
   intro: string;
   /** Banner photo in public/ */
   bg: string;
+  /** Alt text describing the banner photo */
+  bgAlt: string;
   /** Jump buttons in the banner: a group id and its label */
   jumps: { id: string; label: string }[];
   groups: FacilityGroup[];
@@ -28,9 +31,9 @@ function FacilityCard({ f }: { f: Facility }) {
         linked ? "group/fc transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgb(0_0_0/.12)] focus-within:ring-2 focus-within:ring-brand motion-reduce:transition-none motion-reduce:hover:translate-y-0" : ""
       }`}
     >
-      {/* Empty alt: the picture only illustrates the type of site */}
+      {/* The picture only illustrates the type of site, so its alt says "representative" */}
       <div className="overflow-hidden">
-        <Image src={`/facilities/${f.img}.webp`} alt="" width={640} height={360} sizes="(min-width: 1024px) 440px, (min-width: 640px) 50vw, 100vw" className={`aspect-[2/1] w-full object-cover ${linked ? "transition duration-500 group-hover/fc:scale-105 motion-reduce:transition-none motion-reduce:group-hover/fc:scale-100" : ""}`} />
+        <Image src={`/facilities/${f.img}.webp`} alt={facilityImgAlt(f.img)} width={640} height={360} sizes="(min-width: 1024px) 440px, (min-width: 640px) 50vw, 100vw" className={`aspect-[2/1] w-full object-cover ${linked ? "transition duration-500 group-hover/fc:scale-105 motion-reduce:transition-none motion-reduce:group-hover/fc:scale-100" : ""}`} />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="text-[13px] font-semibold text-brand">{f.type}</p>
@@ -86,7 +89,7 @@ function FacilityCard({ f }: { f: Facility }) {
 }
 
 /** Page layout shared by everything under "We Serve": photo banner, groups of cards and a call to action. */
-export default function ServePage({ crumb, title, intro, bg, jumps, groups, cta }: ServeContent) {
+export default function ServePage({ crumb, title, intro, bg, bgAlt, jumps, groups, cta }: ServeContent) {
   return (
     <>
       <Header />
@@ -94,7 +97,7 @@ export default function ServePage({ crumb, title, intro, bg, jumps, groups, cta 
       <main>
         <section className="relative isolate overflow-hidden bg-[#2b2b2b] text-white">
           {/* Small, light file on purpose: it is only a backdrop */}
-          <Image src={bg} alt="" fill priority sizes="100vw" className="-z-10 object-cover object-[75%_50%] lg:object-center" />
+          <Image src={bg} alt={bgAlt} fill priority sizes="100vw" className="-z-10 object-cover object-[75%_50%] lg:object-center" />
           {/* Neutral shadow behind the text only, so it stays readable and the photo keeps its own colours */}
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/55 to-black/30 lg:from-black/65 lg:via-black/45 lg:via-45% lg:to-transparent lg:to-75%" />
           <div className={`${wrap} py-[clamp(40px,5vw,76px)]`}>

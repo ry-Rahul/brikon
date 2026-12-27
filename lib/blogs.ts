@@ -38,6 +38,1231 @@ export type Blog = {
 
 export const BLOGS: Blog[] = [
   {
+    slug: "two-colour-combination-for-bedroom-walls",
+    title: "Two-Colour Combinations for Bedroom Walls: 8 Pairings That Work",
+    excerpt: "Eight tried-and-tested two-colour pairings for bedroom walls, from deep blue and white to sage and cream, plus simple rules for splitting the colours and choosing for your light.",
+    category: "Colour Ideas",
+    tags: ["Bedroom colours", "Two-colour combination", "Accent wall"],
+    author: "Brikon Team",
+    date: "2026-12-25",
+    cover: { src: "/blogs/bedroom-colours/cover.webp", alt: "Bedroom with a deep blue accent wall behind a wooden bed and white side walls" },
+    intro:
+      "A single colour can make a bedroom feel flat, while three or four can make it feel busy. Two colours is the sweet spot: one sets the mood, the other gives the eye a place to rest. The trick is choosing a pair that suits your light, your furniture and how you want the room to feel at night. Here are eight pairings our painters use again and again in Indian homes, with simple rules on how to split them.",
+    sections: [
+      {
+        heading: "How to use two colours in a bedroom",
+        paras: [
+          "Most good two-colour rooms follow the same idea: a **main colour** on most of the walls and a **second colour** used in a smaller amount. A simple split is roughly 70:30. The second colour can go on the wall behind the bed, on the lower half of the walls, or on a niche or alcove.",
+          "Keep the ceiling white or a very pale tint of the main colour. It makes the room feel taller and bounces light down. If you are unsure, start with our guide on [choosing wall colours for every room](/blogs/how-to-choose-wall-colours-for-every-room).",
+        ],
+        list: [
+          "**Accent wall:** the darker colour on the wall behind the headboard, the lighter one on the other three walls.",
+          "**Two-tone split:** a darker colour on the lower part of the wall and a lighter one above, divided by a straight line or a slim moulding.",
+          "**Zoning:** a different colour behind a study desk or dressing area to mark it off.",
+        ],
+      },
+      {
+        heading: "1. Deep blue and white",
+        swatch: { hex: "#24507a", label: "Deep blue with white" },
+        paras: [
+          "Deep blue behind the bed with crisp white on the other walls is calm, classic and easy to live with. Blue is restful at night, and the white keeps the room from feeling dark during the day. Warm wood furniture and a mustard or rust throw stop it from feeling cold.",
+          "This pairing works best in rooms with good daylight. See more shades in our [blue wall colours](/colour-catalogue/blue-wall-colours) collection.",
+        ],
+      },
+      {
+        heading: "2. Sage green and cream",
+        image: { src: "/blogs/bedroom-colours/sage-split.webp", alt: "Bedroom with sage green on the lower part of the wall and cream above" },
+        swatch: { hex: "#a9b9a0", label: "Sage green with cream" },
+        paras: [
+          "Sage is one of the gentlest colours you can put in a bedroom. Used on the lower part of the wall with cream above, it gives a cosy, grounded feel without darkening the room. It suits linen bedding, cane and light wood.",
+          "A two-tone split also hides scuffs near the floor and bed, because the darker colour is where hands and feet touch the wall. Browse [green wall colours](/colour-catalogue/green-wall-colours).",
+        ],
+      },
+      {
+        heading: "3. Dusty rose and light grey",
+        image: { src: "/blogs/bedroom-colours/rose-grey.webp", alt: "Bedroom with a dusty rose wall behind the bed and light grey side walls" },
+        swatch: { hex: "#c99a96", label: "Dusty rose with light grey" },
+        paras: [
+          "A muted, greyed-down pink feels warm and grown-up rather than sweet. Pair it with a soft grey and the two colours balance each other: the pink adds warmth, the grey keeps it calm. Rattan, brass and white bedding all sit well with this pair.",
+          "Pick a pink with a little grey or brown in it. Bright, clear pinks can feel loud on a large wall. See our [pink wall colours](/colour-catalogue/pink-wall-colours).",
+        ],
+      },
+      {
+        heading: "4. Lavender and white",
+        swatch: { hex: "#b9aed0", label: "Lavender with white" },
+        paras: [
+          "Soft lavender is restful and slightly dreamy. With white woodwork and a white ceiling, it looks fresh in the day and soft in warm lamp light. It is a good choice for a north-facing room, where its cool tone stays gentle. See [purple wall colours](/colour-catalogue/purple-wall-colours).",
+        ],
+      },
+      {
+        heading: "5. Terracotta and beige",
+        swatch: { hex: "#b8664a", label: "Terracotta with beige" },
+        paras: [
+          "Terracotta behind the bed and warm beige on the other walls gives an earthy, sunlit feel. It pairs naturally with handloom textiles, jute rugs and dark wood. Keep the terracotta to one wall: in a small room it can feel heavy on all four. Explore [orange wall colours](/colour-catalogue/orange-wall-colours).",
+        ],
+      },
+      {
+        heading: "6. Charcoal grey and warm white",
+        swatch: { hex: "#4a4d52", label: "Charcoal with warm white" },
+        paras: [
+          "For a modern, hotel-like bedroom, a charcoal accent wall with warm white walls is hard to beat. Dark colours behind the bed make the room feel cocooning at night. Choose a warm white rather than a stark one, so the contrast feels soft. See [grey wall colours](/colour-catalogue/grey-wall-colours).",
+        ],
+      },
+      {
+        heading: "7. Powder blue and soft yellow",
+        swatch: { hex: "#c3d6e6", label: "Powder blue with soft yellow" },
+        paras: [
+          "A pale blue with a buttery yellow is cheerful without being bright. It is a lovely pairing for guest rooms and children's rooms, and for bedrooms that get little sun, since the yellow adds warmth. Keep both colours light and slightly muted. See [yellow wall colours](/colour-catalogue/yellow-wall-colours).",
+        ],
+      },
+      {
+        heading: "8. Olive and off-white",
+        swatch: { hex: "#7d8150", label: "Olive with off-white" },
+        paras: [
+          "Olive is deeper and earthier than sage. Used behind the bed with off-white walls, it feels natural and calm, and it suits plants, wood and brass. It works well in both bright and dim rooms. See [off-white wall colours](/colour-catalogue/off-white-wall-colours) for the partner shade.",
+        ],
+      },
+      {
+        heading: "Tips before you paint",
+        paras: [],
+        list: [
+          "**Check your light.** North-facing rooms get cooler light, so warmer colours look better there. South- and west-facing rooms get warm light and can take cooler shades.",
+          "**Test large patches.** Paint two A4-sized patches of each colour and look at them in the morning, afternoon and at night under your own bulbs.",
+          "**Match the undertones.** Warm colours go best with warm partners, and cool with cool. A yellowish beige next to a bluish grey can look muddy.",
+          "**Use a matt or soft-sheen finish.** Bedroom walls rarely need high sheen, and a flatter finish hides small flaws. See [paint finishes explained](/blogs/paint-finishes-explained).",
+          "**Plan for coverage.** Deep colours can need an extra coat. Our guide on [how much paint you need](/blogs/how-much-paint-do-i-need) shows how to estimate.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Which two colours are best for a bedroom?", a: "Calm pairings work best: deep blue with white, sage with cream, dusty rose with light grey, or charcoal with warm white. Choose one colour for mood and a lighter one to balance it." },
+      { q: "Which wall should be the accent wall in a bedroom?", a: "Usually the wall behind the headboard. It is the wall you see when you walk in, and you don't face it when lying in bed, so a deeper colour there feels cosy rather than heavy." },
+      { q: "Is a dark colour okay for a small bedroom?", a: "Yes, if you use it on one wall and keep the other walls and ceiling light. A dark accent wall can even make a small room feel deeper." },
+      { q: "Should the ceiling be a different colour?", a: "White or a very pale tint of the wall colour is the safest choice. It keeps the room feeling taller and brighter." },
+    ],
+  },
+  {
+    slug: "living-room-colour-combinations",
+    title: "Living Room Colour Combinations: 7 Pairings for Indian Homes",
+    excerpt: "Seven living room colour combinations that suit Indian homes and light, from terracotta and beige to navy and white, with tips for accent walls and open-plan spaces.",
+    category: "Colour Ideas",
+    tags: ["Living room colours", "Colour combination", "Accent wall"],
+    author: "Brikon Team",
+    date: "2026-12-25",
+    cover: { src: "/blogs/living-colours/cover.webp", alt: "Bright living room with a terracotta accent wall, cream walls, arched windows and a white sofa" },
+    intro:
+      "The living room is where guests sit, the family gathers and festivals are celebrated, so its colours need to work hard. They have to look good in bright afternoon sun and warm evening light, sit well with your sofa and floor, and still feel fresh after a few years. These seven combinations do all of that, and each one is easy to adapt to your own furniture.",
+    sections: [
+      {
+        heading: "Start with what you can't change",
+        paras: [
+          "Before picking paint, look at what will stay: the floor, the sofa, wooden doors and any large furniture. Your wall colours should suit these, not fight them. A warm wooden floor goes well with warm whites, beiges and earthy colours. Grey or white flooring suits cooler shades.",
+          "Then decide on the role of each colour. A **base colour** covers most walls and the **accent colour** goes on one feature wall, usually behind the sofa or the TV unit. Keep the ceiling white.",
+        ],
+      },
+      {
+        heading: "1. Terracotta and beige",
+        swatch: { hex: "#b5654a", label: "Terracotta with beige" },
+        paras: [
+          "Terracotta is warm, earthy and very Indian. One terracotta wall with soft beige around it gives a sunlit, welcoming room that pairs naturally with wood, cane, brass and block-print cushions. It is especially good in rooms with plenty of daylight.",
+          "See shades in our [orange wall colours](/colour-catalogue/orange-wall-colours) and [brown wall colours](/colour-catalogue/brown-wall-colours) collections.",
+        ],
+      },
+      {
+        heading: "2. Navy and white",
+        image: { src: "/blogs/living-colours/navy.webp", alt: "Living room with a navy blue accent wall, grey sofa with mustard cushions and a brass floor lamp" },
+        swatch: { hex: "#22395c", label: "Navy with white" },
+        paras: [
+          "Navy behind the sofa with white walls is smart and timeless. Framed art and brass lamps stand out beautifully against it. Add mustard, ochre or rust in cushions to warm it up.",
+          "Navy needs good light and a proper base. Two full coats over a primer give the richest result. Browse [blue wall colours](/colour-catalogue/blue-wall-colours).",
+        ],
+      },
+      {
+        heading: "3. Olive and off-white",
+        image: { src: "/blogs/living-colours/olive.webp", alt: "Open living and dining room with soft olive green walls, a wooden dining table and plants" },
+        swatch: { hex: "#9a9e7c", label: "Soft olive with off-white" },
+        paras: [
+          "A soft olive or grey-green brings the calm of plants indoors. It works across an open living and dining area, linking the two spaces, and suits light wood and rattan. Keep trims and the ceiling off-white.",
+          "See [green wall colours](/colour-catalogue/green-wall-colours) and [off-white wall colours](/colour-catalogue/off-white-wall-colours).",
+        ],
+      },
+      {
+        heading: "4. Grey and mustard yellow",
+        swatch: { hex: "#c9a03c", label: "Mustard with grey" },
+        paras: [
+          "A light warm grey on the walls with mustard as the accent is lively but grown-up. The mustard can be a feature wall, or you can keep the walls grey and bring the mustard in through a sofa or curtains. See [grey wall colours](/colour-catalogue/grey-wall-colours) and [yellow wall colours](/colour-catalogue/yellow-wall-colours).",
+        ],
+      },
+      {
+        heading: "5. Teal and peach",
+        swatch: { hex: "#2f6f73", label: "Teal with peach" },
+        paras: [
+          "Teal and soft peach are opposites on the colour wheel, so they make each other glow. Use teal on one wall and a muted peach or apricot on the rest. It is a bold, festive combination that still feels balanced, and it suits homes with traditional wood furniture.",
+        ],
+      },
+      {
+        heading: "6. Warm white and natural wood",
+        swatch: { hex: "#f2ede3", label: "Warm white" },
+        paras: [
+          "Not every room needs a bold accent. Warm white on all walls with plenty of wood, plants and textured fabrics is calm, bright and makes a small living room feel bigger. Choose a white with a slight cream or beige undertone so it doesn't look cold. See [white wall colours](/colour-catalogue/white-wall-colours).",
+        ],
+      },
+      {
+        heading: "7. Dusty pink and grey",
+        swatch: { hex: "#d4aba3", label: "Dusty pink with grey" },
+        paras: [
+          "A muted pink with a soft grey is gentle and modern. It looks lovely in evening light and suits velvet, brass and white marble. Choose pinks with a touch of brown or grey for a living room. See [pink wall colours](/colour-catalogue/pink-wall-colours).",
+        ],
+      },
+      {
+        heading: "Tips for open-plan homes",
+        paras: [
+          "In many apartments the living room flows into the dining area and passage. Use one base colour across the whole open space so it reads as one room, and use the accent colour to mark a zone, such as the wall behind the dining table or the TV unit.",
+        ],
+        list: [
+          "**Stop colours at corners**, never in the middle of a flat wall.",
+          "**Repeat the accent** in a cushion, rug or artwork elsewhere in the room so it feels planned.",
+          "**Choose a washable finish.** Living rooms see a lot of hands and furniture, so a washable emulsion is worth it. See [the best paint for interior walls](/blogs/best-paint-for-interior-walls).",
+          "**Look at samples in evening light.** Most living rooms are used most after sunset.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Which colour combination is best for a living room?", a: "There is no single best, but warm neutrals with one earthy or deep accent work in most Indian homes: terracotta with beige, navy with white, or olive with off-white." },
+      { q: "Where should the accent wall be in a living room?", a: "Usually the wall behind the sofa or the TV unit. It should be the wall your eye lands on when you enter the room." },
+      { q: "Do dark colours make a living room look smaller?", a: "Dark colours on all four walls can, but one dark wall with light walls around it usually adds depth rather than shrinking the room." },
+      { q: "Which finish is best for living room walls?", a: "A washable matt or soft-sheen emulsion. It hides small flaws but can still be wiped clean." },
+    ],
+  },
+  {
+    slug: "beige-colour-combinations-for-walls",
+    title: "Beige Colour Combinations for Walls: 7 Shades That Pair Beautifully",
+    excerpt: "Beige is the most flexible neutral there is. Here are seven colours that pair beautifully with it, from chocolate brown to sage and navy, and how to pick the right beige for your room.",
+    category: "Colour Ideas",
+    tags: ["Beige walls", "Neutral colours", "Colour combination"],
+    author: "Brikon Team",
+    date: "2026-12-25",
+    cover: { src: "/blogs/beige/cover.webp", alt: "Bright living room with warm beige walls, cane armchairs, a cream sofa and a carved wooden screen" },
+    intro:
+      "Beige has a reputation for being safe, but it is safe because it works. It is warm without being yellow, light without being stark, and it sits happily with wood, marble, brass and almost any fabric. The key is pairing it with the right second colour, so the room feels considered rather than plain. Here are seven combinations that bring out the best in beige.",
+    sections: [
+      {
+        heading: "Choose the right beige first",
+        paras: [
+          "Beiges vary more than most people expect. Some lean **yellow or peach** (warm), some lean **grey or green** (cooler, often called greige) and some lean **pink**. Hold the sample next to a sheet of plain white paper and the undertone becomes clear.",
+          "Warm beiges suit north-facing rooms and dim corners. Greige suits bright, sunny rooms where a yellow beige can look too golden. Match the beige to your floor: warm wood floors like warm beiges, grey or white tiles like greige.",
+        ],
+      },
+      {
+        heading: "1. Beige and white",
+        swatch: { hex: "#dcc9ad", label: "Warm beige with white" },
+        paras: [
+          "The simplest combination is still one of the best. Beige walls with white ceilings, window frames and doors look fresh and timeless. It's an ideal base if you like to change cushions, curtains and art often, because almost anything goes with it. See [off-white wall colours](/colour-catalogue/off-white-wall-colours) for the white partner.",
+        ],
+      },
+      {
+        heading: "2. Beige and chocolate brown",
+        image: { src: "/blogs/beige/chocolate.webp", alt: "Bedroom with a chocolate brown accent wall behind the bed and beige side walls" },
+        swatch: { hex: "#5a3f33", label: "Chocolate brown with beige" },
+        paras: [
+          "Chocolate brown behind the bed or sofa with beige around it is rich, warm and cosy, like a well-made coffee. It is especially good in bedrooms, where the deep wall feels cocooning at night. Cream linen and warm lamp light finish the look.",
+          "Browse [brown wall colours](/colour-catalogue/brown-wall-colours).",
+        ],
+      },
+      {
+        heading: "3. Beige and sage green",
+        image: { src: "/blogs/beige/sage-dining.webp", alt: "Dining area with a sage green accent wall, beige walls and a wooden dining table" },
+        swatch: { hex: "#9fae97", label: "Sage green with beige" },
+        paras: [
+          "Sage and beige are both soft and natural, so they blend easily. A sage feature wall in a beige dining area or bedroom feels calm and fresh. Add plants, light wood and white crockery. Explore [green wall colours](/colour-catalogue/green-wall-colours).",
+        ],
+      },
+      {
+        heading: "4. Beige and navy blue",
+        swatch: { hex: "#25385a", label: "Navy with beige" },
+        paras: [
+          "Navy gives beige a crisp, tailored edge. A navy wall in a beige living room or study looks smart, and brass or gold accents shine against it. The warmth of the beige keeps the navy from feeling cold. See [blue wall colours](/colour-catalogue/blue-wall-colours).",
+        ],
+      },
+      {
+        heading: "5. Beige and terracotta",
+        swatch: { hex: "#b5654a", label: "Terracotta with beige" },
+        paras: [
+          "Terracotta and beige come from the same earthy family, so they look natural together. It is a warm, sunlit combination for living rooms and verandas, and it suits jute, cane and handloom fabrics. See [orange wall colours](/colour-catalogue/orange-wall-colours).",
+        ],
+      },
+      {
+        heading: "6. Beige and soft grey (greige)",
+        swatch: { hex: "#c8c2b6", label: "Greige" },
+        paras: [
+          "Pairing a warm beige with a soft grey, or using a greige that sits between the two, gives a calm, modern look. It works well in apartments with grey or white flooring and in bright rooms. See [grey wall colours](/colour-catalogue/grey-wall-colours).",
+        ],
+      },
+      {
+        heading: "7. Beige and black accents",
+        swatch: { hex: "#2b2b2b", label: "Black accents" },
+        paras: [
+          "You don't need to paint a black wall to get this look. Black window grills, picture frames, light fittings and furniture legs against beige walls add definition and a modern edge. It's a good way to stop an all-beige room from feeling flat.",
+        ],
+      },
+      {
+        heading: "Making beige look rich, not dull",
+        paras: [],
+        list: [
+          "**Layer textures.** Linen, wool, cane, wood and stone keep a beige room interesting.",
+          "**Consider a texture finish.** A beige stucco or linen-effect texture on one wall adds depth without adding colour. See our [wall texture design ideas](/blogs/wall-texture-design-ideas).",
+          "**Use warm light bulbs.** Warm white bulbs bring out the warmth in beige; very cool bulbs can make it look grey.",
+          "**Add one deeper colour.** Even a little brown, green or navy gives the room a focus.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Which colour goes best with beige walls?", a: "White, chocolate brown, sage green and navy are the most reliable partners. Terracotta and soft grey also pair well, depending on whether you want warm or cool." },
+      { q: "Is beige a good colour for a bedroom?", a: "Yes. Beige is warm and restful, and it pairs well with deeper colours like chocolate brown or sage on the wall behind the bed." },
+      { q: "What is the difference between beige and greige?", a: "Beige leans warm (yellow, peach or pink). Greige is a mix of grey and beige, so it is cooler and more modern." },
+      { q: "Does beige make a room look bigger?", a: "Light beiges reflect plenty of light and help a room feel open, especially with a white ceiling." },
+    ],
+  },
+  {
+    slug: "kids-room-colour-ideas",
+    title: "Kids' Room Colour Ideas: Cheerful, Calm and Easy to Clean",
+    excerpt: "Colour ideas for nurseries, children's rooms and teen rooms, with the paint finishes and safety points that matter for walls kids will draw on, bump and lean against.",
+    category: "Colour Ideas",
+    tags: ["Kids room colours", "Nursery", "Washable paint"],
+    author: "Brikon Team",
+    date: "2026-12-25",
+    cover: { src: "/blogs/kids-room/cover.webp", alt: "Children's room with soft yellow and mint green walls, a white bunk bed and toy shelves" },
+    intro:
+      "A child's room has to be many things at once: a place to sleep, play, study and grow. The colours should feel happy without being overwhelming, and the paint has to cope with crayons, sticky fingers and the odd football. Here are colour ideas for every age, from the first nursery to the teenage years, plus the practical points that keep the walls looking good.",
+    sections: [
+      {
+        heading: "Soft and bright: getting the balance right",
+        paras: [
+          "Children love bright colours, but four walls of strong red or bright orange can feel overstimulating, especially at bedtime. A softer, slightly muted version of a favourite colour usually works better on the walls. Bring in the brightest shades through bedding, rugs, toys and art, which are easy to change as tastes change.",
+        ],
+      },
+      {
+        heading: "Sunny yellow and mint green",
+        swatch: { hex: "#ecd77a", label: "Soft yellow with mint" },
+        paras: [
+          "A soft yellow and a fresh mint feel cheerful and bright, and they work for any child. Yellow adds warmth to rooms with little sun, and mint keeps it fresh. Use one colour per wall, meeting at a corner. See [yellow wall colours](/colour-catalogue/yellow-wall-colours) and [green wall colours](/colour-catalogue/green-wall-colours).",
+        ],
+      },
+      {
+        heading: "Powder blue and white for a nursery",
+        image: { src: "/blogs/kids-room/nursery.webp", alt: "Nursery with a powder blue wall, white crib, rocking chair and hanging mobile" },
+        swatch: { hex: "#bcd3df", label: "Powder blue with white" },
+        paras: [
+          "Pale, soft colours suit a nursery best. Powder blue with white is calm and airy, and it is restful for both baby and parents during night feeds. Pale sage, soft peach and light grey work equally well, for any baby. See [blue wall colours](/colour-catalogue/blue-wall-colours).",
+          "Paint the nursery well before the baby arrives, so the room has plenty of time to air out.",
+        ],
+      },
+      {
+        heading: "Forest green and warm grey for a teen room",
+        image: { src: "/blogs/kids-room/teen.webp", alt: "Teen bedroom with a deep forest green wall, grey bedding and a study desk" },
+        swatch: { hex: "#2f5546", label: "Forest green with warm grey" },
+        paras: [
+          "Teenagers usually want a room that feels grown-up. A deep forest green behind the bed with warm grey or off-white elsewhere is calm and mature, and it gives a good backdrop for posters, shelves and fairy lights. Navy, charcoal and deep teal are other popular choices. See [grey wall colours](/colour-catalogue/grey-wall-colours).",
+        ],
+      },
+      {
+        heading: "More colour ideas",
+        paras: [],
+        list: [
+          "**Lavender and white:** dreamy and calm, for any age. See [purple wall colours](/colour-catalogue/purple-wall-colours).",
+          "**Peach and cream:** warm and gentle, especially in north-facing rooms. See [orange wall colours](/colour-catalogue/orange-wall-colours).",
+          "**Sky blue and sunshine yellow:** classic and cheerful for younger children.",
+          "**Blush pink and grey:** soft and modern, and easy to grow out of without repainting. See [pink wall colours](/colour-catalogue/pink-wall-colours).",
+          "**Two-tone walls:** a darker colour on the lower part of the wall hides marks where children play, with a lighter colour above.",
+        ],
+      },
+      {
+        heading: "Choose paint that's easy to clean",
+        paras: [
+          "Kids' rooms are the one place where a **washable** finish really pays off. A good washable emulsion lets you wipe off most pencil, crayon and food marks with a damp cloth and mild soap, without rubbing off the paint. Matt finishes hide flaws, while soft-sheen or satin finishes are even easier to wipe.",
+          "Read more about sheen levels in [paint finishes explained](/blogs/paint-finishes-explained) and about choosing products in [the best paint for interior walls](/blogs/best-paint-for-interior-walls).",
+        ],
+      },
+      {
+        heading: "Safety and comfort points",
+        paras: [],
+        list: [
+          "**Pick low-odour, low-VOC paint.** Water-based emulsions with low VOC content have less smell and are a sensible choice for children's rooms.",
+          "**Air the room well.** Keep windows open and let the room air for a few days before a child sleeps in it.",
+          "**Fix damp first.** Damp walls can lead to mould, which is bad for young lungs. See [how to fix damp walls](/blogs/how-to-fix-damp-walls).",
+          "**Plan for change.** Children's tastes change fast. Neutral walls with one feature wall are easier to update than a full themed room.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Which colour is best for a kids' room?", a: "Soft, slightly muted colours such as pale yellow, mint, powder blue, lavender and peach work well for most children. Save the brightest colours for toys, bedding and art." },
+      { q: "Which paint is best for children's room walls?", a: "A washable, low-VOC, water-based emulsion. It is easy to wipe clean and has less smell." },
+      { q: "How long after painting can a child sleep in the room?", a: "Let the room air out with windows open for at least a few days, and longer for a newborn. Follow the drying advice on the product." },
+      { q: "Should a teenager's room be painted differently?", a: "Teens usually prefer deeper, grown-up colours like forest green, navy or charcoal, balanced with lighter walls. Let them help choose." },
+    ],
+  },
+  {
+    slug: "how-much-paint-do-i-need",
+    title: "How Much Paint Do I Need? A Simple Calculation With a Worked Example",
+    excerpt: "Work out how much paint you need for a room or a whole home: measure the walls, subtract doors and windows, allow for coats, and divide by coverage. A full worked example included.",
+    category: "Paint Guides",
+    tags: ["Paint calculator", "Paint quantity", "Coverage"],
+    author: "Brikon Team",
+    date: "2026-12-25",
+    cover: { src: "/blogs/paint-calc/cover.webp", alt: "Empty room ready for painting with paint buckets, rollers, a notepad and a calculator on a drop sheet" },
+    intro:
+      "Buying too little paint means a second trip and a possible colour mismatch between batches. Buying too much means cans gathering dust in the store room. The good news is that working out the right amount takes a measuring tape, a calculator and about ten minutes. Here is the simple method painters use, with a full worked example.",
+    sections: [
+      {
+        heading: "Step 1: Measure the walls",
+        image: { src: "/blogs/paint-calc/measure.webp", alt: "Hands measuring a wall with a yellow measuring tape and a pencil" },
+        paras: [
+          "Measure the length of each wall and the height from floor to ceiling, in feet. Add the wall lengths together to get the room's perimeter, then multiply by the height. That gives the total wall area in square feet.",
+          "**Wall area = (sum of all wall lengths) × height**",
+        ],
+      },
+      {
+        heading: "Step 2: Subtract doors and windows",
+        paras: [
+          "Measure each door and window and subtract its area. A standard door is about 3 × 7 ft (21 sq ft). Windows vary, so measure them. Don't subtract small things like switchboards.",
+          "If you are painting the ceiling too, add its area: simply the room's length × width.",
+        ],
+      },
+      {
+        heading: "Step 3: Multiply by the number of coats",
+        image: { src: "/blogs/paint-calc/second-coat.webp", alt: "Painter rolling a second coat of white paint on a living room wall, with furniture covered" },
+        paras: [
+          "Most repaints need **two coats** of finish paint. You may need a third when changing from a dark colour to a light one, painting a deep colour like navy, or painting fresh plaster that absorbs a lot. Multiply your area by the number of coats.",
+        ],
+      },
+      {
+        heading: "Step 4: Divide by the coverage",
+        image: { src: "/blogs/paint-calc/bucket.webp", alt: "Open paint can with green emulsion, a roller in a tray and a stir stick" },
+        paras: [
+          "Coverage is how many square feet one litre covers in one coat. For interior emulsions it is roughly **90 to 140 sq ft per litre per coat**, depending on the product and the surface. Always check the figure printed on the can. Rough, textured or very absorbent walls use more paint.",
+          "**Litres needed = (area × coats) ÷ coverage per litre**",
+        ],
+      },
+      {
+        heading: "Worked example: a 12 × 10 ft bedroom",
+        paras: ["Take a 12 × 10 ft bedroom with a 10 ft ceiling height, one door and one window, painting walls and ceiling."],
+        items: [
+          { title: "Wall area", paras: ["Perimeter = 12 + 10 + 12 + 10 = 44 ft. Wall area = 44 × 10 = **440 sq ft**."] },
+          { title: "Subtract openings", paras: ["Door 3 × 7 = 21 sq ft. Window 4 × 4 = 16 sq ft. 440 − 21 − 16 = **403 sq ft**."] },
+          { title: "Add the ceiling", paras: ["12 × 10 = 120 sq ft. Total = 403 + 120 = **523 sq ft**."] },
+          { title: "Two coats", paras: ["523 × 2 = **1,046 sq ft** to cover."] },
+          { title: "Divide by coverage", paras: ["At about 120 sq ft per litre: 1,046 ÷ 120 ≈ **8.7 litres**. Round up and buy **10 litres**, which leaves a little for touch-ups."] },
+        ],
+      },
+      {
+        heading: "Quick rule for a whole home",
+        paras: [
+          "For a rough estimate before measuring, the paintable area of walls and ceilings is often about **2.5 to 3.5 times the carpet area**. So a 1,000 sq ft flat may have roughly 2,500 to 3,500 sq ft to paint. Higher ceilings and more walls push it up; large windows and open plans bring it down.",
+          "This is only a starting point. For an accurate figure and cost, use our [paint quotation tool](/resources/tools/paint-quotation) or see [wall paint price per sq ft](/blogs/wall-paint-price-per-sq-ft).",
+        ],
+      },
+      {
+        heading: "Don't forget primer and putty",
+        paras: [
+          "**Primer** is usually one coat, calculated the same way using the coverage on its can. **Putty** is sold by the kilogram, and how much you need depends on how uneven the walls are, so it is best estimated by a painter after seeing the wall.",
+          "Buy all your finish paint at once and, if you use more than one can, mix them together in a bigger bucket before starting. This avoids slight shade differences between batches. Our guide on [the interior wall painting process](/blogs/interior-wall-painting-process) explains each layer.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How much area does 1 litre of paint cover?", a: "For interior emulsions, roughly 90 to 140 sq ft per coat, depending on the product and wall. The exact figure is printed on the can." },
+      { q: "How many litres of paint do I need for a 10 × 10 room?", a: "With a 10 ft height, walls and ceiling come to roughly 460 sq ft after subtracting a door and window. Two coats at about 120 sq ft per litre needs around 7.5 to 8 litres." },
+      { q: "How many coats of paint are needed?", a: "Two coats of finish paint for most repaints, over one coat of primer. Dark-to-light changes and deep colours can need a third coat." },
+      { q: "Should I buy extra paint?", a: "Yes, a little. About 10% extra covers touch-ups and avoids running short, and keeping it lets you match the colour later." },
+    ],
+  },
+  {
+    slug: "interior-wall-painting-process",
+    title: "Interior Wall Painting Process: Putty, Primer and Paint, Step by Step",
+    excerpt: "What a proper interior paint job involves, from protecting furniture and repairing cracks to putty, sanding, primer and two finish coats, and why skipping steps costs more later.",
+    category: "Paint Guides",
+    tags: ["Painting process", "Wall putty", "Primer"],
+    author: "Brikon Team",
+    date: "2026-12-25",
+    cover: { src: "/blogs/painting-process/cover.webp", alt: "Painter applying white wall putty with a broad putty knife on an interior wall" },
+    intro:
+      "Two paint jobs can use the same paint and the same colour and still look completely different a year later. The difference is almost always in the preparation. A smooth, lasting finish comes from a set sequence of steps, each one done properly and given time to dry. Here is what that sequence looks like, so you know what to expect, and what to ask your painter.",
+    sections: [
+      {
+        heading: "Step 1: Protect the room",
+        paras: [
+          "Furniture is moved to the centre of the room and covered, floors are covered with sheets, and switchboards, skirting and window frames are masked with tape. Curtains, wall hangings and fittings come down. Good protection saves hours of cleaning and keeps paint off your floor. See [how to prepare your home for painting](/blogs/how-to-prepare-your-home-for-painting) for what you can do beforehand.",
+        ],
+      },
+      {
+        heading: "Step 2: Inspect and fix problems",
+        paras: [
+          "Before any coating goes on, the walls are checked for damp patches, peeling, cracks and loose plaster. **Paint cannot fix damp.** If there is seepage, its cause must be fixed first, or the new paint will bubble and peel within months. See [how to fix damp walls](/blogs/how-to-fix-damp-walls).",
+          "Cracks are opened up, cleaned and filled with a suitable crack filler. Wider cracks or cracks at wall and beam joints may need mesh tape. Our guide to [wall cracks](/blogs/wall-cracks-causes-and-repair) explains the options.",
+        ],
+      },
+      {
+        heading: "Step 3: Scrape and sand",
+        image: { src: "/blogs/painting-process/sanding.webp", alt: "Hand sanding a wall with a sanding block, with fine white dust on the surface" },
+        paras: [
+          "Loose and flaking paint is scraped off and the whole wall is sanded. Sanding removes bumps and dust and gives the next layer something to grip. Glossy old paint in particular needs sanding, or new paint may not stick well.",
+        ],
+      },
+      {
+        heading: "Step 4: Wall putty",
+        paras: [
+          "Putty is a smooth paste spread over the wall with a broad steel knife to fill pores, dents and unevenness. Usually two thin coats are applied, with overnight drying between them. On a wall that is already smooth and in good condition, a full putty coat may not be needed, and spot-filling is enough.",
+          "On **new plaster**, many painters first apply a coat of primer or sealer before the putty, to control absorption. New plaster should also be allowed to cure fully, usually around four weeks, before painting.",
+        ],
+      },
+      {
+        heading: "Step 5: Sand the putty",
+        paras: [
+          "Once the putty is fully dry, it is sanded smooth with fine sandpaper, and the dust is wiped away. This is the step that gives that glass-smooth finish, and it is often rushed. Run your hand across the wall: it should feel even, with no ridges.",
+        ],
+      },
+      {
+        heading: "Step 6: Primer",
+        image: { src: "/blogs/painting-process/primer.webp", alt: "Painter rolling primer onto a smooth puttied wall" },
+        paras: [
+          "A coat of primer seals the putty, evens out absorption and helps the finish paint stick and spread evenly. Without primer, the paint can look patchy and you may need extra coats. Use an interior primer that suits your finish paint.",
+        ],
+      },
+      {
+        heading: "Step 7: Two coats of finish paint",
+        paras: [
+          "The finish paint, or emulsion, goes on in two coats. Edges and corners are cut in with a brush, then the main areas are rolled. The second coat goes on only after the first has dried, usually a few hours later, as given on the can.",
+          "Two thin, even coats give a better and longer-lasting finish than one thick one. Learn about sheen levels in [paint finishes explained](/blogs/paint-finishes-explained) and how much to buy in [how much paint do I need](/blogs/how-much-paint-do-i-need).",
+        ],
+      },
+      {
+        heading: "Step 8: Remove tape and clean up",
+        image: { src: "/blogs/painting-process/tape.webp", alt: "Masking tape being peeled from skirting to reveal a crisp painted edge on a sage green wall" },
+        paras: [
+          "Masking tape is pulled off while the last coat is just dry, which gives a crisp line. Then furniture goes back, fittings are re-fixed and the room is cleaned. A final walk-around with good light catches any missed spots for touch-up.",
+        ],
+      },
+      {
+        heading: "How long does it take?",
+        paras: [
+          "A single room with two putty coats usually takes about four to six working days, because each layer needs to dry. A repaint over good walls without full putty can take two to three days. A whole home takes longer, though a team works on several rooms in turn. Our [interior painting service](/services/brikon-paints-painting-service/interior-paints-and-textures) follows this full process.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is putty necessary before painting?", a: "Not always. Putty is needed for new walls and uneven or damaged walls. If the existing paint is in good condition and the wall is smooth, spot-filling and sanding may be enough." },
+      { q: "Can I skip primer?", a: "It's not recommended. Primer helps paint stick and spread evenly. Skipping it often leads to patchy colour and needing extra coats." },
+      { q: "How many coats of putty are needed?", a: "Usually two thin coats on new or uneven walls. One coat or spot-filling is often enough on walls in good condition." },
+      { q: "How long should I wait between coats?", a: "Putty usually needs overnight drying. Paint coats often need a few hours, but always follow the time on the can, since it depends on the product and the weather." },
+    ],
+  },
+  {
+    slug: "paint-finishes-explained",
+    title: "Paint Finishes Explained: Matt, Satin, Gloss, and Distemper vs Emulsion vs Enamel",
+    excerpt: "What matt, eggshell, satin and gloss really mean, which sheen to use in each room, and the difference between distemper, emulsion and enamel paint.",
+    category: "Paint Guides",
+    tags: ["Paint finish", "Emulsion", "Enamel paint"],
+    author: "Brikon Team",
+    date: "2026-12-25",
+    cover: { src: "/blogs/paint-finishes/satin.webp", alt: "Kitchen dining wall in light sage green with a soft satin sheen, a wooden table and steel utensils" },
+    intro:
+      "Walk into a paint shop and you'll hear words like matt, satin, sheen, emulsion, distemper and enamel. They describe two different things: how shiny the paint looks when dry (the **finish**), and what kind of paint it is (the **type**). Getting both right matters as much as the colour itself. Here is a plain-language guide.",
+    sections: [
+      {
+        heading: "What is a paint finish?",
+        image: { src: "/blogs/paint-finishes/cover.webp", alt: "Beige wall painted in four strips, from flat matt on the left to high gloss on the right" },
+        paras: [
+          "The finish, or sheen, is how much light the dried paint reflects. From least to most shiny, the common finishes are **matt (flat), eggshell, satin (soft sheen), semi-gloss and gloss**. Names vary a little between brands.",
+          "As sheen goes up, so does washability and resistance to stains. But higher sheen also shows every bump and patch on the wall, because light catches it. That trade-off is the key to choosing.",
+        ],
+      },
+      {
+        heading: "Matt (flat)",
+        image: { src: "/blogs/paint-finishes/matt.webp", alt: "Calm bedroom with soft grey matt walls that have no shine" },
+        paras: [
+          "Matt has little or no shine and a soft, velvety look. It is the best at hiding small flaws in the wall, and colours look rich and deep. Basic matt paints are less washable, though many good-quality matt emulsions today can be wiped gently.",
+          "**Best for:** bedrooms, living rooms and ceilings, where walls aren't touched much.",
+        ],
+      },
+      {
+        heading: "Eggshell and satin (soft sheen)",
+        paras: [
+          "These have a gentle glow, like the surface of an egg or soft fabric. They are easier to clean than matt and still forgiving of small flaws. Satin is a little shinier than eggshell.",
+          "**Best for:** kitchens, dining areas, children's rooms, passages and other busy areas where walls get touched and need wiping.",
+        ],
+      },
+      {
+        heading: "Semi-gloss and gloss",
+        image: { src: "/blogs/paint-finishes/enamel.webp", alt: "Wooden door and window grill painted in shiny white gloss enamel" },
+        paras: [
+          "Gloss finishes are shiny and hard-wearing, and they wipe clean very easily. Because they show every flaw, they are rarely used on whole walls. They are ideal for doors, window frames, grills, railings and trims.",
+          "**Best for:** wood and metal surfaces, trims, and areas that need frequent scrubbing.",
+        ],
+      },
+      {
+        heading: "Distemper vs emulsion vs enamel",
+        paras: ["Now the types of paint. These are the three you will most often be offered for an Indian home:"],
+        items: [
+          { title: "Distemper", paras: ["A water-based, budget paint with a matt finish. It is economical and easy to apply, but it is not very washable and wears faster, so marks are hard to remove. Suited to low-budget jobs, rental homes or areas that see little use."] },
+          { title: "Emulsion", paras: ["An acrylic, water-based paint and the standard choice for interior walls today. It is more durable than distemper, often washable, has less smell and comes in every finish from matt to soft sheen. Premium emulsions offer better washability, coverage and stain resistance. See [the best paint for interior walls](/blogs/best-paint-for-interior-walls)."] },
+          { title: "Enamel", paras: ["A hard, tough paint, traditionally solvent-based, used on wood and metal such as doors, windows, grills and gates. It gives a glossy or satin finish that resists knocks and moisture. Water-based enamels with less smell are also available now."] },
+        ],
+      },
+      {
+        heading: "Which finish for which room?",
+        paras: [],
+        list: [
+          "**Living room:** matt or soft-sheen emulsion. Choose washable if you have kids or pets.",
+          "**Bedroom:** matt emulsion for a calm look that hides flaws.",
+          "**Kitchen:** satin or soft-sheen washable emulsion, which wipes off grease and splashes.",
+          "**Bathroom walls (above tiles):** a soft-sheen emulsion made to resist moisture and mould.",
+          "**Kids' room:** washable soft-sheen or premium washable matt. See [kids' room colour ideas](/blogs/kids-room-colour-ideas).",
+          "**Ceiling:** flat matt, usually white, to hide flaws and reduce glare.",
+          "**Doors, windows and grills:** satin or gloss enamel. See our [wood finishes](/services/wood-solutions).",
+        ],
+      },
+      {
+        heading: "Tips for a good finish",
+        paras: [
+          "The higher the sheen, the better the wall preparation needs to be, because shine shows every flaw. If you want a satin or gloss wall, make sure the putty and sanding are done carefully. Our guide on the [interior wall painting process](/blogs/interior-wall-painting-process) explains each step.",
+          "Stick to one finish per wall. Touch-ups in a sheen finish can show as shiny patches, so repaint corner to corner when needed.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Which is better, matt or satin finish?", a: "Matt hides flaws and looks soft, so it suits bedrooms and living rooms. Satin is easier to clean, so it suits kitchens, kids' rooms and passages." },
+      { q: "What is the difference between distemper and emulsion?", a: "Distemper is a budget water-based paint that is not very washable. Emulsion is an acrylic paint that lasts longer, is often washable and comes in more finishes." },
+      { q: "Can enamel paint be used on walls?", a: "It can, but it is rarely used on whole walls today. Enamel is best for wood and metal like doors, windows and grills. Emulsion is better for walls." },
+      { q: "Which paint finish is easiest to clean?", a: "Gloss and semi-gloss are the easiest, followed by satin. Premium washable matt emulsions can also be wiped gently." },
+    ],
+  },
+  {
+    slug: "bathroom-leakage-solutions",
+    title: "Bathroom Leakage: Signs, Causes and Waterproofing Solutions",
+    excerpt: "Damp patches on the wall next to the bathroom, or a stain on the neighbour's ceiling? How to spot bathroom leakage, find where it comes from, and fix it with grouting, sealing or waterproofing.",
+    category: "Waterproofing",
+    tags: ["Bathroom leakage", "Waterproofing", "Tile grouting"],
+    author: "Brikon Team",
+    date: "2026-12-25",
+    cover: { src: "/blogs/bathroom-leakage/cover.webp", alt: "Wall next to a bathroom with peeling paint, bubbling and dark damp stains near the floor" },
+    intro:
+      "Bathrooms are wet every day, so even a small gap in the tiles or a tiny pipe leak can push water into the walls and floor. It usually shows up somewhere else: as damp patches on the wall outside the bathroom, peeling paint in the bedroom next door, or a stain on the ceiling of the flat below. The longer it goes on, the more damage it does. Here is how to recognise it, track down the cause and fix it properly.",
+    sections: [
+      {
+        heading: "Signs of bathroom leakage",
+        paras: [],
+        list: [
+          "Damp patches, bubbling or peeling paint on walls next to or behind the bathroom, often near the floor.",
+          "White, powdery salt deposits (efflorescence) on the wall surface.",
+          "Water stains or dripping on the ceiling below the bathroom.",
+          "Dark, crumbling or missing grout between floor tiles.",
+          "A musty smell or mould in the corners.",
+          "Loose or hollow-sounding tiles.",
+        ],
+      },
+      {
+        heading: "Common causes",
+        paras: ["Bathroom leaks usually come from one of these:"],
+        items: [
+          { title: "Worn-out tile grout", paras: ["Cement grout between tiles cracks and washes out over time. Water then seeps through the joints into the floor bed and walls. This is the most common cause."] },
+          { title: "No waterproofing under the tiles", paras: ["If the floor and lower walls were never waterproofed before tiling, or the waterproofing has failed, water that gets past the tiles has nothing to stop it."] },
+          { title: "Leaking pipes and joints", paras: ["Concealed water supply pipes or drain pipe joints inside the walls and floor can leak slowly for months before the damage shows."] },
+          { title: "Gaps around fittings and drains", paras: ["The joint around the floor drain, the WC base, and where pipes come out of the wall are weak points. Poor floor slope that lets water pool makes this worse."] },
+        ],
+      },
+      {
+        heading: "Find the source first",
+        paras: [
+          "Fixing the wrong thing wastes money. A good first check is the plumbing: turn off all taps and watch the water meter, if your home has one. If it still moves, there is a supply-line leak. A plumber can also pressure-test the concealed lines.",
+          "If the pipes are fine, the problem is usually water passing through the tiles and grout. Damp that gets worse after baths and showers, and is worst near the floor, points that way. A waterproofing specialist can inspect and confirm.",
+        ],
+      },
+      {
+        heading: "Solution 1: Re-grouting with epoxy grout",
+        image: { src: "/blogs/bathroom-leakage/grout.webp", alt: "Gloved hand filling floor tile joints with epoxy grout using a rubber float" },
+        paras: [
+          "When tiles are in good condition but the grout has failed, the old grout is raked out and the joints are refilled with **epoxy grout**. Epoxy grout is far less porous than cement grout, resists stains and doesn't wash out easily. Gaps around fittings, the drain and the WC base are sealed with a suitable waterproof sealant at the same time.",
+          "This is the least disruptive fix and solves many leaks without breaking any tiles.",
+        ],
+      },
+      {
+        heading: "Solution 2: Injection and surface treatments",
+        paras: [
+          "For moderate leaks, specialists can inject waterproofing chemicals through the tile joints into the floor bed beneath, or apply a clear waterproof coating over the tiles. These methods avoid breaking the floor, but they work best when the leak is not severe. Results depend on the condition of the floor, so get an honest assessment.",
+        ],
+      },
+      {
+        heading: "Solution 3: Full waterproofing and retiling",
+        image: { src: "/blogs/bathroom-leakage/coating.webp", alt: "Technician brushing a grey waterproof coating onto a bathroom floor and lower walls before tiling" },
+        paras: [
+          "For serious or long-standing leaks, the most reliable fix is to remove the tiles, repair any leaking pipes, and apply a proper waterproofing system, usually a cementitious or polymer coating, across the floor and up the walls. It is carried higher in the shower area. The floor slope towards the drain is corrected, and then new tiles are laid with good grout.",
+          "It costs more and takes longer, but it solves the problem at its root. It is also the best time to waterproof if you are renovating the bathroom anyway.",
+        ],
+      },
+      {
+        heading: "After the leak is fixed",
+        image: { src: "/blogs/bathroom-leakage/finished.webp", alt: "Clean renovated bathroom with grey tiles, glass shower partition and dry white walls" },
+        paras: [
+          "Don't rush to repaint the damaged walls outside the bathroom. Let them dry fully, which can take a few weeks. Then scrape off the damaged paint and putty, treat salt deposits, apply a damp-resistant primer, and repaint. See [how to fix damp walls](/blogs/how-to-fix-damp-walls) for the repair steps.",
+          "Our team handles bathroom waterproofing from inspection to repainting. See our [waterproofing solutions](/services/waterproofing-solutions).",
+        ],
+      },
+      {
+        heading: "Prevention tips",
+        paras: [],
+        list: [
+          "Check the grout once a year and fix cracked or missing joints early.",
+          "Keep the floor drain clean so water doesn't pool.",
+          "Run an exhaust fan or open a window after bathing to reduce moisture.",
+          "Waterproof the floor and walls whenever you retile a bathroom.",
+          "Fix dripping taps and leaking flush tanks promptly.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How do I know if my bathroom is leaking?", a: "Look for damp patches or peeling paint on walls next to the bathroom, stains on the ceiling below, dark or missing grout, loose tiles or a musty smell." },
+      { q: "Can bathroom leakage be fixed without breaking tiles?", a: "Often, yes. If the tiles are sound, re-grouting with epoxy grout and sealing gaps, or chemical injection, can fix many leaks. Severe or long-standing leaks may need retiling with waterproofing." },
+      { q: "What is the best waterproofing for a bathroom?", a: "A cementitious or polymer waterproof coating applied to the floor and up the walls before tiling, combined with epoxy grout and well-sealed fittings." },
+      { q: "Why is the wall next to my bathroom damp?", a: "Water is usually seeping through failed grout, gaps around fittings or a leaking concealed pipe, and spreading through the wall. Find and fix the source before repainting." },
+    ],
+  },
+  {
+    slug: "wall-cracks-causes-and-repair",
+    title: "Wall Cracks: Causes, Types and How to Repair Them",
+    excerpt: "Hairline cracks, cracks at window corners, cracks where walls meet beams: what causes each one, which are cosmetic and which need an engineer, and how to repair them before painting.",
+    category: "Painting Problems",
+    tags: ["Wall cracks", "Crack repair", "Wall repair"],
+    author: "Brikon Team",
+    date: "2026-12-25",
+    cover: { src: "/blogs/wall-cracks/cover.webp", alt: "Close-up of a painted wall with fine hairline cracks spreading in a web pattern" },
+    intro:
+      "Almost every home develops cracks at some point. Most are harmless and only spoil the look of the wall, but a few are signs of a deeper problem. Knowing the difference helps you decide whether a painter can fix it or you need an engineer. Here is a guide to the common types of wall cracks, what causes them, and how they are repaired properly so they don't come back after painting.",
+    sections: [
+      {
+        heading: "Why walls crack",
+        paras: [
+          "Buildings move slightly all the time. Plaster and concrete shrink as they dry, materials expand in the heat and contract in the cold, and moisture makes them swell. Different materials, such as brick and concrete, move by different amounts, so cracks form where they meet. Less often, cracks come from the building settling or from structural issues.",
+        ],
+      },
+      {
+        heading: "Hairline and web-like cracks",
+        paras: [
+          "Very fine cracks, often less than about 1 mm wide, sometimes in a spider-web pattern. They usually come from the plaster or old paint shrinking and are **cosmetic**. They are common in older paint layers and on walls that were plastered and painted too quickly.",
+        ],
+      },
+      {
+        heading: "Cracks at window and door corners",
+        image: { src: "/blogs/wall-cracks/diagonal.webp", alt: "Diagonal crack running from the corner of a window frame across a plastered wall" },
+        paras: [
+          "Diagonal cracks running from the corners of doors and windows are common. Stress concentrates at these corners as the wall moves. Thin ones are usually not serious, but wider or growing ones should be checked, because they can also point to settlement.",
+        ],
+      },
+      {
+        heading: "Cracks where walls meet beams or columns",
+        paras: [
+          "Straight cracks along the line where a brick wall meets a concrete beam, column or slab are very common. Brick and concrete expand and shrink differently, so the joint opens up. These cracks often reappear if just filled with putty, so they need a flexible repair with mesh tape.",
+        ],
+      },
+      {
+        heading: "When to call an engineer",
+        paras: ["Contact a structural engineer before any cosmetic repair if you see:"],
+        list: [
+          "Cracks wider than about **5 mm**, or cracks you can fit a coin into.",
+          "Cracks that are **growing**. Mark the ends with a pencil and the date, and check again after a few weeks.",
+          "Stair-step cracks in brickwork, or cracks in the outer walls that run through to the inside.",
+          "Doors or windows that suddenly start sticking, or floors that slope.",
+          "Cracks in beams, columns or the ceiling slab.",
+        ],
+      },
+      {
+        heading: "How cosmetic cracks are repaired",
+        image: { src: "/blogs/wall-cracks/mesh.webp", alt: "Painter pressing fibre mesh tape over a wall crack and spreading filler with a putty knife" },
+        paras: ["For cracks that are not structural, a proper repair follows these steps:"],
+        items: [
+          { title: "1. Open up the crack", paras: ["The crack is widened slightly into a V-shape with a scraper or tool, so the filler can get a grip. Loose plaster and dust are removed."] },
+          { title: "2. Fill it", paras: ["Fine cracks are filled with a flexible crack filler. Deeper cracks may need a polymer-modified cement mortar, filled in layers."] },
+          { title: "3. Reinforce if needed", paras: ["For cracks at wall-beam joints, or cracks that have come back before, a fibre mesh tape is pressed over the filled crack and covered with filler. The mesh spreads the movement so the crack doesn't show through."] },
+          { title: "4. Putty, sand, prime and paint", paras: ["The area is puttied, sanded smooth, primed and painted to blend with the wall. See the [interior wall painting process](/blogs/interior-wall-painting-process)."] },
+        ],
+      },
+      {
+        heading: "Fix the cause, not just the crack",
+        image: { src: "/blogs/wall-cracks/repaired.webp", alt: "Smooth repaired and repainted cream wall with a framed print and a plant" },
+        paras: [
+          "If water is getting into the wall through a leaking roof, a bathroom or an outside wall, cracks will keep coming back and get worse. Fix the leak first. See [how to fix damp walls](/blogs/how-to-fix-damp-walls) and [terrace waterproofing](/blogs/terrace-waterproofing-before-monsoon).",
+          "On exterior walls, where cracks let rain in, an elastomeric or crack-bridging exterior paint can help cover fine cracks after repair. See our [exterior paint guide](/blogs/exterior-paint-guide-for-indian-weather).",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Are hairline cracks in walls dangerous?", a: "Usually not. Fine hairline cracks mostly come from plaster or paint shrinking and are cosmetic. Watch for cracks that widen over time." },
+      { q: "When should I worry about a wall crack?", a: "If it is wider than about 5 mm, keeps growing, runs through the wall, appears in beams or columns, or comes with sticking doors and windows, get a structural engineer to inspect it." },
+      { q: "Can I just fill a crack with putty?", a: "Putty alone often cracks again. The crack should be opened up, filled with a flexible crack filler, and reinforced with mesh tape if it is at a joint." },
+      { q: "Why do cracks come back after painting?", a: "Usually because the cause wasn't fixed (moisture or movement), or the crack was filled with rigid putty instead of a flexible filler and mesh." },
+    ],
+  },
+  {
+    slug: "wall-texture-design-ideas",
+    title: "Wall Texture Design Ideas: 7 Textured Finishes for Indian Homes",
+    excerpt: "Stucco, metallic, stone, linen, sand and more: seven textured paint finishes, where each one looks best, and what to know about cost, lighting and upkeep before you choose.",
+    category: "Decor",
+    tags: ["Texture paint", "Feature wall", "Wall design"],
+    author: "Brikon Team",
+    date: "2026-12-25",
+    cover: { src: "/blogs/wall-texture/cover.webp", alt: "Living room with a warm grey stucco textured feature wall, cream sofa and brass floor lamp" },
+    intro:
+      "A textured wall does something flat paint can't: it catches the light. As the sun moves and the lamps come on, the surface changes, giving a room depth and a handcrafted feel. Textures also hide small flaws in the wall. Here are seven popular textured finishes, where each one works best, and what to know before you commit.",
+    sections: [
+      {
+        heading: "1. Stucco and plaster effects",
+        paras: [
+          "A stucco or plaster-effect finish has soft, cloud-like variation in tone and a gentle, uneven surface, applied with a trowel. It looks calm and earthy, and it suits living rooms, bedrooms and entrance walls. Greys, beiges and warm whites are the classic colours, but deeper shades look dramatic too.",
+        ],
+      },
+      {
+        heading: "2. Metallic textures",
+        image: { src: "/blogs/wall-texture/metallic.webp", alt: "Bedroom with a gold and champagne metallic textured wall behind the bed" },
+        paras: [
+          "Metallic textures contain fine shimmer, in gold, champagne, bronze, silver or copper. They glow softly under warm lights and look festive and luxurious. Use them on one feature wall, such as behind the bed, in the pooja area or in a dining room, rather than across a whole room.",
+        ],
+      },
+      {
+        heading: "3. Stone and rustic finishes",
+        image: { src: "/blogs/wall-texture/stone.webp", alt: "Entrance foyer with a sandy beige stone-effect textured wall, a mirror and a wooden console" },
+        paras: [
+          "Rough, stone-look textures bring an outdoor, natural feel inside. They work beautifully in entrances, behind a TV unit, and on balcony or courtyard walls. Light grazing across the surface from above or the side brings out the depth.",
+          "Some rustic textures are made for exteriors as well. See our [exterior paints and textures](/services/brikon-paints-painting-service/exterior-paints-and-textures).",
+        ],
+      },
+      {
+        heading: "4. Linen and fabric effects",
+        image: { src: "/blogs/wall-texture/linen.webp", alt: "Study room with a soft dove grey linen-effect textured wall, a wooden desk and a lamp" },
+        paras: [
+          "A linen effect uses fine crosshatched brush strokes to look like woven fabric. It is subtle, elegant and works on full rooms, not just feature walls. It suits bedrooms, studies and formal living rooms in soft greys, beiges and whites.",
+        ],
+      },
+      {
+        heading: "5. Sand and fine-grain textures",
+        paras: [
+          "A fine sandy texture gives a matt, slightly rough feel. It is understated and good at hiding minor unevenness. It is a practical choice for busy walls such as passages and staircases, and many versions are also used outdoors.",
+        ],
+      },
+      {
+        heading: "6. Combed and patterned textures",
+        paras: [
+          "Combs, rollers and stencils can create lines, waves, swirls or geometric patterns in the texture. These are bold and best used on one wall, such as behind the TV or in a café-style dining area. Keep the rest of the room simple so the pattern stands out.",
+        ],
+      },
+      {
+        heading: "7. Concrete and cement look",
+        paras: [
+          "A raw concrete or cement-look finish gives an industrial, modern feel without real concrete. It pairs well with black metal, wood and leather, and it suits studios, home offices and minimalist living rooms.",
+        ],
+      },
+      {
+        heading: "Before you choose a texture",
+        paras: [],
+        list: [
+          "**Light makes the texture.** Side lighting or wall washers show texture best. Under flat, direct light, a texture can look plain.",
+          "**Start with one wall.** A single feature wall gives impact without overpowering the room.",
+          "**Fix damp first.** Texture won't hold on a damp wall. See [how to fix damp walls](/blogs/how-to-fix-damp-walls).",
+          "**Think about cleaning.** Deep, rough textures collect dust; smoother ones like linen or stucco are easier to keep clean.",
+          "**It's harder to remove.** Texture can be repainted easily in a new colour, but going back to a smooth wall takes work.",
+          "**It costs more than plain paint.** Texture needs special materials and a skilled applicator, so it usually costs more per sq ft than plain emulsion. See [wall paint price per sq ft](/blogs/wall-paint-price-per-sq-ft).",
+        ],
+      },
+      {
+        heading: "Texture or wallpaper?",
+        paras: [
+          "If you want depth and a handcrafted feel, and your walls see some humidity, texture is usually the better choice. If you want detailed patterns or prints, wallpaper may suit you more. Our [wallpaper vs textured paint](/blogs/wallpaper-vs-textured-paint) guide compares the two in detail. Explore our [interior paints and textures](/services/brikon-paints-painting-service/interior-paints-and-textures) service.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Which wall texture is best for a living room?", a: "Stucco, linen and stone effects all work well. Stucco and linen are calm and elegant; stone gives a natural, rustic feel behind a TV or sofa." },
+      { q: "Is textured paint good for bedrooms?", a: "Yes. A soft stucco, linen or subtle metallic texture behind the bed adds depth and warmth without feeling busy." },
+      { q: "Does textured paint hide wall cracks?", a: "It hides minor unevenness and fine cracks well, but cracks should still be repaired first, or they may show through later." },
+      { q: "Can textured walls be repainted?", a: "Yes. You can repaint a textured wall in a new colour and keep the texture. Removing the texture to get a smooth wall again takes much more work." },
+    ],
+  },
+  {
+    slug: "wallpaper-vs-textured-paint",
+    title: "Wallpaper vs Textured Paint: Which Is Right for Your Walls?",
+    excerpt: "Pattern or texture? An honest comparison of wallpaper and textured paint: looks, durability, moisture, maintenance and repairs, plus which one to choose for each room.",
+    category: "Wallpaper Designs",
+    tags: ["Wallpaper vs paint", "Textured paint", "Wall finishes"],
+    author: "Brikon Team",
+    date: "2026-12-24",
+    cover: { src: "/blogs/wallpaper-vs-texture/cover.webp", alt: "Corner of a living room with botanical wallpaper on one wall and terracotta textured paint on the other" },
+    intro:
+      "When a plain painted wall feels too plain, most people end up choosing between two upgrades: wallpaper or textured paint. Both can turn an ordinary wall into a feature, and both hide minor flaws better than a flat finish. But they behave very differently over time, especially in Indian homes with humid monsoons, dust and the occasional seepage. As a company that installs both, here is our honest comparison to help you pick the right one for each room.",
+    sections: [
+      {
+        heading: "What is wallpaper?",
+        image: { src: "/blogs/wallpaper-vs-texture/wallpaper.webp", alt: "Living room with a navy, gold and ivory geometric wallpaper feature wall" },
+        paras: [
+          "Wallpaper is a printed or textured sheet, made of paper, vinyl, non-woven fibre or fabric, that is pasted onto a prepared wall. Its biggest strength is design: almost any pattern, picture or colour combination can be printed, from fine florals and geometrics to full-wall murals.",
+          "Modern wallpapers are far tougher than the old paper kind. Vinyl and non-woven types are washable and much easier to remove. See our [wallpaper buying guide](/blogs/how-to-choose-wallpaper-buying-guide) for the main types.",
+        ],
+      },
+      {
+        heading: "What is textured paint?",
+        image: { src: "/blogs/wallpaper-vs-texture/texture.webp", alt: "Bedroom with a beige and grey stucco-effect textured paint wall" },
+        paras: [
+          "Textured paint is a thicker paint, or a special coating, applied with trowels, rollers, combs or brushes to create a raised or patterned surface. Finishes range from fine sand and linen effects to stucco, plaster, stone, metallic and rustic looks.",
+          "Its strength is depth and feel: light plays across the surface differently through the day, giving the wall a handcrafted, three-dimensional quality. Explore our [interior paints and textures](/services/brikon-paints-painting-service/interior-paints-and-textures).",
+        ],
+      },
+      {
+        heading: "Wallpaper: pros and cons",
+        paras: [],
+        items: [
+          { title: "Strengths", paras: [
+            "**Unlimited designs:** patterns, prints, murals and pictures that paint cannot easily create.",
+            "**Precise, consistent look:** the design is printed, so it looks exactly like the sample.",
+            "**Hides small flaws:** thicker and textured wallpapers mask hairline cracks and minor unevenness.",
+            "**Quick change and easy cleaning:** a feature wall can be done in a day, vinyl wipes clean, and modern types come off cleanly.",
+          ] },
+          { title: "Limitations", paras: [
+            "Needs a dry, smooth wall and struggles with humidity and seepage. Seams can lift if poorly installed. Repairing a damaged section means replacing a strip, and an exact match may no longer be available.",
+          ] },
+        ],
+      },
+      {
+        heading: "Textured paint: pros and cons",
+        paras: [],
+        items: [
+          { title: "Strengths", paras: [
+            "**Rich, tactile depth:** a handcrafted look with real dimension.",
+            "**Excellent at hiding flaws:** heavier textures mask uneven plaster and minor cracks very effectively.",
+            "**Handles humidity better:** good-quality textures cope with monsoon conditions better than most wallpapers, and some are made for exteriors.",
+            "**No seams to lift, and repaintable:** the finish is continuous, and you can repaint it in a new colour while keeping the texture.",
+          ] },
+          { title: "Limitations", paras: [
+            "Fewer intricate patterns than wallpaper. It needs a skilled applicator for an even result, small repairs are hard to blend, and heavy textures collect dust and are harder to remove later.",
+          ] },
+        ],
+      },
+      {
+        heading: "Side-by-side comparison",
+        paras: ["How the two compare on what matters most:"],
+        items: [
+          { title: "Design choice", paras: ["**Wallpaper wins.** Any pattern, print or mural. Textured paint offers texture and colour, but limited detailed patterns."] },
+          { title: "Feel and depth", paras: ["**Textured paint wins.** Real, touchable dimension that changes with the light. Wallpaper textures are subtler, except fabric types."] },
+          { title: "Humidity and monsoon", paras: ["**Textured paint wins.** Wallpaper can bubble or peel on damp walls; textures generally cope better, though no finish survives active seepage."] },
+          { title: "Durability in busy areas", paras: ["**Close.** Washable vinyl wallpaper and good textured paint both handle daily life well. Delicate wallpapers and rough textures both need more care."] },
+          { title: "Cleaning", paras: ["**Wallpaper (vinyl) wins.** It wipes clean easily. Deep textures trap dust and are harder to wipe."] },
+          { title: "Repairs", paras: ["**Neither is easy.** Wallpaper needs a matching strip; texture needs a skilled hand to blend. Plain paint is easiest of all."] },
+          { title: "Changing your mind", paras: ["**Wallpaper wins** if it is a modern non-woven or peel-off type. Texture can be repainted easily, but removing it fully takes work."] },
+          { title: "Speed of installation", paras: ["**Wallpaper is usually faster** for a single feature wall. Texture may need multiple coats and drying time."] },
+        ],
+      },
+      {
+        heading: "How each is applied",
+        image: { src: "/blogs/wallpaper-vs-texture/applying-texture.webp", alt: "Painter applying a sand-coloured textured paint with a steel trowel" },
+        paras: [
+          "**Textured paint** goes on a primed wall in one or more coats, worked with trowels, rollers or special tools to build the pattern. The result depends heavily on the applicator's skill, so it is best done by an experienced team.",
+          "**Wallpaper** goes on a wall that has been checked for damp, puttied smooth and primed. The installer measures, cuts, pastes and hangs each strip, matching the pattern at every seam. Our [peel-and-stick guide](/blogs/peel-and-stick-wallpaper-guide) covers the DIY route for self-adhesive types.",
+        ],
+      },
+      {
+        heading: "Wallpaper installation needs precision",
+        image: { src: "/blogs/wallpaper-vs-texture/applying-wallpaper.webp", alt: "Installer smoothing patterned wallpaper and matching the seam" },
+        paras: [
+          "With wallpaper, the wall preparation and the seams decide everything. An uneven wall shows through, a damp wall makes it bubble, and a careless seam lifts within months. That is why professional installation is worth it for anything beyond a small peel-and-stick wall.",
+        ],
+      },
+      {
+        heading: "Which should you choose for each room?",
+        list: [
+          "**Living room feature wall:** either. Wallpaper for bold patterns or murals, texture for a warm, handcrafted look.",
+          "**Bedroom:** either. Soft wallpaper prints or a calm linen or plaster texture both work beautifully.",
+          "**Kids' room:** washable vinyl wallpaper for themes; a smooth washable paint is simplest of all.",
+          "**Pooja room:** either, kept clear of lamps. See our [pooja room wallpaper guide](/blogs/pooja-room-wallpaper-designs).",
+          "**Bathrooms and kitchens:** textured paint or washable paint is usually safer; wallpaper only on dry walls. See our [bathroom wallpaper guide](/blogs/bathroom-wallpaper-guide).",
+          "**Walls with old damp issues:** fix the damp first, then prefer texture or paint.",
+          "**Rented homes:** peel-and-stick wallpaper, which comes off when you leave.",
+          "**Exterior walls:** textured paint only. Wallpaper is not made for outdoor use.",
+        ],
+        paras: [],
+      },
+      {
+        heading: "Textured paint works outside too",
+        image: { src: "/blogs/wallpaper-vs-texture/exterior.webp", alt: "Modern Indian house facade with stone-grey textured paint" },
+        paras: [
+          "One clear advantage of texture: it is not limited to indoor walls. Exterior textures add character to a house front while helping hide surface flaws. Learn more about [exterior paints and textures](/services/brikon-paints-painting-service/exterior-paints-and-textures).",
+        ],
+      },
+      {
+        heading: "Can you combine them?",
+        paras: [
+          "Absolutely, and many of the best rooms do. A wallpapered feature wall with textured or plain painted walls around it gives you pattern and depth without either one overwhelming the room. Just keep the colours related, for example by picking a paint or texture shade that appears in the wallpaper. Browse our [colour catalogue](/colour-catalogue) for matching shades.",
+        ],
+      },
+      {
+        heading: "Let Brikon help you decide",
+        paras: [
+          "Because Brikon installs both wallpaper and textured finishes, we can look at your walls, check them for damp, and recommend what will actually last in each room rather than pushing one option. Book a free site visit and we will show you samples, prepare the walls properly and give you a clear, itemised quote. You can also get a quick estimate with our [paint quotation tool](/resources/tools/paint-quotation).",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Which is better, wallpaper or textured paint?", a: "Neither is better everywhere. Wallpaper is best for detailed patterns and murals on dry walls. Textured paint is better for depth, humid conditions and exteriors. Many homes use both in different rooms." },
+      { q: "Which lasts longer in Indian homes?", a: "Good textured paint usually copes better with humidity and monsoon conditions. Quality vinyl wallpaper on a dry, well-prepared wall also lasts many years indoors. Damp walls shorten the life of both." },
+      { q: "Is textured paint different from normal paint?", a: "Yes. Normal paint dries flat and smooth. Textured paint is thicker or contains particles, and is worked with tools to create a raised, patterned surface." },
+      { q: "Can I apply textured paint over wallpaper?", a: "It is not recommended. The paint may not bond properly and the wallpaper can lift underneath. Remove the wallpaper and prepare the wall first." },
+      { q: "Which is easier to change later?", a: "Modern non-woven or peel-off wallpaper is easiest to remove. Textured paint can be repainted easily, but removing the texture completely takes more work." },
+      { q: "Does Brikon do both wallpaper and textured paint?", a: "Yes. We install wallpaper and apply interior and exterior textures, and can recommend the right finish for each wall after a free site visit." },
+    ],
+  },
+  {
+    slug: "bathroom-wallpaper-guide",
+    title: "Bathroom Wallpaper: Types, Design Ideas and How to Make It Last",
+    excerpt: "Can you use wallpaper in a bathroom? Yes, with the right material and placement. The best types, creative ideas like half-tile walls and ceilings, and how to keep moisture from ruining it.",
+    category: "Wallpaper Designs",
+    tags: ["Bathroom wallpaper", "Bathroom design", "Wallpaper ideas"],
+    author: "Brikon Team",
+    date: "2026-12-24",
+    cover: { src: "/blogs/bathroom/cover.webp", alt: "Bathroom vanity with a stone splashback and green botanical vinyl wallpaper above it, next to a tiled shower" },
+    intro:
+      "Bathrooms are no longer just functional rooms. We now plan them with the same care as a living room, choosing tiles, fittings, lighting and colours to create a space that feels good to use every day. Wallpaper is one of the easiest ways to give a bathroom personality, but it is also the room where wallpaper is most likely to fail if it is chosen or placed badly. The good news: with the right material, the right walls and good ventilation, bathroom wallpaper can look great for years. Here is how.",
+    sections: [
+      {
+        heading: "Can you really use wallpaper in a bathroom?",
+        paras: [
+          "Yes, with a few rules. Modern vinyl and coated wallpapers handle humidity far better than old paper ones. What they cannot handle is direct, repeated water. So the key is to think of a bathroom in two zones:",
+        ],
+        list: [
+          "**Wet zone:** inside and around the shower, behind the bath, and the splash area right behind the basin. Use tiles, stone or waterproof panels here, never wallpaper.",
+          "**Dry zone:** the walls away from the shower, above tiles, behind the mirror (above the splash line), around the toilet and on the ceiling. These are where wallpaper works.",
+        ],
+      },
+      {
+        heading: "Fix damp and seepage first",
+        paras: [
+          "This matters even more in Indian homes, where bathroom walls often suffer from leaking pipes, failed tile joints or seepage from the bathroom next door. Wallpaper on a damp wall will bubble, peel and grow mould behind the surface within weeks.",
+          "Before wallpapering, check the wall for damp patches, flaking paint or white salt deposits. If there is any sign of moisture, [fix the cause first](/blogs/how-to-fix-damp-walls), and if needed, get the bathroom [waterproofed](/services/waterproofing-solutions). Wallpaper should only go on a wall that has been dry for a few weeks.",
+        ],
+      },
+      {
+        heading: "The best types of bathroom wallpaper",
+        paras: ["Choose a material that is made for humidity and can be wiped clean:"],
+        items: [
+          { title: "Vinyl wallpaper", paras: ["The most popular and practical choice. A vinyl top layer makes it water-resistant and washable. Solid vinyl is tougher still. It comes in every style, from botanicals to geometrics, and pairs well with wood, brass and chrome."] },
+          { title: "Fibreglass wallpaper", paras: ["Very durable and moisture-resistant, it is usually painted after installation. It hides small cracks and surface flaws, which makes it useful on older bathroom walls."] },
+          { title: "Textured and embossed vinyl", paras: ["Raised or grained patterns add depth and hide minor wall imperfections. A single-colour textured vinyl gives quiet interest; a bold embossed pattern makes a statement behind a minimal vanity."] },
+          { title: "Foil and Mylar wallpaper", paras: ["Metallic or glossy film surfaces reflect light, so they can make a small bathroom look brighter and larger. They are moisture-resistant but show every bump in the wall, so the surface must be perfectly smooth."] },
+          { title: "Non-woven wallpaper", paras: ["Breathable and easy to install, it suits well-ventilated bathrooms and powder rooms. Choose one marked as washable or moisture-resistant."] },
+          { title: "Flock wallpaper", paras: ["Velvety raised patterns that look rich and luxurious, but flock absorbs moisture and is hard to clean. Keep it for a powder room or guest toilet without a shower."] },
+        ],
+      },
+      {
+        heading: "Combine wallpaper with tiles",
+        image: { src: "/blogs/bathroom/half-tile.webp", alt: "Bathroom with white tiles on the lower wall and blue geometric wallpaper above" },
+        paras: [
+          "One of the smartest bathroom layouts uses tiles on the lower half of the wall, where splashes happen, and wallpaper on the upper half. You get easy cleaning where you need it and colour and pattern at eye level.",
+          "Finish the joint with a neat tile trim or a slim border so the change of material looks intentional.",
+        ],
+      },
+      {
+        heading: "Make the vanity wall the star",
+        paras: [
+          "The wall behind the basin and mirror is the natural focal point of most bathrooms. A bold botanical, geometric or metallic wallpaper here frames the mirror beautifully. Keep a tiled or stone splashback directly behind the tap, and let the wallpaper start above it.",
+        ],
+      },
+      {
+        heading: "Pair wallpaper with panelling",
+        image: { src: "/blogs/bathroom/panelling.webp", alt: "Powder room with sage green panelling below and floral wallpaper above" },
+        paras: [
+          "Painted wooden or MDF panelling on the lower wall with wallpaper above creates a classic, elegant look, especially in powder rooms. Seal the panelling with a moisture-resistant paint and keep it away from direct splashes.",
+        ],
+      },
+      {
+        heading: "Look up: wallpaper the ceiling",
+        image: { src: "/blogs/bathroom/ceiling.webp", alt: "Bathroom with plain white walls and navy and gold star wallpaper on the ceiling" },
+        paras: [
+          "If you want pattern without busy walls, put it on the ceiling. A patterned ceiling above plain walls is an unexpected, stylish touch, and the ceiling stays away from splashes. Make sure the bathroom has an exhaust fan, as warm, moist air collects at the top of the room.",
+        ],
+      },
+      {
+        heading: "Go metallic in a powder room",
+        image: { src: "/blogs/bathroom/foil.webp", alt: "Small powder room with reflective silver and gold foil wallpaper" },
+        paras: [
+          "A guest toilet or powder room, with no shower and little steam, is the perfect place to be bold. Foil and metallic wallpapers bounce light around and look dramatic with a backlit mirror and sleek chrome fittings.",
+        ],
+      },
+      {
+        heading: "Keep it calm with texture",
+        image: { src: "/blogs/bathroom/textured.webp", alt: "Minimal bathroom with beige textured vinyl wallpaper on the dry wall and tiles in the shower" },
+        paras: [
+          "In a modern, minimal bathroom, a single-colour textured vinyl on the dry walls adds warmth and depth without any pattern. Linen-look, plaster-look and fine grain finishes all pair beautifully with large-format tiles and matt fittings.",
+        ],
+      },
+      {
+        heading: "Build the theme around one wallpaper",
+        paras: [
+          "Choose a wallpaper you love and let it guide the rest: pick tile colours, towels, accessories and fitting finishes that echo its colours. A leafy print pairs with wood and brass; a geometric pairs with black or chrome; a soft floral pairs with white and gold.",
+          "For more design ideas, see our [wallpaper design ideas](/blogs/wallpaper-design-ideas-for-home) and [nature wallpaper designs](/blogs/nature-wallpaper-designs).",
+        ],
+      },
+      {
+        heading: "How to make bathroom wallpaper last",
+        list: [
+          "**Ventilate.** Run an exhaust fan during and for 15–20 minutes after every shower, or open a window.",
+          "**Keep it out of the wet zone.** Use tiles or waterproof panels in the shower and behind the basin tap.",
+          "**Use the right adhesive.** A mould-resistant, moisture-tolerant adhesive makes a big difference.",
+          "**Seal the edges.** Seal seams and edges near the basin, and finish the bottom edge above tiles with a trim.",
+          "**Wipe splashes quickly.** Dry any water that lands on the wallpaper with a soft cloth.",
+          "**Check regularly.** Look for lifting edges or dark spots, especially after the monsoon, and fix them early.",
+        ],
+        paras: [],
+      },
+      {
+        heading: "Get it done right with Brikon",
+        paras: [
+          "Bathroom wallpaper is only as good as the wall and the waterproofing behind it. Brikon checks the bathroom for leaks and seepage, handles [waterproofing](/services/waterproofing-solutions) where needed, prepares the wall with putty and primer, and installs moisture-resistant wallpaper with sealed edges. If wallpaper is not right for your bathroom, we can suggest washable, anti-fungal paint finishes instead. Book a free site visit for an honest assessment and quote. Our [wallpaper buying guide](/blogs/how-to-choose-wallpaper-buying-guide) explains all the materials in detail.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can wallpaper be used in a bathroom?", a: "Yes, if you choose a moisture-resistant material such as vinyl and keep it on the dry walls, away from the shower and the splash area behind the basin. Good ventilation is essential." },
+      { q: "What is the best wallpaper for a bathroom?", a: "Vinyl wallpaper is the most practical as it is water-resistant and washable. Fibreglass and textured vinyl are also durable. Flock and fabric wallpapers should only be used in powder rooms without a shower." },
+      { q: "Can I put wallpaper inside the shower area?", a: "No. Wallpaper is not designed for direct, repeated water. Use tiles, stone or waterproof panels inside the shower and around the bath." },
+      { q: "Will bathroom wallpaper get mould?", a: "Not if the wall is dry and waterproofed, the bathroom is well ventilated, and a mould-resistant adhesive is used. Damp walls and poor ventilation are the main causes of mould behind wallpaper." },
+      { q: "How do I clean bathroom wallpaper?", a: "Wipe vinyl wallpaper with a soft cloth and mild soap and water. Avoid scrubbing brushes and harsh bathroom cleaners, which can damage the print." },
+      { q: "Does Brikon install bathroom wallpaper?", a: "Yes. We check for leaks and seepage, waterproof where needed, prepare the wall and install moisture-resistant wallpaper with sealed edges. Book a free site visit for a quote." },
+    ],
+  },
+  {
+    slug: "fabric-wallpaper-guide",
+    title: "Fabric Wallpaper: Types, Styling Ideas and Care Tips",
+    excerpt: "Linen, silk, cotton, velvet, grasscloth and leatherette: the main types of fabric wallpaper, where they work in Indian homes, how to style them, and how to keep them looking good.",
+    category: "Wallpaper Designs",
+    tags: ["Fabric wallpaper", "Textured walls", "Wallpaper ideas"],
+    author: "Brikon Team",
+    date: "2026-12-24",
+    cover: { src: "/blogs/fabric/cover.webp", alt: "Bedroom with a warm linen fabric wallpaper behind the bed" },
+    intro:
+      "Most wallpapers are about pattern. Fabric wallpaper is about touch. Woven linen, soft silk, plush velvet and natural grasscloth add a depth and warmth that printed paper cannot match, and they make a room feel quietly expensive. They also need a little more thought: fabric is more delicate, absorbs dust and moisture, and suits some rooms much better than others. Here is a guide to the main types of fabric wallpaper, where they work best in Indian homes, how to style them, and how to look after them.",
+    sections: [
+      {
+        heading: "What is fabric wallpaper?",
+        paras: [
+          "Fabric wallpaper (also called textile or cloth wallpaper) has a surface of real fabric or natural fibre, such as linen, silk, cotton, velvet or woven grass, laminated onto a paper or non-woven backing so it can be hung like wallpaper.",
+          "Because the surface is a real textile, it has genuine texture and depth, softens sound a little, and gives a room a warm, layered feel. There are also fabric-look vinyl wallpapers that copy the texture with a tougher, washable surface, which we cover below.",
+        ],
+      },
+      {
+        heading: "The main types of fabric wallpaper",
+        image: { src: "/blogs/fabric/samples.webp", alt: "Samples of linen, silk, velvet, cotton, grasscloth and leatherette wallpaper" },
+        paras: ["Each fabric brings a different look and level of care:"],
+        items: [
+          { title: "Linen", paras: ["Natural, slightly irregular weave in soft neutrals. Relaxed, calm and timeless, it suits bedrooms, living rooms and minimal or rustic interiors. One of the most versatile fabric options."] },
+          { title: "Silk", paras: ["A smooth surface with a soft sheen that shifts with the light. It feels formal and luxurious, ideal for a dining room, a master bedroom or a formal living room. It is the most delicate type, so keep it away from hands and humidity."] },
+          { title: "Cotton", paras: ["Soft, breathable and easy to dye or print, so it comes in many colours and patterns. A good middle ground between natural texture and design choice."] },
+          { title: "Velvet", paras: ["Plush, deep and dramatic. Velvet looks stunning on a single accent wall in a bedroom, den or formal living room, especially in rich colours like emerald, navy, burgundy or mustard."] },
+          { title: "Grasscloth and natural fibres", paras: ["Hand-woven grasses, jute, sisal or bamboo with visible fibres and seams. Each roll is slightly different, which is part of the charm. It brings an earthy, organic warmth to studies and living rooms."] },
+          { title: "Leatherette", paras: ["A faux-leather finish, sometimes with stitched panels, that looks sophisticated and modern. It is easier to wipe than true textiles and suits home offices, dens and contemporary living rooms."] },
+        ],
+      },
+      {
+        heading: "Linen for calm bedrooms",
+        paras: [
+          "A soft oatmeal, ivory or grey linen behind the bed gives a hotel-like calm without any pattern. Side lighting from bedside lamps brings out the weave beautifully at night.",
+          "Pair it with white and natural bedding, light wood and a single accent colour, such as sage or terracotta, for a restful room.",
+        ],
+      },
+      {
+        heading: "Silk for formal spaces",
+        image: { src: "/blogs/fabric/silk.webp", alt: "Dining room with champagne silk wallpaper and a crystal pendant light" },
+        paras: [
+          "Silk wallpaper catches the light of a chandelier or pendant in a way nothing else does. In champagne, ivory, blush or soft gold, it gives a dining room or formal lounge a quiet glamour.",
+          "Because silk marks easily, use it on walls where people do not brush past, such as behind a dining sideboard rather than beside a doorway.",
+        ],
+      },
+      {
+        heading: "Velvet for drama",
+        image: { src: "/blogs/fabric/velvet.webp", alt: "Living room with an emerald green velvet wallpaper accent wall" },
+        paras: [
+          "Velvet is the boldest fabric choice. A deep emerald, navy or wine velvet wall instantly feels rich and cosy, perfect for a reading corner, a bar area or a bedroom used mostly at night.",
+          "Balance it with lighter furniture, such as cream, boucle or pale wood, and warm metallic accents so the room feels luxurious rather than heavy.",
+        ],
+      },
+      {
+        heading: "Grasscloth for natural warmth",
+        image: { src: "/blogs/fabric/grasscloth.webp", alt: "Study with natural sand-coloured grasscloth wallpaper and a teak desk" },
+        paras: [
+          "Grasscloth and jute papers bring the texture of nature indoors. Their visible seams and fibres are part of the look, so they suit relaxed, organic interiors with cane, teak, linen and plants.",
+          "They are delicate and can stain with water, so keep them to dry rooms such as studies, bedrooms and living rooms.",
+        ],
+      },
+      {
+        heading: "Leatherette for modern dens",
+        image: { src: "/blogs/fabric/leatherette.webp", alt: "Home office with cognac leatherette wallpaper and dark wood shelves" },
+        paras: [
+          "A cognac, tan or charcoal leatherette wall with subtle stitching gives a study or den a tailored, club-like feel. It is more practical than real textiles because it can be wiped clean.",
+        ],
+      },
+      {
+        heading: "Is fabric wallpaper right for your room?",
+        paras: ["Fabric wallpaper is beautiful, but not for every space. A quick guide for Indian homes:"],
+        list: [
+          "**Great for:** bedrooms, formal living and dining rooms, studies, dressing areas and home theatres, where there is little humidity and little handling.",
+          "**Think twice:** passages, kids' rooms and homes with pets, where walls get touched, scuffed and splashed.",
+          "**Avoid:** kitchens, bathrooms, wash areas and any wall with damp or seepage. Fabric absorbs moisture and odours and can stain or grow mould.",
+          "**Watch the monsoon:** in very humid months, keep rooms with fabric walls ventilated, and use the AC or a dehumidifier if the room stays damp.",
+          "**Mind the dust:** near busy roads or open windows, textured fabrics collect dust faster and need regular gentle cleaning.",
+        ],
+      },
+      {
+        heading: "Want the look with less care? Try fabric-look vinyl",
+        paras: [
+          "Fabric-look vinyl and non-woven wallpapers copy the texture of linen, silk or grasscloth with a tougher, washable surface. They cost less, handle humidity better and can be wiped clean, which makes them a smart choice for family homes, kids' rooms and busier areas. Our [wallpaper buying guide](/blogs/how-to-choose-wallpaper-buying-guide) compares the different materials in detail.",
+          "If you love texture but would rather not use wallpaper at all, [textured paint finishes](/services/brikon-paints-painting-service/interior-paints-and-textures) can give a similar linen or plaster effect.",
+        ],
+      },
+      {
+        heading: "Styling tips for fabric walls",
+        list: [
+          "**Know your style.** Linen and grasscloth suit relaxed and minimal homes; silk and velvet suit formal and classic ones; leatherette suits modern spaces.",
+          "**Choose one focal wall.** A single fabric wall behind a bed, sofa or dining table has the most impact.",
+          "**Repeat the material.** Echo the fabric in cushions, curtains or upholstery so the wall feels connected to the room.",
+          "**Mix textures, not too many patterns.** Pair a textured fabric wall with smooth surfaces like marble, glass or polished wood.",
+          "**Match the scale.** Bold velvet or patterned fabrics suit bigger rooms; fine linen or subtle silk suit smaller ones.",
+          "**Use contrast.** A dark velvet wall looks best with light furniture; a pale linen wall looks great with darker wood.",
+          "**Light it from the side.** Wall washers, sconces or lamps beside the wall bring out the weave far more than overhead lights.",
+        ],
+        paras: [],
+      },
+      {
+        heading: "How to care for fabric wallpaper",
+        list: [
+          "Dust gently every few weeks with a soft brush or a vacuum on low with a brush attachment",
+          "Blot spills immediately with a dry, clean cloth. Do not rub, which can spread the stain or damage the fibres",
+          "Avoid water and cleaning sprays on silk, linen and grasscloth; check the label before using anything damp",
+          "Keep rooms ventilated, especially during the monsoon",
+          "Protect from strong direct sun with curtains or blinds to reduce fading",
+        ],
+        paras: [],
+      },
+      {
+        heading: "Installation matters more with fabric",
+        paras: [
+          "Fabric wallpapers are less forgiving than paper or vinyl. Paste can stain the surface if it seeps through, seams show more clearly, and an uneven or damp wall will show through the texture or cause the fabric to lift.",
+          "Brikon checks the wall for damp, [repairs any seepage](/blogs/how-to-fix-damp-walls), levels it with putty and primer, and installs fabric wallpaper carefully, with clean seams and no paste on the face. We can also paint the remaining walls in a shade that complements the fabric. For more design ideas, see our [wallpaper design ideas](/blogs/wallpaper-design-ideas-for-home).",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is fabric wallpaper a good choice?", a: "Yes, for the right room. It adds texture, warmth and a luxurious feel, and works beautifully in bedrooms, living and dining rooms and studies. It is less suited to kitchens, bathrooms and busy areas." },
+      { q: "Is vinyl or fabric wallpaper better?", a: "Vinyl is more durable, washable and moisture-resistant, so it suits busy and humid areas. Fabric offers richer texture and a more luxurious look, but needs more care. Fabric-look vinyl is a good middle ground." },
+      { q: "Is fabric wallpaper suitable for Indian weather?", a: "It works well in dry, ventilated rooms. In humid months or damp-prone walls, fabric can absorb moisture and stain or grow mould, so keep it away from wet areas and ensure the wall is fully dry before installation." },
+      { q: "How do I clean fabric wallpaper?", a: "Dust it gently with a soft brush or vacuum attachment and blot spills right away with a dry cloth. Avoid water and sprays on delicate fabrics like silk, linen and grasscloth." },
+      { q: "Is fabric wallpaper more expensive?", a: "Real fabric wallpapers usually cost more than standard paper or vinyl, and installation needs more care. Fabric-look vinyl and non-woven options give a similar look for less." },
+      { q: "Does Brikon install fabric wallpaper?", a: "Yes. We prepare the wall properly, install fabric wallpaper with clean seams, and can paint the other walls to match. Book a free site visit for a quote." },
+    ],
+  },
+  {
     slug: "pooja-room-wallpaper-designs",
     title: "Pooja Room Wallpaper Designs: Ideas and Practical Tips",
     excerpt: "Lotus, mandala, temple-bell and floral designs, calm whites and festive golds: pooja room wallpaper ideas, the best materials to use, and how to keep wallpaper safe from diya smoke and heat.",
@@ -1106,7 +2331,7 @@ export const BLOGS: Blog[] = [
     tags: ["Calming colours", "Bedroom colours", "Wall colour ideas"],
     author: "Brikon Team",
     date: "2026-12-18",
-    cover: { src: "/colour-rooms/bk-5202.webp", alt: "Living room with soft mint green walls, a cream sofa and an arched doorway" },
+    cover: { src: "/colour-rooms/living-room-mint-leaf-wall.webp", alt: "Living room with soft mint green walls, a cream sofa and an arched doorway" },
     intro:
       "Your walls are the biggest surface in any room, so their colour quietly sets the mood every time you walk in. Bright, saturated shades bring energy, while soft, muted ones help you slow down and switch off. If you want your home to feel like a place to unwind, these seven calming wall colours are a great place to start, along with tips on where to use them and what to pair them with.",
     sections: [
@@ -1124,7 +2349,7 @@ export const BLOGS: Blog[] = [
       {
         heading: "Sage green",
         swatch: { hex: "#b9c9ad", label: "Soft sage" },
-        image: { src: "/colour-rooms/bk-5204.webp", alt: "Living room painted in soft sage green" },
+        image: { src: "/colour-rooms/living-room-sage-garden-wall.webp", alt: "Living room painted in soft sage green" },
         paras: [
           "Green is the colour of leaves and open spaces, so it naturally feels fresh and restful. A greyed **sage green** is one of the most calming wall colours you can choose: it is soft enough to fade into the background but still has character.",
           "It works beautifully with natural wood, cane, linen and indoor plants, and it suits both modern and traditional homes. Explore more shades in our [green wall colours](/colour-catalogue/green-wall-colours).",
@@ -1134,7 +2359,7 @@ export const BLOGS: Blog[] = [
       {
         heading: "Airy powder blue",
         swatch: { hex: "#c9dcea", label: "Powder blue" },
-        image: { src: "/colour-rooms/bk-2103.webp", alt: "Living room painted in light powder blue" },
+        image: { src: "/colour-rooms/living-room-paper-boat-wall.webp", alt: "Living room painted in light powder blue" },
         paras: [
           "Pale blue feels like a clear sky or calm water. It is cool and quiet, which makes it a favourite for rooms where you want to rest or focus. Light blues also make small rooms feel larger and are a good choice for hot, sunny rooms because they feel visually cooler.",
           "Keep it soft and slightly grey for the calmest effect; bright aqua and turquoise are more energetic. See more in our [blue wall colours](/colour-catalogue/blue-wall-colours).",
@@ -1144,7 +2369,7 @@ export const BLOGS: Blog[] = [
       {
         heading: "Soft dove grey",
         swatch: { hex: "#d5d8d8", label: "Dove grey" },
-        image: { src: "/colour-rooms/bk-1104.webp", alt: "Living room painted in light dove grey" },
+        image: { src: "/colour-rooms/living-room-cloud-drift-wall.webp", alt: "Living room painted in light dove grey" },
         paras: [
           "A light, warm-leaning grey is the ultimate calm neutral. It is less stark than pure white, hides marks better, and lets furniture, art and plants stand out. Greys with a slight warm or green undertone feel cosier than icy blue-greys.",
           "Warm yellow lighting in the evening gives grey walls a soft glow. Browse our [grey wall colours](/colour-catalogue/grey-wall-colours) for options.",
@@ -1154,7 +2379,7 @@ export const BLOGS: Blog[] = [
       {
         heading: "Warm beige and sand",
         swatch: { hex: "#eadcc2", label: "Warm sand" },
-        image: { src: "/colour-rooms/bk-3102.webp", alt: "Living room painted in warm beige" },
+        image: { src: "/colour-rooms/living-room-sand-dune-wall.webp", alt: "Living room painted in warm beige" },
         paras: [
           "Earthy beiges and sandy neutrals bring warmth without being loud. They feel grounded and welcoming, which is why they are so popular for living and dining rooms. At night, under warm lights, they create a cosy, relaxed mood.",
           "Choose a beige with a gentle pink or peach undertone for a softer look, or a greige for a more modern feel. Find more in our [brown and beige wall colours](/colour-catalogue/brown-wall-colours).",
@@ -1164,7 +2389,7 @@ export const BLOGS: Blog[] = [
       {
         heading: "Gentle lavender",
         swatch: { hex: "#d6cde3", label: "Pale lavender" },
-        image: { src: "/colour-rooms/bk-6103.webp", alt: "Living room painted in soft lavender" },
+        image: { src: "/colour-rooms/living-room-mauve-mist-wall.webp", alt: "Living room painted in soft lavender" },
         paras: [
           "Lavender sits between calming blue and warm pink, so it feels peaceful yet soft. A pale, greyed lavender is lovely in bedrooms and quiet corners like a reading nook or prayer room.",
           "Avoid strong purples if calm is the goal; keep the shade light and dusty. Explore our [purple wall colours](/colour-catalogue/purple-wall-colours).",
@@ -1174,7 +2399,7 @@ export const BLOGS: Blog[] = [
       {
         heading: "Soft blush pink",
         swatch: { hex: "#f1ddd5", label: "Blush" },
-        image: { src: "/colour-rooms/bk-6202.webp", alt: "Living room painted in very soft blush pink" },
+        image: { src: "/colour-rooms/living-room-ballet-slipper-wall.webp", alt: "Living room painted in very soft blush pink" },
         paras: [
           "Pink is full of energy when it is bright, but a pale, slightly earthy blush is warm, gentle and surprisingly versatile. It is not just a colour for girls' rooms: blush walls look elegant in living rooms and bedrooms when paired with natural materials.",
           "Look for a pink with a hint of beige so it reads as a soft neutral. See more in our [pink wall colours](/colour-catalogue/pink-wall-colours).",
@@ -1184,7 +2409,7 @@ export const BLOGS: Blog[] = [
       {
         heading: "Warm off-white",
         swatch: { hex: "#f4eee2", label: "Warm white" },
-        image: { src: "/colour-rooms/bk-7202.webp", alt: "Living room painted in warm off-white" },
+        image: { src: "/colour-rooms/living-room-ivory-tusk-wall.webp", alt: "Living room painted in warm off-white" },
         paras: [
           "Sometimes the calmest choice is the simplest. A warm off-white makes rooms feel bright, open and uncluttered, and it never goes out of style. Unlike a stark brilliant white, a creamy off-white feels soft and lived-in.",
           "It is also the easiest colour to pair with anything, so you can change your décor around it for years. Browse our [off-white wall colours](/colour-catalogue/off-white-wall-colours).",
@@ -1236,7 +2461,7 @@ export const BLOGS: Blog[] = [
     tags: ["White tile adhesive", "Marble flooring", "Tiling"],
     author: "Brikon Team",
     date: "2026-12-18",
-    cover: { src: "/waterproof/waterproffingImg.jpg", alt: "Cutaway view of a two-storey home showing a tiled bathroom, living room and kitchen" },
+    cover: { src: "/waterproof/home-cutaway-waterproofing.jpg", alt: "Cutaway view of a two-storey home showing a tiled bathroom, living room and kitchen" },
     intro:
       "White marble, light vitrified tiles and translucent stone make a home look clean, calm and open. But the material under the tile matters as much as the tile itself. Ordinary grey adhesive can show through light stone, leave dark lines at the joints and make a brand-new white floor look a shade duller. This guide explains why white floors and walls look best with a white tile adhesive, and what to check before your tiling work starts.",
     sections: [
@@ -1318,7 +2543,7 @@ export const BLOGS: Blog[] = [
     tags: ["Wall paint price", "Painting cost", "Per sq ft rate"],
     author: "Brikon Team",
     date: "2026-12-15",
-    cover: { src: "/misc/ppp3.jpeg", alt: "Brikon expert explaining an itemised painting quotation to a homeowner" },
+    cover: { src: "/misc/process-documents-sign-off.jpg", alt: "Brikon expert explaining an itemised painting quotation to a homeowner" },
     intro:
       "\"How much will it cost to paint my house?\" is the first question almost every homeowner asks. The honest answer depends on how much wall you have, the paint you choose and the condition of the walls. This guide explains how painting is priced per square foot, gives you the rates we use, and walks through real examples so you can estimate your own budget before you call anyone.",
     sections: [
@@ -1396,7 +2621,7 @@ export const BLOGS: Blog[] = [
     tags: ["Interior paint", "Wall paint types", "Paint finishes"],
     author: "Brikon Team",
     date: "2026-12-14",
-    cover: { src: "/services/interiorPainting.webp", alt: "Living room with a freshly painted terracotta feature wall" },
+    cover: { src: "/services/interior-painting.webp", alt: "Living room with a freshly painted terracotta feature wall" },
     intro:
       "Walk into any paint shop and you will be shown dozens of options. The good news is that choosing the right interior paint comes down to three simple questions: what type of paint, what finish, and which room it is for. Here is how to answer each one.",
     sections: [
@@ -1460,7 +2685,7 @@ export const BLOGS: Blog[] = [
     tags: ["Damp walls", "Wall seepage", "Waterproofing"],
     author: "Brikon Team",
     date: "2026-12-12",
-    cover: { src: "/misc/wip4.jpeg", alt: "Painter applying primer to a wall after damp repair" },
+    cover: { src: "/misc/process-painting.jpg", alt: "Painter applying primer to a wall after damp repair" },
     intro:
       "Damp walls are one of the most common problems in homes across Noida and NCR, especially after the monsoon. Painting over them only hides the problem for a few weeks. To fix damp for good, you need to find where the water is coming from and stop it at the source. Here is how.",
     sections: [
@@ -1525,7 +2750,7 @@ export const BLOGS: Blog[] = [
     tags: ["Wall colours", "Colour combinations"],
     author: "Brikon Team",
     date: "2026-12-10",
-    cover: { src: "/misc/colorbg720p.webp", alt: "Hands holding an open colour shade card fan" },
+    cover: { src: "/misc/colour-swatch-fan-in-hands.webp", alt: "Hands holding an open colour shade card fan" },
     intro:
       "Choosing a wall colour feels simple until you are standing in front of a shade card with hundreds of options. The good news: a few practical rules make the decision much easier. This guide walks you through how light, room size and furniture affect colour, and which shades work best in each room of an Indian home.",
     sections: [
@@ -1577,7 +2802,7 @@ export const BLOGS: Blog[] = [
     tags: ["Peeling paint", "Wall cracks"],
     author: "Brikon Team",
     date: "2026-12-04",
-    cover: { src: "/misc/wip1.jpeg", alt: "Brikon expert checking a damp patch on a wall with a moisture meter" },
+    cover: { src: "/misc/process-site-inspection.jpg", alt: "Brikon expert checking a damp patch on a wall with a moisture meter" },
     intro:
       "Paint does more than make walls look good: it protects them from moisture, dust and daily wear. When the paint starts to fail, it is usually telling you something about the wall underneath. Here are the most common signs it is time to repaint, what causes them, and how a professional fixes them so they do not come back.",
     sections: [
@@ -1617,13 +2842,13 @@ export const BLOGS: Blog[] = [
     tags: ["Terrace waterproofing", "Monsoon care"],
     author: "Brikon Team",
     date: "2026-11-26",
-    cover: { src: "/services/waterProofingServices.webp", alt: "Modern home exterior in the rain at dusk" },
+    cover: { src: "/services/waterproofing-services.webp", alt: "Modern home exterior in the rain at dusk" },
     intro:
       "Your terrace takes the full force of sun and rain every day. Over time, tiny cracks let water in, and by the time you see a damp patch on the ceiling below, the damage has already spread. Waterproofing the terrace before the monsoon is one of the best investments you can make in your home.",
     sections: [
       {
         heading: "How Water Gets In",
-        image: { src: "/misc/wip1.jpeg", alt: "Expert checking a wall for dampness" },
+        image: { src: "/misc/process-site-inspection.jpg", alt: "Expert checking a wall for dampness" },
         paras: [
           "Concrete and plaster are porous. Heat in summer makes them expand and crack; rain then seeps through these cracks, around drain outlets and at the joints where the terrace meets the parapet walls.",
           "The water travels through the slab and shows up as damp patches, peeling paint and even fungus on the ceilings and walls below.",
@@ -1661,7 +2886,7 @@ export const BLOGS: Blog[] = [
     tags: ["Wood polish", "PU finish"],
     author: "Brikon Team",
     date: "2026-11-18",
-    cover: { src: "/services/woodSolutions.webp", alt: "Wooden wall panels and a carved wooden sculpture in a modern room" },
+    cover: { src: "/services/wood-solutions.webp", alt: "Wooden wall panels and a carved wooden sculpture in a modern room" },
     intro:
       "Wood finishes protect your furniture, doors and panelling from scratches, stains and moisture while bringing out the grain. The two most popular choices in Indian homes are PU and melamine. Here is how they compare and where each works best.",
     sections: [
@@ -1710,13 +2935,13 @@ export const BLOGS: Blog[] = [
     tags: ["Home painting", "Checklist"],
     author: "Brikon Team",
     date: "2026-11-08",
-    cover: { src: "/misc/wip3.jpeg", alt: "Painter preparing a wall while furniture is covered with plastic sheets" },
+    cover: { src: "/misc/process-surface-preparation.jpg", alt: "Painter preparing a wall while furniture is covered with plastic sheets" },
     intro:
       "Whether you are painting one room or the whole house, a little planning before the painters arrive makes the job faster, cleaner and less disruptive. Use this checklist to get your home ready.",
     sections: [
       {
         heading: "Before the Painters Arrive",
-        image: { src: "/misc/wip2.jpeg", alt: "Furniture covered with plastic sheets before painting" },
+        image: { src: "/misc/process-masking-covering.jpg", alt: "Furniture covered with plastic sheets before painting" },
         paras: ["A few simple steps help the work start on time:"],
         list: [
           "Pack away valuables, photo frames, décor and fragile items.",
@@ -1735,7 +2960,7 @@ export const BLOGS: Blog[] = [
       },
       {
         heading: "After the Painting",
-        image: { src: "/misc/wip5.jpeg", alt: "Brikon supervisor walking a family through their freshly painted room" },
+        image: { src: "/misc/process-quality-check.jpg", alt: "Brikon supervisor walking a family through their freshly painted room" },
         paras: [
           "Keep windows open for ventilation, avoid hanging frames for a couple of days while the paint cures, and do a walkthrough with the supervisor to point out any touch-ups.",
         ],
@@ -1755,13 +2980,13 @@ export const BLOGS: Blog[] = [
     tags: ["Exterior paint", "Weatherproofing"],
     author: "Brikon Team",
     date: "2026-10-30",
-    cover: { src: "/services/exteriorPainting.webp", alt: "Freshly painted white two-storey house exterior" },
+    cover: { src: "/services/exterior-painting.webp", alt: "Freshly painted white two-storey house exterior" },
     intro:
       "The outside of your home faces strong sun, heavy rain, dust and pollution all year. The right exterior paint keeps it looking fresh and protects the walls underneath. Here is what to look for.",
     sections: [
       {
         heading: "What Makes a Good Exterior Paint",
-        image: { src: "/services/exteriorBeforeAfter.webp", alt: "House exterior before and after repainting" },
+        image: { src: "/services/exterior-painting-before-after.webp", alt: "House exterior before and after repainting" },
         paras: ["Look for these properties when choosing an exterior paint:"],
         items: [
           { title: "UV Resistance", paras: ["Keeps colours from fading in strong sunlight."] },

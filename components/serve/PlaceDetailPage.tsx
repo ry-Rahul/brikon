@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import LeadButton from "@/components/LeadButton";
 import { LeadFormCard } from "@/components/LeadForm";
 import { btn, card, note, wrap } from "@/lib/ui";
+import { facilityImgAlt } from "@/lib/facility-images";
 
 export type Service = { name: string; text: string; href?: string };
 export type Step = { title: string; text: string };
@@ -86,7 +87,7 @@ export default function PlaceDetailPage({
       <main>
         <section className="relative isolate overflow-hidden bg-[#2b2b2b] text-white">
           {/* An illustration of this kind of place, not a photo of the real one (see the note further down) */}
-          <Image src={`/facilities/${p.img}.webp`} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
+          <Image src={`/facilities/${p.img}.webp`} alt={facilityImgAlt(p.img)} fill priority sizes="100vw" className="-z-10 object-cover" />
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 via-black/55 to-black/30" />
           <div className={`${wrap} py-[clamp(40px,5vw,76px)]`}>
             <nav aria-label="Breadcrumb" className="text-[13px] text-white/80">

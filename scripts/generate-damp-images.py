@@ -88,7 +88,7 @@ yy, xx = np.mgrid[0:H, 0:W] / np.array([H, W], np.float32)[:, None, None]
 # ---------- pictures ----------
 def ceiling_stain():
     # Cornice and upper back wall of the living room photo (right of the arch), walls turned off-white
-    img = load(P("services", "interiorPainting.webp"), (720, 0, 1440, 450))
+    img = load(P("services", "interior-painting.webp"), (720, 0, 1440, 450))
     v = img.max(-1)
     s = (img.max(-1) - img.min(-1)) / (v + 1e-6)
     wall = ndi.gaussian_filter(((s > 0.2) & (v > 0.25)).astype(np.float32), 1.5)
@@ -109,32 +109,32 @@ def ceiling_stain():
 
 def peeling_paint():
     # Real wall with lifting paint around the crack in the "work in progress" photo
-    img = load(P("misc", "wip3.jpeg"), (900, 380, 1300, 630))
+    img = load(P("misc", "process-surface-preparation.jpg"), (900, 380, 1300, 630))
     return np.asarray(ImageEnhance.Contrast(Image.fromarray((img * 255).astype(np.uint8))).enhance(1.25), np.float32) / 255
 
 
 def wall_cracks():
-    img = load(P("misc", "wip3.jpeg"), (990, 300, 1344, 521))
+    img = load(P("misc", "process-surface-preparation.jpg"), (990, 300, 1344, 521))
     return np.asarray(ImageEnhance.Contrast(Image.fromarray((img * 255).astype(np.uint8))).enhance(1.35), np.float32) / 255
 
 
 def fungus():
     # Real black mould on the wall in the inspection photo
-    return load(P("misc", "wip1.jpeg"), (0, 500, 400, 750))
+    return load(P("misc", "process-site-inspection.jpg"), (0, 500, 400, 750))
 
 
 def wall_damp():
-    return load(P("misc", "wip1.jpeg"), (0, 440, 300, 627))
+    return load(P("misc", "process-site-inspection.jpg"), (0, 440, 300, 627))
 
 
 def tile_leak():
     # Damp spreading down a wall from a leak (closer crop of the same wall)
-    img = load(P("misc", "wip1.jpeg"), (40, 540, 360, 740))
+    img = load(P("misc", "process-site-inspection.jpg"), (40, 540, 360, 740))
     return np.asarray(ImageEnhance.Contrast(Image.fromarray((img * 255).astype(np.uint8))).enhance(1.15), np.float32) / 255
 
 
 def efflorescence():
-    img = load(P("misc", "wip1.jpeg"), (30, 450, 370, 662))
+    img = load(P("misc", "process-site-inspection.jpg"), (30, 450, 370, 662))
     band = np.exp(-((yy - 0.45 - (noise((H, W), 60, 4) - 0.5) * 0.35) / 0.16) ** 2)
     salt = np.clip((noise((H, W), 3, 6, 3) - 0.55) * 4, 0, 1) * band
     img = over(img, ndi.gaussian_filter(salt, 0.6), "#fbfaf6", 0.85)
@@ -144,12 +144,12 @@ def efflorescence():
 
 def terrace_ponding():
     # Wet paving with standing water from the rainy house photo
-    return load(P("services", "waterProofingServices.webp"), (560, 780, 1240, 1205))
+    return load(P("services", "waterproofing-services.webp"), (560, 780, 1240, 1205))
 
 
 def algae():
     # House exterior: green-black streaks running down below ledges, only on white walls
-    img = load(P("services", "exteriorPainting.webp"), (560, 250, 1520, 850))
+    img = load(P("services", "exterior-painting.webp"), (560, 250, 1520, 850))
     wm = wall_mask(img, 0.6, 0.18)
     streak = noise((H, W), 26, 41, 4, stretch=(7, 1))
     amount = np.clip((streak - 0.42) * 2.6, 0, 1) * np.clip(0.25 + noise((H, W), 80, 42) * 1.1, 0, 1)
@@ -160,7 +160,7 @@ def algae():
 
 def rising_damp():
     # Front compound wall: damp band rising from the ground with a salt line
-    img = load(P("services", "exteriorPainting.webp"), (400, 960, 1000, 1335))
+    img = load(P("services", "exterior-painting.webp"), (400, 960, 1000, 1335))
     wm = wall_mask(img, 0.62, 0.15)
     top = 0.52 + (noise((H, W), 50, 51) - 0.5) * 0.22
     wet = np.clip((yy - top) * 7, 0, 1)

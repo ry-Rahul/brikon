@@ -32,10 +32,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const SERVICES = [
-  { name: "Interior Painting", text: "Bedrooms, living rooms and kitchens in washable, low-odour paints.", href: "/services/brikon-paints-painting-service/interior-paints-and-textures", img: "/services/interiorPainting.webp" },
-  { name: "Exterior Painting", text: "Weatherproof paints and textures that stand up to sun and rain.", href: "/services/brikon-paints-painting-service/exterior-paints-and-textures", img: "/services/exteriorPainting.webp" },
-  { name: "Waterproofing", text: "Terrace, roof, bathroom and wall seepage fixed at the source.", href: "/services/waterproofing-solutions", img: "/services/waterProofingServices.webp" },
-  { name: "Wood Finishing", text: "PU, melamine and polish for doors, furniture and kitchens.", href: "/services/wood-solutions", img: "/services/woodSolutions.webp" },
+  { name: "Interior Painting", text: "Bedrooms, living rooms and kitchens in washable, low-odour paints.", href: "/services/brikon-paints-painting-service/interior-paints-and-textures", img: "/services/interior-painting.webp" },
+  { name: "Exterior Painting", text: "Weatherproof paints and textures that stand up to sun and rain.", href: "/services/brikon-paints-painting-service/exterior-paints-and-textures", img: "/services/exterior-painting.webp" },
+  { name: "Waterproofing", text: "Terrace, roof, bathroom and wall seepage fixed at the source.", href: "/services/waterproofing-solutions", img: "/services/waterproofing-services.webp" },
+  { name: "Wood Finishing", text: "PU, melamine and polish for doors, furniture and kitchens.", href: "/services/wood-solutions", img: "/services/wood-solutions.webp" },
 ];
 
 const PROMISES = ["Free site visit & wall check", "Itemised per sq ft quote", "Trained, supervised painters", "Furniture covered, full cleanup"];
@@ -82,7 +82,7 @@ export default async function CityPage({ params }: Props) {
         {/* Hero: heading and promises over a photo, with the lead form */}
         <section className="relative isolate overflow-hidden bg-[#2b2b2b] py-[clamp(32px,5vw,72px)] text-white">
           {/* Small, light file on purpose (about 25 KB): it is only a backdrop */}
-          <Image src="/cities/city-hero-bg.webp" alt="" fill priority sizes="100vw" className="-z-10 object-cover object-[70%_50%]" />
+          <Image src="/cities/city-hero-bg.webp" alt="Empty apartment room being prepared for painting, with a ladder and paint supplies" fill priority sizes="100vw" className="-z-10 object-cover object-[70%_50%]" />
           {/* Dark shade behind the text so it stays readable; lighter on the right where the photo shows */}
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/60 to-black/35 lg:from-black/75 lg:via-black/50 lg:to-black/20" />
           <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-14`}>

@@ -1,4 +1,4 @@
-// Problem areas on the waterproofing page's house image (public/waterproof/waterproffingImg.jpg).
+// Problem areas on the waterproofing page's house image (public/waterproof/home-cutaway-waterproofing.jpg).
 // Each dot opens a side panel with the area's common problems and the fix we recommend.
 // Pictures live in public/waterproof/problems/ (replace them with real site photos, same names).
 

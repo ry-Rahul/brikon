@@ -194,7 +194,7 @@ export default function PaintingServicePage({ s }: { s: PaintingService }) {
           <h2 className="sr-only">Reasons to opt for Brikon Home Painting</h2>
           <div className="-mx-4 overflow-x-auto px-4 pb-2 [scrollbar-width:thin] md:mx-0 md:px-0">
             <Image
-              src="/services/Brikon_Paints_Banner.webp"
+              src="/services/brikon-paints-promise-banner.webp"
               alt="Reasons to opt for Brikon Home Painting: genuine branded paints, end-to-end managed, wall health checkup, material and labour cost included, furniture and electrical outlets masking, post-painting cleanup and on-time completion, compared with others"
               width={2000}
               height={783}
@@ -214,8 +214,8 @@ export default function PaintingServicePage({ s }: { s: PaintingService }) {
             className="block overflow-hidden rounded-2xl shadow-[0_18px_40px_rgb(15_20_28/.08)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_50px_rgb(15_20_28/.16)] motion-reduce:hover:translate-y-0"
           >
             <Image
-              src="/services/Brikon_Quotation_Calculator.png"
-              alt=""
+              src="/services/painting-quotation-calculator.png"
+              alt="Painting Quotation Calculator: find out your painting cost with a quick estimate"
               width={2400}
               height={2006}
               sizes="(min-width: 1360px) 670px, (min-width: 768px) 50vw, 100vw"

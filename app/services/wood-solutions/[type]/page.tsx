@@ -65,7 +65,7 @@ export default async function WoodTypePage({ params }: Props) {
         {/* Hero: room photo with the heading, and the lead form on the right (below the photo on phones) */}
         <section className="relative bg-[#2a150c] text-white">
           <div className="absolute inset-0 max-lg:static max-lg:aspect-[1440/600]">
-            <Image src={hero} alt="" priority placeholder="blur" sizes="100vw" className="size-full object-cover" />
+            <Image src={hero} alt="Living room with dark polished wood wall panelling, a brown leather sofa and a wooden coffee table" priority placeholder="blur" sizes="100vw" className="size-full object-cover" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent max-lg:hidden" />
           </div>
           <div className={`${wrap} relative grid grid-cols-[minmax(0,1fr)] gap-8 py-8 lg:min-h-[620px] lg:grid-cols-[minmax(0,1fr)_480px] lg:items-center lg:py-14`}>

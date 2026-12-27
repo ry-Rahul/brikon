@@ -38,7 +38,7 @@ export default function BlogsPage() {
         <section className="relative isolate overflow-hidden bg-cream-2">
           <Image
             src="/blogs/blogs-hero-bg.webp"
-            alt=""
+            alt="Living room with a botanical wallpaper wall, a cream sofa and plants"
             fill
             priority
             sizes="100vw"

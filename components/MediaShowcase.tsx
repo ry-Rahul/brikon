@@ -113,7 +113,7 @@ export default function MediaShowcase({ items }: { items: ShowcaseItem[] }) {
                     }`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- Cloudinary already sizes these */}
-                  <img src={it.thumb} alt="" className="size-full object-cover" loading="lazy" />
+                  <img src={it.thumb} alt={`${it.title} video thumbnail`} className="size-full object-cover" loading="lazy" />
                 </button>
               );
             })}

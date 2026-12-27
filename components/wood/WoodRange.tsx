@@ -63,7 +63,7 @@ export default function WoodRange() {
         <Image
           key={x.sheen}
           src={BG[x.sheen]}
-          alt=""
+          alt={`Dark polished wood wall with a ${x.sheen.toLowerCase()} finish and a pendant lamp`}
           aria-hidden
           sizes="100vw"
           className={`absolute inset-0 -z-20 size-full object-cover object-left-top transition-opacity duration-700 ${n === i ? "opacity-100" : "opacity-0"}`}

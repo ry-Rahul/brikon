@@ -29,7 +29,7 @@ export default function HeroVideo() {
 
   return (
     <>
-      <Image src={fallback} alt="" aria-hidden priority placeholder="blur" sizes="100vw" className="absolute inset-0 size-full object-cover object-top" />
+      <Image src={fallback} alt="Living room with floral wallpaper and a pink tufted sofa" aria-hidden priority placeholder="blur" sizes="100vw" className="absolute inset-0 size-full object-cover object-top" />
       {!failed && (
         <video
           ref={ref}

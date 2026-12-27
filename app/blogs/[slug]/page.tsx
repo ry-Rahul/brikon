@@ -222,7 +222,7 @@ export default async function BlogPage({ params }: Props) {
               aria-label="Painting Quotation Calculator: find out your painting cost with a quick estimate"
               className="block overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgb(20_47_82/.14)]"
             >
-              <Image src="/services/Brikon_Quotation_Calculator.png" alt="" width={2400} height={2006} sizes="340px" className="h-auto w-full" />
+              <Image src="/services/painting-quotation-calculator.png" alt="Painting Quotation Calculator: find out your painting cost with a quick estimate" width={2400} height={2006} sizes="340px" className="h-auto w-full" />
             </Link>
             <div className="lg:sticky lg:top-[100px]">
               <div className="rounded-3xl border border-line bg-cream-2 p-5">

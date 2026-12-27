@@ -47,7 +47,7 @@ export default function ProblemExplorer() {
           {/* House with hotspots */}
           <div className="relative mt-8 overflow-hidden rounded-2xl">
             <Image
-              src="/waterproof/waterproffingImg.jpg"
+              src="/waterproof/home-cutaway-waterproofing.jpg"
               alt="Cut-away view of a two-storey home showing rooms, terrace and garden"
               width={1500}
               height={837}

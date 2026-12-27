@@ -16,6 +16,7 @@ export default function HotelsPage() {
       title="Hotel painting in Noida"
       intro="Interior and exterior painting, textures, wood polish and waterproofing for hotels across Noida and Greater Noida. We visit the property, check every surface, and give you a written quote."
       bg="/services/noida-hotels-bg.webp"
+      bgAlt="Hotel lobby lounge with armchairs, a marble floor and pendant lights"
       jumps={[{ id: "noida", label: "See Noida hotels" }, { id: "greater-noida", label: "See Greater Noida hotels" }]}
       groups={HOTEL_GROUPS}
       cta="Need your hotel painted?"

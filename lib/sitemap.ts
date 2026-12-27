@@ -144,10 +144,10 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
       dedupeEntries([
         entry("/", maxFileLastMod("app/page.tsx", "components/HeroVideo.tsx", "components/Products.tsx"), 1.0, "weekly", [
           { loc: "/opengraph-image.jpg", title: "Brikon Home Painting - Wall Painting Services in Noida & NCR" },
-          { loc: "/services/interiorPainting.webp", title: "Interior Wall Painting Services" },
-          { loc: "/services/exteriorPainting.webp", title: "Exterior House Painting Services" },
-          { loc: "/services/waterProofingServices.webp", title: "Waterproofing Solutions" },
-          { loc: "/services/woodSolutions.webp", title: "Wood Polish & Finishing Services" },
+          { loc: "/services/interior-painting.webp", title: "Interior Wall Painting Services" },
+          { loc: "/services/exterior-painting.webp", title: "Exterior House Painting Services" },
+          { loc: "/services/waterproofing-services.webp", title: "Waterproofing Solutions" },
+          { loc: "/services/wood-solutions.webp", title: "Wood Polish & Finishing Services" },
         ]),
         entry(
           "/resources/tools/paint-quotation",
@@ -155,8 +155,8 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
           0.85,
           "monthly",
           [
-            { loc: "/services/Brikon_Quotation_Calculator.png", title: "Wall Painting Cost Calculator" },
-            { loc: "/misc/paintquatationCalculator.webp", title: "Paint Quotation Estimator" },
+            { loc: "/services/painting-quotation-calculator.png", title: "Wall Painting Cost Calculator" },
+            { loc: "/misc/paint-quotation-calculator-banner.webp", title: "Paint Quotation Estimator" },
           ]
         ),
         entry(TERMS_PATH, maxFileLastMod("app/terms-and-conditions/page.tsx", "lib/legal.ts"), 0.3, "yearly"),
@@ -177,7 +177,7 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
           0.95,
           "monthly",
           [
-            { loc: "/services/interiorPainting.webp", title: "Interior Wall Painting Services" },
+            { loc: "/services/interior-painting.webp", title: "Interior Wall Painting Services" },
             { loc: "/services/before-after.webp", title: "Interior Wall Painting Before and After" },
           ]
         ),
@@ -191,8 +191,8 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
           0.95,
           "monthly",
           [
-            { loc: "/services/exteriorPainting.webp", title: "Exterior House Painting Services" },
-            { loc: "/services/exteriorBeforeAfter.webp", title: "Exterior Wall Painting Before and After" },
+            { loc: "/services/exterior-painting.webp", title: "Exterior House Painting Services" },
+            { loc: "/services/exterior-painting-before-after.webp", title: "Exterior Wall Painting Before and After" },
           ]
         ),
         entry(
@@ -205,8 +205,8 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
           0.95,
           "monthly",
           [
-            { loc: "/services/waterProofingServices.webp", title: "Waterproofing Services in Noida & NCR" },
-            { loc: "/waterproof/waterproffingImg.jpg", title: "Terrace, Roof and Wall Waterproofing" },
+            { loc: "/services/waterproofing-services.webp", title: "Waterproofing Services in Noida & NCR" },
+            { loc: "/waterproof/home-cutaway-waterproofing.jpg", title: "Terrace, Roof and Wall Waterproofing" },
           ]
         ),
         entry(
@@ -219,7 +219,7 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
           0.95,
           "monthly",
           [
-            { loc: "/services/woodSolutions.webp", title: "Wood Polish & Finishing Services" },
+            { loc: "/services/wood-solutions.webp", title: "Wood Polish & Finishing Services" },
             { loc: "/wood/banner-range.webp", title: "Wood Finish Range" },
           ]
         ),
@@ -251,8 +251,8 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
       return dedupeEntries(
         CITIES.map((c) =>
           entry(`/${c.slug}`, lastmod, 0.95, "monthly", [
-            { loc: "/services/interiorPainting.webp", title: `Wall Painting Services in ${c.name}` },
-            { loc: "/services/exteriorPainting.webp", title: `Exterior House Painting in ${c.name}` },
+            { loc: "/services/interior-painting.webp", title: `Wall Painting Services in ${c.name}` },
+            { loc: "/services/exterior-painting.webp", title: `Exterior House Painting in ${c.name}` },
           ])
         )
       );
@@ -282,7 +282,7 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
       const familyLastMod = maxFileLastMod("app/colour-catalogue/[family]/page.tsx", "lib/colours.ts", "lib/colours.json");
       return dedupeEntries([
         entry(CATALOGUE, catalogueLastMod, 0.9, "weekly", [
-          { loc: "/misc/colorbg720p.webp", title: "Brikon Wall Paint Colour Catalogue" },
+          { loc: "/misc/colour-swatch-fan-in-hands.webp", title: "Brikon Wall Paint Colour Catalogue" },
           { loc: "/misc/shade-card-fan.webp", title: "Paint Shade Cards" },
         ]),
         ...FAMILIES.map((f) => entry(`${CATALOGUE}/${f.slug}`, familyLastMod, 0.75, "monthly")),

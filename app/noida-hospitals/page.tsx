@@ -16,6 +16,7 @@ export default function HospitalsPage() {
       title="Hospital painting in Noida"
       intro="Interior and exterior painting and waterproofing for hospitals and clinics across Noida and Greater Noida, with low-odour paints for indoor areas. We visit the site, check the walls, and give you a written quote."
       bg="/services/noida-hospitals-bg.webp"
+      bgAlt="Clean, bright hospital lobby with a reception desk and waiting area"
       jumps={[{ id: "private", label: "Private hospitals" }, { id: "government", label: "Government hospitals" }]}
       groups={HOSPITAL_GROUPS}
       cta="Need your hospital or clinic painted?"

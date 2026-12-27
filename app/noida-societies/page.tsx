@@ -16,6 +16,7 @@ export default function SocietiesPage() {
       title="Society & flat painting in Noida"
       intro="Painting for single flats and whole societies across Noida and Greater Noida: interiors, exteriors, common areas and waterproofing. We follow your society's working hours and entry rules, and give you a written quote."
       bg="/services/noida-societies-bg.webp"
+      bgAlt="High-rise residential society tower with landscaped lawns"
       jumps={[{ id: "expressway", label: "Noida Expressway" }, { id: "greater-noida", label: "Greater Noida" }]}
       groups={SOCIETY_GROUPS}
       cta="Need your flat or society painted?"

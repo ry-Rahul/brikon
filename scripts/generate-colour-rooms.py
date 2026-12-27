@@ -1,13 +1,13 @@
 """
 Makes the room photos for the colour catalogue preview: one 640x480 WebP per shade in
-public/colour-rooms/ (e.g. bk-2109.webp), by repainting the walls of a base room photo
+public/colour-rooms/ named after the shade (e.g. living-room-sage-garden-wall.webp), by repainting the walls of a base room photo
 in each shade from lib/colours.ts. Light and shadow from the photo are kept.
 
 Run from the project root after adding or changing shades:
     python3 -m venv .venv && .venv/bin/pip install pillow numpy scipy
     .venv/bin/python scripts/generate-colour-rooms.py
 
-The wall mask is tuned for public/services/interiorPainting.webp. A different base photo
+The wall mask is tuned for public/services/interior-painting.webp. A different base photo
 needs new wall/arch shapes below.
 """
 import os, re
@@ -16,7 +16,7 @@ from PIL import Image, ImageFilter
 from scipy import ndimage as ndi
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = os.path.join(ROOT, "public", "services", "interiorPainting.webp")
+BASE = os.path.join(ROOT, "public", "services", "interior-painting.webp")
 OUT = os.path.join(ROOT, "public", "colour-rooms")
 
 im = Image.open(BASE).convert("RGB")
@@ -75,6 +75,6 @@ if __name__ == "__main__":
     for m in re.finditer(r'family\("([^"]+)",.*?,\s*(\d+),\s*\[(.*?)\n  \]\)', src, re.S):
         base = int(m.group(2))
         for i, (name, hexc) in enumerate(re.findall(r'\["([^"]+)",\s*"(#[0-9a-fA-F]{6})"', m.group(3))):
-            paint(hexc).save(os.path.join(OUT, f"bk-{base + i + 1}.webp"), "WEBP", quality=80, method=6)
+            paint(hexc).save(os.path.join(OUT, "living-room-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") + "-wall.webp"), "WEBP", quality=80, method=6)
             count += 1
     print(f"Saved {count} room photos to public/colour-rooms/")

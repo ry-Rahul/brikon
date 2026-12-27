@@ -24,6 +24,8 @@ export type LegalDoc = {
   intro: string;
   /** Banner background behind the title (small webp in /public) */
   bg: string;
+  /** Alt text describing the banner picture */
+  bgAlt: string;
   sections: LegalSection[];
 };
 
@@ -31,6 +33,7 @@ export const TERMS: LegalDoc = {
   title: "Terms & Conditions",
   updated: "2026-12-22",
   bg: "/legal/terms-bg.webp",
+  bgAlt: "Wooden desk with a printed document, a pen and paint colour swatches",
   intro:
     "These terms explain how you can use the Brikon Home Painting website and how we work when you book a site visit or a painting, waterproofing or wood finishing job with us. Please read them before you send us your details or book a service.",
   sections: [
@@ -167,6 +170,7 @@ export const PRIVACY: LegalDoc = {
   title: "Privacy Policy",
   updated: "2026-12-22",
   bg: "/legal/privacy-bg.webp",
+  bgAlt: "Wooden desk with a laptop and paint colour swatches against a sage green wall",
   intro:
     "This policy explains what personal information Brikon Home Painting collects when you use our website or ask for our services, why we collect it, who we share it with, and the choices and rights you have.",
   sections: [

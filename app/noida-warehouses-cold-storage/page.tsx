@@ -16,6 +16,7 @@ export default function FacilitiesPage() {
       title="Warehouse & cold storage painting in Noida"
       intro="Interior and exterior painting and waterproofing for industrial buildings across Noida, Greater Noida and Dadri. We visit the site, check the walls and roof, and give you a written quote."
       bg="/services/warehouse-cold-storage-bg.webp"
+      bgAlt="Large warehouse interior with storage racks and a concrete floor"
       jumps={[{ id: "warehouses", label: "See warehouses" }, { id: "cold-storage", label: "See cold storages" }]}
       groups={FACILITY_GROUPS}
       cta="Need your facility painted?"

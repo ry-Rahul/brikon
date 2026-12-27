@@ -12,8 +12,8 @@ export default function PaintingCalculator() {
         className="group relative block w-full overflow-hidden bg-[#4f8a76] aspect-[3/2] sm:aspect-[2992/816]"
       >
         <Image
-          src="/misc/paintquatationCalculator.webp"
-          alt=""
+          src="/misc/paint-quotation-calculator-banner.webp"
+          alt="Painting Quotation Calculator banner: get a painting cost estimate in minutes, with a Calculate now button"
           fill
           sizes="(max-width: 640px) 260vw, 100vw"
           // Phones: crop to the text and button on the right so they stay readable

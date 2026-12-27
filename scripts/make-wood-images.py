@@ -1,6 +1,6 @@
 """Make the small, web-ready images for /services/wood-solutions into public/wood/.
 
-Usage:  python3 -I scripts/make-wood-images.py <kitchen-frame.jpg> public/services/woodSolutions.webp public/wood
+Usage:  python3 -I scripts/make-wood-images.py <kitchen-frame.jpg> public/services/wood-solutions.webp public/wood
 
 <kitchen-frame.jpg> is a still from the Cloudinary hero video, e.g.
   https://res.cloudinary.com/xy9mbaf8/video/upload/so_2,f_jpg,q_90/woodBackground
