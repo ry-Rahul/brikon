@@ -40,7 +40,9 @@ export function placeRoute(kind: PlaceKind, groups: PlaceGroup[], what: string) 
       return pageMeta(
         `${p.name}, ${p.address} | ${what} Painting by Brikon`,
         `${p.about.split(". ")[0].replace(/\.$/, "")}. Brikon paints, waterproofs and polishes ${what.toLowerCase()}s like ${p.name}: free site visit and written quote.`,
-        p.href
+        p.href,
+        // Directory pages stay out of Google until Brikon has worked there (see lib/indexing.ts)
+        { index: p.index === true }
       );
     },
 

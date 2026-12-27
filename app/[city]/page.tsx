@@ -9,7 +9,12 @@ import FAQ from "@/components/FAQ";
 import { LeadFormCard } from "@/components/LeadForm";
 import { rich } from "@/components/blog/rich";
 import { CITIES, getCity } from "@/lib/cities";
-import { RATES } from "@/lib/pricing";
+import ContactButtons from "@/components/ContactButtons";
+import BhkEstimateTable from "@/components/pricing/BhkEstimateTable";
+import RateCards from "@/components/pricing/RateCards";
+import BeforeAfter from "@/components/city/BeforeAfter";
+import CustomerReviews from "@/components/city/CustomerReviews";
+import { PRICE_CAVEAT, RATE_NOTE } from "@/lib/pricing";
 import { SITE_URL, pageMeta } from "@/lib/site";
 import { wrap } from "@/lib/ui";
 
@@ -24,11 +29,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCity((await params).city);
   if (!c) return {};
-  return pageMeta(
-    `Wall Painting Services in ${c.name} | Home Painters | Brikon Home Painting`,
-    `Professional wall painting services in ${c.name}: interior & exterior painting, waterproofing and wood polish. Free site visit, itemised per sq ft quote and full cleanup.`,
-    `/${c.slug}`
-  );
+  return pageMeta(c.title, c.description, `/${c.slug}`);
 }
 
 const SERVICES = [
@@ -39,6 +40,42 @@ const SERVICES = [
 ];
 
 const PROMISES = ["Free site visit & wall check", "Itemised per sq ft quote", "Trained, supervised painters", "Furniture covered, full cleanup"];
+
+// The same on every city page: what the per sq ft price covers, and what is quoted on its own
+const INCLUDED = [
+  "Free site visit, wall check and written, itemised quote",
+  "Covering furniture, floors and fittings, and basic furniture shifting",
+  "Surface cleaning and filling of minor cracks",
+  "One coat of primer where needed",
+  "Two coats of the paint you choose",
+  "Supervisor checks and a full cleanup at handover",
+];
+const EXTRAS = [
+  "Fresh painting on new plaster: full putty, sanding and extra primer (about 35% more)",
+  "Damp treatment and [waterproofing](/services/waterproofing-solutions)",
+  "[Textures and designer feature walls](/services/brikon-paints-painting-service/interior-paints-and-textures)",
+  "[Wood polish](/services/wood-solutions), and enamel on doors, grills and gates",
+  "[Exterior walls](/services/brikon-paints-painting-service/exterior-paints-and-textures), measured and priced on their own",
+  "Scaffolding for high ceilings and double-height walls",
+];
+const STEPS: [string, string][] = [
+  ["Book a visit", "Call, WhatsApp or fill in the form, and pick a time that suits you."],
+  ["Free site visit", "Our expert checks every wall for cracks and damp, measures the area and helps with colours."],
+  ["Written quote", "You get an itemised quote per sq ft and a timeline before any work starts."],
+  ["Preparation", "Furniture and floors are covered, cracks are filled, and walls are puttied and primed as needed."],
+  ["Painting", "Two even coats of your chosen paint, checked by a supervisor at each stage."],
+  ["Cleanup and handover", "We clean up, walk through the home with you and fix any touch-ups before we finish."],
+];
+// Typical working days for an interior repaint of a furnished home
+const TIMES: [string, string][] = [
+  ["Single room", "1 to 2 days"],
+  ["2 BHK", "4 to 6 days"],
+  ["3 BHK", "6 to 8 days"],
+  ["4 BHK", "8 to 10 days"],
+];
+
+const h2c = "text-[clamp(26px,2.8vw,38px)] font-semibold";
+const body = "text-[17px] leading-relaxed text-[#3d4148]";
 
 const Tick = ({ light = false }: { light?: boolean }) => (
   <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden className={`mt-0.5 flex-none ${light ? "text-[#f2b046]" : "text-brand"}`}>
@@ -59,6 +96,7 @@ export default async function CityPage({ params }: Props) {
         "@type": "Service",
         name: `Wall painting services in ${c.name}`,
         serviceType: "House painting",
+        description: c.description,
         provider: { "@id": `${SITE_URL}/#business` },
         areaServed: { "@type": "City", name: c.name },
         url: `${SITE_URL}/${c.slug}`,
@@ -91,7 +129,7 @@ export default async function CityPage({ params }: Props) {
                 <Link href="/" className="text-inherit hover:text-white">Home</Link> <span aria-hidden>/</span> Painting services in {c.name}
               </nav>
               <h1 className="mt-4 text-[clamp(34px,4.6vw,60px)] font-bold leading-[1.05] tracking-tight [text-shadow:0_2px_14px_rgb(0_0_0/.45)]">
-                Wall Painting Services in <span className="text-[#f2b046]">{c.name}</span>
+                House Painting Services in <span className="text-[#f2b046]">{c.name}</span>
               </h1>
               <p className="mt-4 max-w-[56ch] text-[clamp(17px,1.5vw,20px)] text-white/90 [text-shadow:0_1px_8px_rgb(0_0_0/.6)]">{c.tagline}</p>
               <ul className="mt-7 grid gap-3 sm:grid-cols-2">
@@ -101,6 +139,7 @@ export default async function CityPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
+              <ContactButtons light className="mt-8" />
             </div>
             <LeadFormCard idPrefix="ct" className="w-full" />
           </div>
@@ -113,6 +152,98 @@ export default async function CityPage({ params }: Props) {
             {c.intro.map((p) => (
               <p key={p} className="mt-4 text-[17px] leading-relaxed text-[#3d4148]">{rich(p)}</p>
             ))}
+          </div>
+        </section>
+
+        {/* Prices: rates, BHK estimates (same logic as the calculator), and what the price includes */}
+        <section className="bg-cream-2 py-[clamp(40px,5vw,72px)]" id="prices">
+          <div className={wrap}>
+            <h2 className={h2c}>House painting cost in {c.name}</h2>
+            <p className={`mt-3 max-w-[70ch] ${body}`}>Our rates are {RATE_NOTE}:</p>
+            <div className="mt-6">
+              <RateCards />
+            </div>
+            {c.pricing.paras.map((p) => (
+              <p key={p} className={`mt-5 max-w-[80ch] ${body}`}>{rich(p)}</p>
+            ))}
+            <h3 className="mt-9 text-[22px] font-semibold">Estimated cost for a full interior repaint</h3>
+            <div className="mt-4">
+              <BhkEstimateTable />
+            </div>
+            {c.pricing.fresh && (
+              <>
+                <h3 className="mt-9 text-[22px] font-semibold">Estimated cost for fresh painting (new plaster)</h3>
+                <div className="mt-4">
+                  <BhkEstimateTable job="Fresh paint" />
+                </div>
+              </>
+            )}
+            <p className="mt-4 max-w-[80ch] text-[15px] text-mute">
+              Walls and ceilings, paint and labour included. Paintable area is worked out as carpet area × 3.5, the same rule our calculator uses. {PRICE_CAVEAT}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/resources/tools/paint-quotation" className="inline-flex min-h-[46px] items-center rounded-full bg-navy px-6 text-[15px] font-semibold text-white no-underline hover:bg-brand">
+                Calculate your exact cost →
+              </Link>
+              <Link href="/blogs/wall-paint-price-per-sq-ft" className="inline-flex min-h-[46px] items-center rounded-full border border-line bg-white px-6 text-[15px] font-semibold text-ink no-underline hover:border-brand hover:text-brand">
+                How painting is priced
+              </Link>
+            </div>
+
+            <div className="mt-12 grid gap-6 lg:grid-cols-2">
+              <div className="rounded-2xl border border-line bg-white p-6">
+                <h3 className="text-[22px] font-semibold">What the price includes</h3>
+                <ul className="mt-4 grid gap-3">
+                  {INCLUDED.map((x) => (
+                    <li key={x} className="flex gap-2.5 text-[16px] leading-relaxed text-[#3d4148]"><Tick /> {x}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-2xl border border-line bg-white p-6">
+                <h3 className="text-[22px] font-semibold">What costs extra</h3>
+                <p className="mt-1 text-[15px] text-mute">Quoted separately, only if your home needs it:</p>
+                <ul className="mt-4 grid gap-3">
+                  {EXTRAS.map((x) => (
+                    <li key={x} className="flex gap-2.5 text-[16px] leading-relaxed text-[#3d4148]">
+                      <span aria-hidden className="mt-0.5 grid size-5 flex-none place-items-center rounded-full bg-gold/20 text-[13px] font-bold text-ink">+</span>
+                      <span>{rich(x)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Process and time */}
+        <section className="py-[clamp(40px,5vw,72px)]">
+          <div className={`${wrap} grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-14`}>
+            <div>
+              <h2 className={h2c}>How we paint your home, step by step</h2>
+              <ol className="mt-7 grid gap-4 sm:grid-cols-2">
+                {STEPS.map(([t, d], i) => (
+                  <li key={t} className="rounded-2xl bg-cream p-5">
+                    <p className="text-[13px] font-bold tabular-nums tracking-[0.14em] text-gold">{String(i + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-1 text-[18px] font-semibold text-ink">{t}</h3>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-mute">{d}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="rounded-2xl border border-line bg-white p-6 lg:self-start">
+              <h2 className="text-[24px] font-semibold">How long it takes</h2>
+              <p className="mt-1 text-[15px] text-mute">Typical working days for an interior repaint:</p>
+              <dl className="mt-4 divide-y divide-line">
+                {TIMES.map(([k, v]) => (
+                  <div key={k} className="flex justify-between gap-4 py-2.5 text-[16px]">
+                    <dt className="text-[#3d4148]">{k}</dt>
+                    <dd className="font-semibold text-ink">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 text-[15px] leading-relaxed text-[#3d4148]">{c.time}</p>
+              <p className="mt-3 text-[14px] text-mute">Your quote includes a timeline for your home.</p>
+            </div>
           </div>
         </section>
 
@@ -168,29 +299,25 @@ export default async function CityPage({ params }: Props) {
                 </ul>
                 <p className="mt-4 text-[14px] text-mute">Don&apos;t see your area? Call or book a visit: we cover most of {c.name}.</p>
               </div>
-              <div className="rounded-2xl bg-navy p-6 text-white">
-                <h2 className="text-[22px] font-semibold">Painting cost in {c.name}</h2>
-                <p className="mt-2 text-[15px] text-white/80">Repaint rates per sq ft of paintable area, paint and labour included:</p>
-                <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
-                  {Object.entries(RATES).map(([tier, rate]) => (
-                    <div key={tier} className="rounded-xl bg-white/10 px-2 py-3">
-                      <dt className="text-[13px] text-white/75">{tier}</dt>
-                      <dd className="text-[22px] font-bold">₹{rate}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <Link href="/resources/tools/paint-quotation" className="mt-5 inline-flex min-h-[46px] items-center rounded-full bg-white px-6 text-[15px] font-semibold text-navy no-underline hover:bg-sky">
-                  Calculate your cost →
-                </Link>
-                <p className="mt-3 text-[13px] text-white/70">
-                  Read more: <Link href="/blogs/wall-paint-price-per-sq-ft" className="text-white underline">wall painting cost per sq ft</Link>
-                </p>
-              </div>
             </div>
           </div>
         </section>
 
-        <FAQ items={c.faqs} title={`Painting services in ${c.name}: FAQs`} openFirst />
+        <BeforeAfter items={c.beforeAfter} title={`Before and after: homes we painted in ${c.name}`} />
+        <CustomerReviews items={c.reviews} title={`What customers in ${c.name} say`} />
+
+        <FAQ items={c.faqs} title={`House painting in ${c.name}: FAQs`} openFirst />
+
+        {/* Call to action */}
+        <section className={`${wrap} pb-[clamp(40px,5vw,64px)]`}>
+          <div className="flex flex-col gap-6 rounded-3xl bg-navy px-6 py-10 text-white sm:px-12 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <h2 className="text-[clamp(24px,2.6vw,34px)] font-semibold">Get your home painted in {c.name}</h2>
+              <p className="mt-2 max-w-[52ch] text-white/80">The site visit and quote are free, with no obligation to book.</p>
+            </div>
+            <ContactButtons light />
+          </div>
+        </section>
 
         {/* Other cities */}
         <section className="bg-cream pb-[clamp(40px,5vw,72px)] pt-10">

@@ -20,6 +20,11 @@ export type Facility = {
   /** Storage temperature, for cold storages */
   temp?: string;
   served?: boolean;
+  /**
+   * Show this place's own page in Google. Off by default for hotels, hospitals, offices and warehouses:
+   * set `index: true` only after Brikon has done a real project there. See lib/indexing.ts.
+   */
+  index?: boolean;
   /** Its own page, if it has one: the whole card then links there */
   href?: string;
 };

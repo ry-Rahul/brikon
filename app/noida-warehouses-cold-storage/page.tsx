@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import ServePage from "@/components/serve/ServePage";
 import { FACILITIES_PATH, FACILITY_GROUPS } from "@/lib/facilities";
 import { pageMeta } from "@/lib/site";
+import { listIndexable } from "@/lib/indexing";
 
 export const metadata: Metadata = pageMeta(
   "Warehouse & Cold Storage Painting in Noida & Greater Noida | Brikon",
   "Painting and waterproofing for warehouses and cold storages in Noida, Greater Noida and Dadri. See the industrial areas and facilities in our service area and book a free site visit.",
-  FACILITIES_PATH
+  FACILITIES_PATH,
+  { index: listIndexable(FACILITIES_PATH) }
 );
 
 export default function FacilitiesPage() {

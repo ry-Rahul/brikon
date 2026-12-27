@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import ServePage from "@/components/serve/ServePage";
 import { HOSPITALS_PATH, HOSPITAL_GROUPS } from "@/lib/hospitals";
 import { pageMeta } from "@/lib/site";
+import { listIndexable } from "@/lib/indexing";
 
 export const metadata: Metadata = pageMeta(
   "Hospital Painting Services in Noida & Greater Noida | Brikon",
   "Interior and exterior painting and waterproofing for hospitals and clinics in Noida and Greater Noida, with low-odour interior paints. Book a free site visit.",
-  HOSPITALS_PATH
+  HOSPITALS_PATH,
+  { index: listIndexable(HOSPITALS_PATH) }
 );
 
 export default function HospitalsPage() {

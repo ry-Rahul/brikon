@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { wrap } from "@/lib/ui";
+import { RATES } from "@/lib/pricing";
 
 // Questions and answers. Wrap words in **double stars** to show them in bold.
 // The same list feeds the FAQ structured data for Google, so edit it in one place.
@@ -21,9 +22,9 @@ const faqs: FaqItem[] = [
   { q: "Do you offer a warranty on painting work?", a: "Yes. Brikon **painting services** come with a workmanship warranty. The details depend on the paint and the work done, and they are written into your quote." },
   { q: "What is the wall primer price and why is it important?", a: "Primer cost depends on the type and the area to be covered. Primer helps paint stick properly and gives a more even colour and a longer-lasting finish, so skipping it usually costs more later." },
   { q: "Which is the best paint for interior walls?", a: "Washable emulsion paints are usually the best choice for interiors. They are easy to clean and hold up well to everyday wear. We will recommend the right grade for each room and budget." },
-  { q: "What does it cost to paint a house interior?", a: "The cost depends on the area, the paint quality and any design or texture work. Brikon shows its rates openly and gives you an itemised quote with no hidden charges." },
+  { q: "What does it cost to paint a house interior?", a: `Our rates are ₹${RATES.Economy}, ₹${RATES.Premium} or ₹${RATES.Luxury} per sq ft of paintable area, paint and labour included, depending on the paint range. The final cost depends on the area, the condition of the walls and any design or texture work, and is confirmed in an itemised quote after a free site visit.` },
   { q: "What if I'm not satisfied with the final result?", a: "Tell us during the handover walkthrough. We will fix any touch-ups needed before we close the job, and our support team stays reachable after that." },
-  { q: "How long does it take to paint a typical 2BHK apartment?", a: "Usually 5–10 days, depending on how much wall preparation is needed and whether there is any design work." },
+  { q: "How long does it take to paint a typical 2BHK apartment?", a: "A repaint usually takes 4 to 6 working days. It can take up to about 10 days when the walls need heavy repair or fresh putty, or there is design work." },
 ];
 
 // Answers may use **bold** and [link text](/path). For Google's structured data both become plain text.

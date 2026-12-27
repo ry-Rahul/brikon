@@ -11,6 +11,7 @@ import { PRIVACY_PATH, TERMS_PATH } from "@/lib/legal";
 import { OFFICE_GROUPS, OFFICES_PATH } from "@/lib/offices";
 import { SOCIETIES, SOCIETIES_PATH } from "@/lib/societies";
 import { SITE_URL } from "@/lib/site";
+import { listIndexable } from "@/lib/indexing";
 import { WOOD_TYPES, woodTypeHref } from "@/components/wood/finishes";
 
 export const SITEMAP_XML_NS = "http://www.sitemaps.org/schemas/sitemap/0.9";
@@ -116,7 +117,8 @@ function entry(
 /** One entry per place page under "We Serve" (hotels, offices, hospitals, warehouses) */
 function placeEntries(groups: PlaceGroup[], ...files: string[]): SitemapUrlEntry[] {
   const lastmod = maxFileLastMod(...files, "components/serve/PlaceDetailPage.tsx", "components/serve/kinds.ts");
-  return groups.flatMap((g) => g.items).map((p) => entry(p.href, lastmod, 0.6));
+  // Only places marked `index: true` (see lib/indexing.ts): the rest are noindex and stay out of the sitemap
+  return groups.flatMap((g) => g.items).filter((p) => p.index === true).map((p) => entry(p.href, lastmod, 0.6));
 }
 
 /** Deduplicates URL entries by canonical <loc>, preserving first occurrence. */
@@ -223,10 +225,13 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
             { loc: "/wood/banner-range.webp", title: "Wood Finish Range" },
           ]
         ),
-        entry(FACILITIES_PATH, maxFileLastMod("app/noida-warehouses-cold-storage/page.tsx", "lib/facilities.ts"), 0.85),
-        entry(HOTELS_PATH, maxFileLastMod("app/noida-hotels/page.tsx", "lib/hotels.ts"), 0.85),
-        entry(OFFICES_PATH, maxFileLastMod("app/noida-corporate-offices/page.tsx", "lib/offices.ts"), 0.85),
-        entry(HOSPITALS_PATH, maxFileLastMod("app/noida-hospitals/page.tsx", "lib/hospitals.ts"), 0.85),
+        // "We Serve" directory list pages, only when indexable (see lib/indexing.ts)
+        ...[
+          entry(FACILITIES_PATH, maxFileLastMod("app/noida-warehouses-cold-storage/page.tsx", "lib/facilities.ts"), 0.85),
+          entry(HOTELS_PATH, maxFileLastMod("app/noida-hotels/page.tsx", "lib/hotels.ts"), 0.85),
+          entry(OFFICES_PATH, maxFileLastMod("app/noida-corporate-offices/page.tsx", "lib/offices.ts"), 0.85),
+          entry(HOSPITALS_PATH, maxFileLastMod("app/noida-hospitals/page.tsx", "lib/hospitals.ts"), 0.85),
+        ].filter((e) => listIndexable(e.loc.replace(SITE_URL, ""))),
         entry(SOCIETIES_PATH, maxFileLastMod("app/noida-societies/page.tsx", "lib/societies.ts"), 0.85),
         ...SOCIETIES.map((s) => entry(s.href!, maxFileLastMod("app/noida-societies/[slug]/page.tsx", "lib/societies.ts"), 0.7)),
         ...placeEntries(FACILITY_GROUPS, "app/noida-warehouses-cold-storage/[slug]/page.tsx", "lib/facilities.ts"),
@@ -261,7 +266,8 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
   {
     key: "blogs",
     getEntries: () => {
-      const sortedDates = [...BLOGS].map((b) => b.date).sort();
+      // Each article's own last-modified date (its `updated` date, else its publish date)
+      const sortedDates = [...BLOGS].map((b) => b.updated ?? b.date).sort();
       const latestBlogDate = sortedDates[sortedDates.length - 1] ?? maxFileLastMod("app/blogs/page.tsx", "lib/blogs.ts");
       return dedupeEntries([
         entry("/blogs", latestBlogDate, 0.8, "weekly"),
@@ -270,7 +276,7 @@ export const SITEMAP_SECTIONS: SitemapSectionDef[] = [
           for (const sec of b.sections) {
             if (sec.image?.src) images.push({ loc: sec.image.src, title: sec.heading });
           }
-          return entry(`/blogs/${b.slug}`, b.date, 0.8, "yearly", images);
+          return entry(`/blogs/${b.slug}`, b.updated ?? b.date, 0.8, "yearly", images);
         }),
       ]);
     },

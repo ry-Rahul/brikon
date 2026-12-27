@@ -28,7 +28,24 @@ export type Society = Facility & {
   about: string;
   /** What painting work there usually involves */
   paint: string;
+  // Optional details, each shown only when filled in. Add only real information (from the society, its
+  // residents or a Brikon job there), never estimates you can't stand behind.
+  /** Flat sizes, e.g. ["2 BHK: about 1,050 sq ft super area", "3 BHK: about 1,450 sq ft"] */
+  flatSizes?: string[];
+  /** Estimated repaint cost for a typical flat here, e.g. "About ₹55,000 to ₹75,000 for a 2 BHK interior repaint" */
+  repaintCost?: string;
+  /** The society's rules for painting work, e.g. ["Work allowed 9 am to 6 pm, Monday to Saturday"] */
+  workRules?: string[];
+  /** Real photos from a Brikon job in this society (files in public/), with honest alt text */
+  photos?: { src: string; alt: string; caption?: string }[];
 };
+
+/** The city page a society's area belongs to, from the end of its address */
+export function societyCity(s: Pick<Society, "address">): { name: string; href: string } {
+  return /Greater Noida/i.test(s.address)
+    ? { name: "Greater Noida", href: "/wall-painting-services-greater-noida" }
+    : { name: "Noida", href: "/wall-painting-services-noida" };
+}
 
 export type SocietyGroup = Omit<FacilityGroup, "items"> & { items: Society[] };
 

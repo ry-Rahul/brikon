@@ -2,6 +2,11 @@
 // and appears on /blogs automatically. In paragraphs, write [link text](/path) to make a link
 // and **text** for bold.
 import type { FaqItem } from "@/components/FAQ";
+import { PRICE_CAVEAT, RATES, bhkEstimates, inr } from "@/lib/pricing";
+
+// The price article reads the same rates and BHK estimates as the calculator and city pages (lib/pricing.ts)
+const BHK = bhkEstimates();
+const bhkCost = (bhk: string) => BHK.find((r) => r.bhk === bhk)!;
 
 export const BLOG_CATEGORIES = ["Paint Guides", "DIY", "Decor", "Wallpaper Designs", "Colour Ideas", "Painting Problems", "Waterproofing", "Wood Finishes"] as const;
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
@@ -19,6 +24,8 @@ export type BlogSection = {
   list?: string[];
   /** Numbered sub-points: "1. Solid Wood", "2. Plywood"… */
   items?: { title: string; paras: string[] }[];
+  /** A comparison table, shown after the paragraphs. Cells may use **bold** and [links](/path). */
+  table?: { head: string[]; rows: string[][]; note?: string };
 };
 
 export type Blog = {
@@ -29,7 +36,9 @@ export type Blog = {
   category: BlogCategory;
   tags: string[];
   author: string;
-  date: string; // YYYY-MM-DD
+  date: string; // YYYY-MM-DD, first published
+  /** YYYY-MM-DD, when the article was last changed in a meaningful way. Used for the sitemap and Google. */
+  updated?: string;
   cover: BlogImage;
   intro: string;
   sections: BlogSection[];
@@ -2543,21 +2552,17 @@ export const BLOGS: Blog[] = [
     tags: ["Wall paint price", "Painting cost", "Per sq ft rate"],
     author: "Brikon Team",
     date: "2026-12-15",
+    updated: "2026-12-27",
     cover: { src: "/misc/process-documents-sign-off.jpg", alt: "Brikon expert explaining an itemised painting quotation to a homeowner" },
-    intro:
-      "\"How much will it cost to paint my house?\" is the first question almost every homeowner asks. The honest answer depends on how much wall you have, the paint you choose and the condition of the walls. This guide explains how painting is priced per square foot, gives you the rates we use, and walks through real examples so you can estimate your own budget before you call anyone.",
+    intro: `Brikon's wall painting rates are **₹${RATES.Economy} (Economy), ₹${RATES.Premium} (Premium) and ₹${RATES.Luxury} (Luxury) per sq ft of paintable area**, paint and labour included. At these rates, an interior repaint of a typical 2 BHK costs about ${inr(bhkCost("2 BHK").cost.Economy)} to ${inr(bhkCost("2 BHK").cost.Luxury)}. ${PRICE_CAVEAT} Below we explain how the price is worked out, with estimates for 2, 3 and 4 BHK homes.`,
     sections: [
       {
         heading: "How painting is priced: per sq ft of paintable area",
         paras: [
           "Painters quote per square foot of **paintable area**, not the carpet area of your home. Paintable area is the total surface of the walls and ceilings that get painted, so it is always much larger than the floor area.",
-          "A quick rule of thumb: for interiors, paintable area is roughly **3 to 3.5 times the carpet area** (walls plus ceilings, minus doors and windows). For exteriors it is about **2 to 2.5 times** the plot or built-up area, depending on how many floors the building has.",
+          "A quick rule of thumb: for interiors, paintable area is roughly **3.5 times the carpet area** (walls plus ceilings, minus doors and windows). This is the rule our [painting cost calculator](/resources/tools/paint-quotation) uses. For exteriors it is about **2 to 2.5 times** the plot or built-up area, depending on how many floors the building has.",
         ],
-        list: [
-          "1 BHK (about 550 sq ft carpet): roughly 1,900 sq ft of paintable area",
-          "2 BHK (about 1,000 sq ft carpet): roughly 3,500 sq ft of paintable area",
-          "3 BHK (about 1,400 sq ft carpet): roughly 4,900 sq ft of paintable area",
-        ],
+        list: BHK.map((r) => `${r.bhk} (about ${r.carpet.toLocaleString("en-IN")} sq ft carpet): roughly ${r.paintable.toLocaleString("en-IN")} sq ft of paintable area`),
       },
       {
         heading: "Wall painting rates per sq ft",
@@ -2566,22 +2571,21 @@ export const BLOGS: Blog[] = [
           "For **fresh painting** on new plaster, add about 35%, because new walls need putty, sanding and an extra primer coat.",
         ],
         items: [
-          { title: "Economy: about ₹14 per sq ft", paras: ["Good-quality emulsion with a smooth matt finish. Ideal for rental homes, quick refreshes and ceilings."] },
-          { title: "Premium: about ₹20 per sq ft", paras: ["Washable, low-odour emulsion with a soft sheen. The best value for most bedrooms and living rooms."] },
-          { title: "Luxury: about ₹28 per sq ft", paras: ["Top-end, stain-resistant paint with a rich finish that lasts longer. Ideal for living rooms, kids' rooms and high-traffic walls."] },
+          { title: `Economy: ₹${RATES.Economy} per sq ft`, paras: ["Good-quality emulsion with a smooth matt finish. Ideal for rental homes, quick refreshes and ceilings."] },
+          { title: `Premium: ₹${RATES.Premium} per sq ft`, paras: ["Washable, low-odour emulsion with a soft sheen. The best value for most bedrooms and living rooms."] },
+          { title: `Luxury: ₹${RATES.Luxury} per sq ft`, paras: ["Top-end, stain-resistant paint with a rich finish that lasts longer. Ideal for living rooms, kids' rooms and high-traffic walls."] },
         ],
       },
       {
-        heading: "Worked examples",
+        heading: "Cost for a 2, 3 and 4 BHK home",
         paras: [
-          "Here is what a full interior repaint usually costs at each level, using the paintable areas above:",
+          "Here is what a full interior repaint (walls and ceilings) costs at each level, using the paintable areas above:",
         ],
-        list: [
-          "1 BHK: about ₹27,000 (Economy), ₹38,000 (Premium) or ₹53,000 (Luxury)",
-          "2 BHK: about ₹49,000 (Economy), ₹70,000 (Premium) or ₹98,000 (Luxury)",
-          "3 BHK: about ₹69,000 (Economy), ₹98,000 (Premium) or ₹1,37,000 (Luxury)",
-          "For your exact home, use our [painting cost calculator](/resources/tools/paint-quotation): it takes under a minute.",
-        ],
+        table: {
+          head: ["Home", "Assumed paintable area", `Economy (₹${RATES.Economy})`, `Premium (₹${RATES.Premium})`, `Luxury (₹${RATES.Luxury})`],
+          rows: BHK.map((r) => [r.bhk, `${r.paintable.toLocaleString("en-IN")} sq ft (${r.carpet.toLocaleString("en-IN")} sq ft carpet × 3.5)`, inr(r.cost.Economy), inr(r.cost.Premium), inr(r.cost.Luxury)]),
+          note: `${PRICE_CAVEAT} For your exact home, use our [painting cost calculator](/resources/tools/paint-quotation): it takes under a minute. For local details, see house painting in [Noida](/wall-painting-services-noida), [Greater Noida](/wall-painting-services-greater-noida), [Ghaziabad](/wall-painting-services-ghaziabad) and [Delhi](/wall-painting-services-delhi).`,
+        },
       },
       {
         heading: "What changes the price",
@@ -2605,11 +2609,17 @@ export const BLOGS: Blog[] = [
           "Paint in the dry months (October to March in NCR) when walls dry faster",
         ],
       },
+      {
+        heading: "Painting cost in Noida and NCR",
+        paras: [
+          "These rates apply across our service area. If you live in a Noida society, our page on [house painting services in Noida](/wall-painting-services-noida) covers what is included, how long a job takes and how we work around society rules.",
+        ],
+      },
     ],
     faqs: [
-      { q: "What is the painting cost per sq ft in Noida?", a: "For a repaint with good-quality emulsion, expect roughly ₹14 to ₹28 per sq ft of paintable area, including labour and material. Fresh painting on new plaster costs about 35% more because of putty and primer." },
-      { q: "How do I calculate the paintable area of my home?", a: "Multiply your carpet area by about 3 to 3.5 for interiors (walls and ceilings). A 1,000 sq ft 2 BHK has around 3,500 sq ft of paintable area." },
-      { q: "How much does it cost to paint a 2 BHK flat?", a: "A full interior repaint of a typical 2 BHK costs about ₹49,000 to ₹98,000 depending on the paint you choose and the condition of the walls." },
+      { q: "What is the painting cost per sq ft in Noida?", a: `For a repaint, our rates are ₹${RATES.Economy} to ₹${RATES.Luxury} per sq ft of paintable area, including labour and material. Fresh painting on new plaster costs about 35% more because of putty and primer.` },
+      { q: "How do I calculate the paintable area of my home?", a: `Multiply your carpet area by about 3.5 for interiors (walls and ceilings). A ${bhkCost("2 BHK").carpet} sq ft 2 BHK has around ${bhkCost("2 BHK").paintable.toLocaleString("en-IN")} sq ft of paintable area.` },
+      { q: "How much does it cost to paint a 2 BHK flat?", a: `A full interior repaint of a typical 2 BHK costs about ${inr(bhkCost("2 BHK").cost.Economy)} to ${inr(bhkCost("2 BHK").cost.Luxury)}, depending on the paint you choose and the condition of the walls.` },
       { q: "Is the site visit and quote free?", a: "Yes. Brikon's expert visits, checks your walls for damp and cracks, and gives you a written, itemised quote at no cost." },
     ],
   },
@@ -2621,10 +2631,28 @@ export const BLOGS: Blog[] = [
     tags: ["Interior paint", "Wall paint types", "Paint finishes"],
     author: "Brikon Team",
     date: "2026-12-14",
+    updated: "2026-12-27",
     cover: { src: "/services/interior-painting.webp", alt: "Living room with a freshly painted terracotta feature wall" },
     intro:
-      "Walk into any paint shop and you will be shown dozens of options. The good news is that choosing the right interior paint comes down to three simple questions: what type of paint, what finish, and which room it is for. Here is how to answer each one.",
+      "The best paint for most interior walls is a **washable acrylic emulsion**. It has little smell, lasts for years and wipes clean. Use a matt finish in living rooms and bedrooms, a satin finish in kids' rooms and passages, and anti-fungal paint in bathrooms. Keep distemper for tight budgets and enamel for doors and grills.",
     sections: [
+      {
+        heading: "Interior paints compared",
+        paras: ["Here is how the main options compare at a glance:"],
+        table: {
+          head: ["Paint type", "Finish", "Washability", "Best rooms", "Price tier"],
+          rows: [
+            ["Distemper", "Flat, chalky", "Not washable", "Ceilings, store rooms, short-term rentals", "Lowest"],
+            ["Acrylic emulsion (standard)", "Matt", "Wipeable", "Bedrooms, ceilings, rental flats", "Budget to mid"],
+            ["Premium washable emulsion", "Matt or soft sheen", "Washable, resists stains", "Living rooms, bedrooms, dining areas", "Mid to high"],
+            ["Luxury emulsion", "Matt, satin or sheen", "Very washable, stain-resistant", "Living rooms, kids' rooms, busy passages", "High"],
+            ["Anti-fungal bathroom paint", "Satin or soft sheen", "Washable, resists mould", "Bathrooms, kitchens, damp-prone walls", "Mid"],
+            ["Enamel", "Gloss or satin", "Very washable, hard-wearing", "Doors, windows, grills, wood and metal", "Mid"],
+            ["Texture paint", "Raised patterns or effects", "Depends on the texture", "Feature walls in living rooms and bedrooms", "High"],
+          ],
+          note: `Price tiers are relative. For our rates per sq ft, see [wall painting cost per sq ft](/blogs/wall-paint-price-per-sq-ft): Economy ₹${RATES.Economy}, Premium ₹${RATES.Premium} and Luxury ₹${RATES.Luxury}, paint and labour included.`,
+        },
+      },
       {
         heading: "Types of interior wall paint",
         paras: ["Most interior walls in Indian homes are painted with one of these:"],
@@ -2667,6 +2695,7 @@ export const BLOGS: Blog[] = [
         heading: "Colour tips before you buy",
         paras: [
           "Colours look different on a big wall than on a small chip, and they change with daylight and lamps. Test a sample patch, look at it morning and evening, and browse our [wall colour catalogue](/colour-catalogue) to see shades on a wall first. Our guide on [choosing wall colours for every room](/blogs/how-to-choose-wall-colours-for-every-room) can help too.",
+          "Live in Noida? Our [house painters in Noida](/wall-painting-services-noida) can check your walls and recommend the right paint for each room during a free site visit.",
         ],
       },
     ],

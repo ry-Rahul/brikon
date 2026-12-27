@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import PlaceDetailPage from "@/components/serve/PlaceDetailPage";
 import { SOCIETY_KIND } from "@/components/serve/kinds";
 import { pageMeta } from "@/lib/site";
-import { getSociety, societyGroup, SOCIETIES } from "@/lib/societies";
+import { getSociety, societyCity, societyGroup, SOCIETIES } from "@/lib/societies";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -44,6 +44,7 @@ export default async function SocietyPage({ params }: Props) {
         ],
       }}
       others={others}
+      extras={{ flatSizes: s.flatSizes, repaintCost: s.repaintCost, workRules: s.workRules, photos: s.photos, city: societyCity(s) }}
     />
   );
 }

@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const b = getBlog((await params).slug);
   if (!b) return {};
   const m = pageMeta(`${b.title} | Brikon Home Painting Blog`, b.excerpt, `/blogs/${b.slug}`);
-  return { ...m, openGraph: { ...m.openGraph, title: b.title, images: [b.cover.src], type: "article", publishedTime: b.date } };
+  return { ...m, openGraph: { ...m.openGraph, title: b.title, images: [b.cover.src], type: "article", publishedTime: b.date, modifiedTime: b.updated ?? b.date } };
 }
 
 const para = "text-[16.5px] leading-[1.8] text-[#3d4148] sm:text-[17.5px]";
@@ -64,6 +64,51 @@ function Section({ s, n }: { s: BlogSection; n: number }) {
           {rich(p)}
         </p>
       ))}
+      {s.table && (
+        <div className="mt-6">
+          {/* Phones: one card per row */}
+          <ul className="grid gap-3 sm:hidden">
+            {s.table.rows.map((r) => (
+              <li key={r[0]} className="rounded-2xl border border-line bg-white p-4">
+                <p className="text-[17px] font-bold text-ink">{rich(r[0])}</p>
+                <dl className="mt-2 grid gap-1.5">
+                  {r.slice(1).map((cell, i) => (
+                    <div key={i} className="grid grid-cols-[42%_1fr] gap-2 text-[15px]">
+                      <dt className="text-mute">{s.table!.head[i + 1]}</dt>
+                      <dd className="text-[#3d4148]">{rich(cell)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto rounded-2xl border border-line bg-white sm:block">
+            <table className="w-full min-w-[620px] border-collapse text-left text-[15px]">
+              <thead>
+                <tr className="border-b border-line bg-cream-2">
+                  {s.table.head.map((h) => (
+                    <th key={h} scope="col" className="px-4 py-3 text-[13px] font-semibold uppercase tracking-wide text-mute">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {s.table.rows.map((r) => (
+                  <tr key={r[0]} className="border-b border-line align-top last:border-0">
+                    {r.map((cell, i) =>
+                      i === 0 ? (
+                        <th key={i} scope="row" className="px-4 py-3 font-semibold text-ink">{rich(cell)}</th>
+                      ) : (
+                        <td key={i} className="px-4 py-3 leading-relaxed text-[#3d4148]">{rich(cell)}</td>
+                      )
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {s.table.note && <p className="mt-3 text-[14px] text-mute">{rich(s.table.note)}</p>}
+        </div>
+      )}
       {s.list && (
         <ul className="mt-5 grid gap-3 rounded-2xl bg-cream-2 p-5 sm:p-6">
           {s.list.map((li) => (
@@ -116,6 +161,7 @@ export default async function BlogPage({ params }: Props) {
     description: b.excerpt,
     image: `${SITE_URL}${b.cover.src}`,
     datePublished: b.date,
+    dateModified: b.updated ?? b.date,
     mainEntityOfPage: url,
     author: { "@type": "Organization", name: "Brikon Home Painting" },
     publisher: { "@type": "Organization", name: "Brikon Home Painting" },
@@ -153,7 +199,7 @@ export default async function BlogPage({ params }: Props) {
                 <span className="text-[14px] font-semibold text-ink">{b.author}</span>
               </span>
               <span aria-hidden className="hidden h-5 w-px bg-line sm:block" />
-              <BlogMeta dateLabel={blogDate(b.date)} readMins={mins} />
+              <BlogMeta dateLabel={b.updated ? `Updated ${blogDate(b.updated)}` : blogDate(b.date)} readMins={mins} />
             </div>
           </div>
         </header>

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import ServePage from "@/components/serve/ServePage";
 import { OFFICES_PATH, OFFICE_GROUPS } from "@/lib/offices";
 import { pageMeta } from "@/lib/site";
+import { listIndexable } from "@/lib/indexing";
 
 export const metadata: Metadata = pageMeta(
   "Office Painting Services in Noida | Corporate & IT Parks | Brikon",
   "Interior and exterior painting for corporate offices, IT parks and business towers in Noida. See the major office buildings in our service area and book a free site visit.",
-  OFFICES_PATH
+  OFFICES_PATH,
+  { index: listIndexable(OFFICES_PATH) }
 );
 
 export default function OfficesPage() {

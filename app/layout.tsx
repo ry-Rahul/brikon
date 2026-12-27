@@ -3,7 +3,7 @@ import { Fredoka, Instrument_Sans, Manrope } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { SITE_NAME, SITE_URL, businessJsonLd, pageMeta } from "@/lib/site";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL, businessJsonLd, pageMeta } from "@/lib/site";
 
 // Variable fonts: Manrope (200–800) for headings, Instrument Sans (400–700, with italics) for body text,
 // Fredoka (300–700) available as the `font-fredoka` utility.
@@ -17,11 +17,8 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope-face", d
 export const metadata: Metadata = {
   // Base for every relative link in the page head (canonical, link previews)
   metadataBase: new URL(SITE_URL),
-  ...pageMeta(
-    "Wall Painting Services in Noida & NCR | Home Painters | Brikon Home Painting",
-    "Professional wall painting services in Noida, Greater Noida, Ghaziabad and Delhi NCR. Interior & exterior painting, waterproofing and wood polish with a free site visit and a clear per sq ft quote.",
-    "/"
-  ),
+  // Defaults for pages without their own; the home page sets the same in app/page.tsx
+  ...pageMeta(HOME_TITLE, HOME_DESCRIPTION, "/"),
   applicationName: SITE_NAME,
   keywords: [
     "wall painting services",

@@ -38,6 +38,16 @@ export type DetailPlace = {
   facts: [string, string | undefined][];
 };
 
+/** Extra blocks for society pages. Every field is optional and hidden when empty, except the budget links. */
+export type PlaceExtras = {
+  flatSizes?: string[];
+  repaintCost?: string;
+  workRules?: string[];
+  photos?: { src: string; alt: string; caption?: string }[];
+  /** The city page for this area, linked with the price calculator */
+  city: { name: string; href: string };
+};
+
 const SERVICE_ICON = (
   <span aria-hidden className="mt-0.5 grid size-6 flex-none place-items-center rounded-full bg-brand/10 text-brand">
     <svg width="13" height="13" viewBox="0 0 24 24">
@@ -66,6 +76,75 @@ function ServiceCard({ v }: { v: Service }) {
   );
 }
 
+const h2 = "text-[clamp(26px,3vw,36px)] font-bold tracking-tight text-ink";
+
+/** Flat sizes, repaint cost, work rules and job photos (each only when filled in), then budget links */
+function SocietyExtras({ x, name }: { x: PlaceExtras; name: string }) {
+  return (
+    <>
+      {(x.flatSizes?.length || x.repaintCost) && (
+        <section aria-labelledby="flats-title">
+          <h2 id="flats-title" className={h2}>Flats and painting cost in {name}</h2>
+          {!!x.flatSizes?.length && (
+            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+              {x.flatSizes.map((f) => (
+                <li key={f} className={`${card} px-4 py-3 text-[15px] font-semibold text-ink`}>{f}</li>
+              ))}
+            </ul>
+          )}
+          {x.repaintCost && (
+            <p className="mt-5 max-w-[68ch] text-[17px] leading-[1.75] text-[#3d4148]">
+              <strong className="text-ink">Estimated repaint cost:</strong> {x.repaintCost}
+            </p>
+          )}
+        </section>
+      )}
+
+      {!!x.workRules?.length && (
+        <section aria-labelledby="rules-title">
+          <h2 id="rules-title" className={h2}>Society rules for painting work</h2>
+          <ul className="mt-5 grid gap-2.5">
+            {x.workRules.map((r) => (
+              <li key={r} className="flex items-start gap-3 text-[16px] leading-relaxed text-[#3d4148]">
+                {SERVICE_ICON}
+                <span>{r}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {!!x.photos?.length && (
+        <section aria-labelledby="photos-title">
+          <h2 id="photos-title" className={h2}>Our work in {name}</h2>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {x.photos.map((ph) => (
+              <li key={ph.src}>
+                <figure>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-cream">
+                    <Image src={ph.src} alt={ph.alt} fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                  </div>
+                  {ph.caption && <figcaption className="mt-2 text-[14px] text-mute">{ph.caption}</figcaption>}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section aria-labelledby="budget-title" className="rounded-2xl bg-cream-2 p-6">
+        <h2 id="budget-title" className="text-[22px] font-bold text-ink">Plan your painting budget</h2>
+        <p className="mt-2 max-w-[62ch] text-[16px] leading-relaxed text-[#3d4148]">
+          See our per sq ft rates and typical costs for 2, 3 and 4 BHK flats on the{" "}
+          <Link href={x.city.href} className="font-semibold text-brand underline underline-offset-2">house painting in {x.city.name}</Link> page,
+          or work out your own estimate with the{" "}
+          <Link href="/resources/tools/paint-quotation" className="font-semibold text-brand underline underline-offset-2">painting cost calculator</Link>.
+        </p>
+      </section>
+    </>
+  );
+}
+
 /**
  * The page of one place under "We Serve": banner, about + quick facts, painting notes, services, how it works,
  * a lead form, other places nearby and a call to action. Used by every /noida-<category>/<slug> route.
@@ -74,10 +153,12 @@ export default function PlaceDetailPage({
   kind,
   place: p,
   others,
+  extras,
 }: {
   kind: PlaceKind;
   place: DetailPlace;
   others: { name: string; address: string; href: string }[];
+  extras?: PlaceExtras;
 }) {
   const facts = p.facts.filter((r): r is [string, string] => !!r[1]);
   return (
@@ -131,6 +212,8 @@ export default function PlaceDetailPage({
                 </dl>
               )}
             </section>
+
+            {extras && <SocietyExtras x={extras} name={p.name} />}
 
             <section aria-labelledby="paint-title">
               <h2 id="paint-title" className="text-[clamp(26px,3vw,36px)] font-bold tracking-tight text-ink">{kind.paintTitle}</h2>

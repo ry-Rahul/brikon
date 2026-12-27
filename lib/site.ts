@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { RATES } from "@/lib/pricing";
 
 /** The public address of the website, without a trailing slash. Set NEXT_PUBLIC_SITE_URL when the domain changes. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.brikon.in").replace(/\/+$/, "");
 export const SITE_NAME = "Brikon Home Painting";
+
+/** Home page title and description (also the default for pages without their own) */
+export const HOME_TITLE = "Brikon Home Painting | House Painters in Delhi NCR";
+export const HOME_DESCRIPTION = `House painters in Noida, Greater Noida, Ghaziabad and Delhi. Interior and exterior painting from ₹${RATES.Economy}/sq ft with a free site visit and written quote.`;
 
 /**
  * Business details for Google (structured data on every page). Keep them exactly the same as on
@@ -39,12 +44,15 @@ const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "
 /**
  * Title, description, canonical address and link-preview text for a page, kept in step.
  * `path` is the page address, e.g. "/services/wood-solutions".
+ * `index: false` adds <meta name="robots" content="noindex, follow">: the page stays live and its links are
+ * followed, but Google keeps it out of search results. Leave such pages out of the sitemap too.
  */
-export function pageMeta(title: string, description: string, path: string): Metadata {
+export function pageMeta(title: string, description: string, path: string, { index = true }: { index?: boolean } = {}): Metadata {
   return {
     title,
     description,
     alternates: { canonical: path },
+    ...(!index && { robots: { index: false, follow: true } }),
     openGraph: { title, description, url: path, siteName: SITE_NAME, locale: "en_IN", type: "website", images: [OG_IMAGE] },
     twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
   };

@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Header from "@/components/Header";
+import HomePrices from "@/components/pricing/HomePrices";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMeta } from "@/lib/site";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import BookOurService from "@/components/BookOurService";
@@ -22,6 +25,8 @@ const icons: Record<string, React.ReactNode> = {
   key: <path d="M8 14a4 4 0 1 1 3-3l9 0v3h-3v3h-3v-3h-3a4 4 0 0 1-3 0z" />,
 };
 
+export const metadata: Metadata = pageMeta(HOME_TITLE, HOME_DESCRIPTION, "/");
+
 export default function Home() {
   return (
     <>
@@ -29,9 +34,11 @@ export default function Home() {
       <LeadPopup />
       <main>
         {/* Page heading for Google and screen readers; the hero is a photo carousel, so it isn't shown visually */}
-        <h1 className="sr-only">Brikon Home Painting: Wall Paint &amp; Home Painting Services in Noida</h1>
+        <h1 className="sr-only">Home Painting Services in Delhi NCR</h1>
         {/* Hero: video banner + site-inspection form; after the form is sent, a thank-you video */}
         <HeroSection />
+        {/* Published rates near the top, from lib/pricing.ts */}
+        <HomePrices />
 
         <BookOurService />
         <WhyChooseUs />

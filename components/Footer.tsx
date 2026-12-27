@@ -6,6 +6,15 @@ import { CITIES } from "@/lib/cities";
 import { WHATSAPP_ICON, WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from "@/components/WhatsAppButton";
 
 // Add real profile links in place of "#": entries left as "#" are hidden, so the footer never shows dead links. `bg` is each network's brand colour; icons are drawn in white.
+// Footer service links open the service's own page; services without one open the booking section
+const SERVICE_PAGE: Record<string, string> = {
+  interior: "/services/brikon-paints-painting-service/interior-paints-and-textures",
+  exterior: "/services/brikon-paints-painting-service/exterior-paints-and-textures",
+  waterproof: "/services/waterproofing-solutions",
+  wood: "/services/wood-solutions",
+  texture: "/services/brikon-paints-painting-service/interior-paints-and-textures",
+};
+
 const SOCIAL: { name: string; href: string; bg: string; viewBox?: string; icon: React.ReactNode }[] = [
   {
     name: "Facebook",
@@ -130,7 +139,7 @@ export default function Footer() {
             <h3 className={heading}>Services</h3>
             <ul className="grid gap-2.5">
               {services.map((s) => (
-                <li key={s.id}><a href="/#book-service" className={link}>{s.name}</a></li>
+                <li key={s.id}><a href={SERVICE_PAGE[s.id] ?? "/#book-service"} className={link}>{s.name}</a></li>
               ))}
             </ul>
           </nav>
@@ -149,10 +158,7 @@ export default function Footer() {
             <ul className="grid gap-3.5">
               <li className="flex gap-3">
                 <Icon d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
-                <span>
-                  <a href={tel} className={`${link} text-white font-semibold`}>{PHONE}</a>
-                  <span className="block text-[13px]">Toll free</span>
-                </span>
+                <a href={tel} className={`${link} text-white font-semibold`}>{PHONE}</a>
               </li>
               <li className="flex gap-3">
                 <Icon d="M3 6h18v12H3zM3 7l9 6 9-6" />
