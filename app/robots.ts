@@ -1,6 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
+// Optimised images (/_next/image?url=...) and favicons (/icon1.png?<hash>) carry a query string.
+// Google follows the longest matching rule, so these beat "/*?*" below and stay crawlable.
+const ALLOW = ["/", "/_next/image", "/favicon.ico", "/icon", "/apple-icon"];
+
 const DISALLOW = [
   "/api/",
   "/admin",
@@ -20,7 +24,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ALLOW,
         disallow: DISALLOW,
       },
       {
@@ -36,7 +40,7 @@ export default function robots(): MetadataRoute.Robots {
           "Applebot-Extended",
           "DuckAssistBot",
         ],
-        allow: "/",
+        allow: ALLOW,
         disallow: DISALLOW,
       },
     ],
