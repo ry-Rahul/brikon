@@ -16,6 +16,8 @@ function Swatch({ name, code, hex, href }: { name: string; code: string; hex: st
     <li>
       <Link
         href={href}
+        // No prefetch: a brand page shows 120+ swatches, and prefetching each one renders a shade page
+        prefetch={false}
         title={`${name} · ${code} · ${hex}`}
         className="relative block aspect-[6/5] rounded-md rounded-tr-[44px] no-underline ring-1 ring-black/10 transition hover:-translate-y-1 hover:shadow-lg"
         style={{ background: hex }}

@@ -4,10 +4,9 @@ import { BRANDS } from "@/lib/shade-cards/brands";
 const brand = BRANDS["shadeCard-asianPaints"];
 type Props = { params: Promise<{ shade: string }> };
 
-// Too many shades to build ahead of time: each page is built on its first visit, then kept
-export function generateStaticParams() {
-  return [];
-}
+// 7,790 noindexed shade pages: render each request instead of caching every page with ISR,
+// which used up Vercel's free ISR write allowance (every page written again after each deploy).
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props) {
   return shadeDetailMetadata(brand, (await params).shade);
