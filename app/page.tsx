@@ -37,10 +37,10 @@ export default function Home() {
         <h1 className="sr-only">Home Painting Services in Delhi NCR</h1>
         {/* Hero: video banner + site-inspection form; after the form is sent, a thank-you video */}
         <HeroSection />
-        {/* Published rates near the top, from lib/pricing.ts */}
-        <HomePrices />
 
         <BookOurService />
+        {/* Published rates, right after the services, from lib/pricing.ts */}
+        <HomePrices />
         <WhyChooseUs />
         <ProjectsServed />
         <PaintingCalculator />

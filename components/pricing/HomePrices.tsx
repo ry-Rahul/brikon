@@ -7,7 +7,7 @@ import { wrap } from "@/lib/ui";
 /** Home page price block: the published rates (from lib/pricing.ts), with links to the calculator and city pages */
 export default function HomePrices() {
   return (
-    <section className="bg-navy py-[clamp(40px,5vw,72px)] text-white" id="prices" aria-labelledby="prices-title">
+    <section className="mt-[clamp(40px,5vw,72px)] bg-navy py-[clamp(40px,5vw,72px)] text-white" id="prices" aria-labelledby="prices-title">
       <div className={`${wrap} grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:items-center lg:gap-14`}>
         <div>
           <h2 id="prices-title" className="text-[clamp(28px,3.2vw,42px)] font-semibold leading-tight">House painting prices</h2>
