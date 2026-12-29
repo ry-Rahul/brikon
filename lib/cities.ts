@@ -30,6 +30,12 @@ export type City = {
   pricing: { paras: string[]; /** Also show the fresh-painting table (new plaster) */ fresh?: boolean };
   /** What affects how long a job takes here */
   time: string;
+  /** "At a glance" facts shown next to the intro. Only facts already stated on the page. */
+  glance: [label: string, value: string][];
+  /** A city-specific figure for the strip under the hero: [big value, short label] */
+  stat?: [value: string, label: string];
+  /** Blog slugs (lib/blogs.ts) shown as "Guides" on this city's page */
+  guides: string[];
   /** Real before/after photos from jobs in this city. Hidden while empty. */
   beforeAfter?: BeforeAfterItem[];
   /** Real customer reviews from this city. Hidden while empty. */
@@ -67,6 +73,14 @@ export const CITIES: City[] = [
         "Top-floor flats with terrace seepage, or walls next to bathrooms with damp patches, need that fixed first. It is quoted separately after we check the walls.",
       ],
     },
+    glance: [
+      ["Our base", "Sector 51, Noida"],
+      ["Site visit", "Usually within 1 to 2 days of your call"],
+      ["Homes we paint", "Society flats, builder floors and independent houses"],
+      ["Areas", "Every sector, including the Noida Expressway"],
+    ],
+    stat: ["1–2 days", "to your site visit, from our Sector 51 base"],
+    guides: ["wall-paint-price-per-sq-ft", "best-paint-for-interior-walls", "how-to-prepare-your-home-for-painting", "terrace-waterproofing-before-monsoon"],
     time: "In a society, the working hours your RWA allows decide how much we can do each day, so we plan the schedule around them and agree it with you before we start.",
     faqs: [
       { q: "How quickly can you start painting in Noida?", a: "Our base is in Sector 51, so the free site visit is usually within 1 to 2 days, and painting can start as soon as you approve the quote." },
@@ -106,6 +120,13 @@ export const CITIES: City[] = [
       ],
       fresh: true,
     },
+    glance: [
+      ["Areas", "Greater Noida and Greater Noida West (Noida Extension)"],
+      ["Homes we paint", "New and lived-in flats, villas and plotted houses"],
+      ["New flats", "Fresh painting: putty, sanding, primer and two coats"],
+      ["Before we paint", "Seepage checks near bathrooms, balconies and outer walls"],
+    ],
+    guides: ["wall-paint-price-per-sq-ft", "best-paint-for-interior-walls", "pu-vs-melamine-wood-finish", "terrace-waterproofing-before-monsoon"],
     time: "An empty, newly handed-over flat is quicker to work in, but fresh putty and primer need drying time between coats, so fresh painting usually takes a day or two longer than a repaint of the same size.",
     faqs: [
       { q: "Do you paint new flats in Greater Noida West?", a: "Yes. We paint newly handed-over flats across Greater Noida West (Noida Extension), including putty, primer and two coats of washable paint." },
@@ -144,6 +165,13 @@ export const CITIES: City[] = [
         "That extra work is listed as separate lines in your written quote, so you can see exactly what you are paying for and why.",
       ],
     },
+    glance: [
+      ["Areas", "Indirapuram, Vaishali, Raj Nagar Extension and more"],
+      ["Homes we paint", "Society flats, builder floors and older houses"],
+      ["Before we paint", "Damp and flaking paint fixed at the source"],
+      ["Quote", "Free site visit and an itemised per sq ft quote"],
+    ],
+    guides: ["how-to-fix-damp-walls", "wall-cracks-causes-and-repair", "wall-paint-price-per-sq-ft", "exterior-paint-guide-for-indian-weather"],
     time: "Homes that need damp repair take longer, because a wet wall has to dry out before it is painted. That can mean a few extra days, or a few weeks after a serious leak.",
     faqs: [
       { q: "Do you provide painting services in Indirapuram and Vaishali?", a: "Yes. We paint homes across Indirapuram, Vaishali, Vasundhara, Kaushambi, Raj Nagar Extension and the rest of Ghaziabad." },
@@ -182,6 +210,13 @@ export const CITIES: City[] = [
         "Older Delhi homes often have many layers of paint. Where they are cracking, we scrape them back before painting, and that is shown as a separate line in your quote.",
       ],
     },
+    glance: [
+      ["Areas", "East and South-East Delhi, other areas on request"],
+      ["Homes we paint", "DDA flats, builder floors and family houses"],
+      ["Older homes", "Cracking paint layers scraped back and re-puttied"],
+      ["Occupied homes", "Painted room by room, so you can stay in"],
+    ],
+    guides: ["signs-your-home-needs-repainting", "wall-paint-price-per-sq-ft", "wall-cracks-causes-and-repair", "exterior-paint-guide-for-indian-weather"],
     time: "In narrow lanes we plan material deliveries and working hours around your neighbours and parking, and in an occupied home we paint room by room, so you can stay in while we work.",
     faqs: [
       { q: "Which parts of Delhi do you cover?", a: "We regularly work in East and South-East Delhi, including Mayur Vihar, Patparganj, Preet Vihar, Laxmi Nagar, Kalkaji and Sarita Vihar, and other areas on request." },
